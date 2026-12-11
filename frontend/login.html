@@ -3,10 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>เข้าสู่ระบบ | กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <meta name="description"
     content="ระบบเข้าสู่ระบบเพื่อจัดการข้อมูลข่าวสารและกิจกรรม กลุ่มภารกิจด้านการพยาบาล โรงพยาบาลแม่สอด">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=5.2">
   <style>
     .auth-wrapper {
       min-height: 75vh;
@@ -271,7 +274,7 @@
     <div class="navbar-container">
       <a href="index.html" class="brand-section">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
@@ -334,11 +337,13 @@
       <!-- ขั้นตอนที่ 2: กรอกรหัส OTP 6 หลักทางอีเมล (บังคับทุกบัญชี) -->
       <div id="mfa-verify-step" class="hidden" style="display: none; text-align: left; margin-top: 10px;">
         <div
-          style="background: #faf0fc; border: 1.5px solid #ffc4e1; padding: 14px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #6c2682; line-height: 1.6;">
+          style="background: #faf0fc; border: 1.5px solid #ffc4e1; padding: 14px; border-radius: 12px; margin-bottom: 14px; font-size: 13.5px; color: #6c2682; line-height: 1.6;">
           <i class="fa-solid fa-envelope-circle-check" style="color: #84339c; font-size: 18px; margin-right: 6px;"></i>
           ส่งรหัสผ่าน OTP 6 หลักไปยังอีเมล: <strong id="mfa-masked-email-display" style="color: #84339c;"></strong> แล้ว
           (รหัสมีอายุ 5 นาที)
         </div>
+
+        <div id="mfa-dev-hint" style="display: none; background: #fffbeb; border: 1.5px solid #fde68a; padding: 12px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 13px; color: #b45309; line-height: 1.6;"></div>
 
         <form id="mfa-otp-form">
           <div class="form-group">
@@ -378,16 +383,137 @@
   </div>
 
   <script>
-    // ตรวจจับ URL ของ API อัตโนมัติ (หากอยู่บนเครื่องใช้ localhost:4000 หากอยู่บน Plesk ใช้ /api)
-    function getApiBaseUrl() {
+    // ================= Safe Storage Polyfill (แก้ปัญหา Edge Tracking Prevention / Cross-origin) =================
+    const memoryStore = {};
+    const safeStorage = {
+  getItem(key) {
+    try {
+      const val = window.localStorage.getItem(key);
+      if (val !== null && val !== undefined) return val;
+    } catch (e) {}
+    try {
+      const val = window.sessionStorage.getItem(key);
+      if (val !== null && val !== undefined) return val;
+    } catch (e) {}
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(key) + '=([^;]*)'));
+      if (m) return decodeURIComponent(m[1]);
+    } catch (e) {}
+    return memoryStore[key] || null;
+  },
+  setItem(key, value) {
+    memoryStore[key] = String(value);
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+    try { window.sessionStorage.setItem(key, value); } catch (e) {}
+    try {
+      document.cookie = encodeURIComponent(key) + '=' + encodeURIComponent(value) + '; path=/; max-age=86400; SameSite=Lax';
+    } catch (e) {}
+  },
+  removeItem(key) {
+    delete memoryStore[key];
+    try { window.localStorage.removeItem(key); } catch (e) {}
+    try { window.sessionStorage.removeItem(key); } catch (e) {}
+    try {
+      document.cookie = encodeURIComponent(key) + '=; path=/; max-age=0';
+    } catch (e) {}
+  }
+};
+
+    // ตรวจจับ URL ของ API อัตโนมัติ (ข้าม VLAN / เครือข่ายโรงพยาบาล ผ่าน Apache พอร์ต 80 ป้องกันปัญหาพอร์ต 4000 Timeout)
+    function getApiCandidateBases() {
+      const protocol = window.location.protocol;
       const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'http://localhost:4000/api';
+      const port = window.location.port;
+      const pathname = window.location.pathname;
+      const candidates = [];
+
+      // 1. ถ้าเปิดจากไฟล์ตรงๆ (file://)
+      if (protocol === 'file:' || !host) {
+        return ['http://localhost:4000/api', 'http://127.0.0.1:4000/api'];
       }
-      return '/api';
+
+      // 2. ถ้าเปิดผ่านพอร์ต 4000 ของ Node.js โดยตรง
+      if (port === '4000') {
+        return ['/api'];
+      }
+
+      // 3. ถ้าเปิดผ่าน Apache พอร์ต 80 (เช่น http://172.16.39.7/Nurse/...)
+      // ต่าง VLAN / เครื่องอื่น จะคุยผ่านพอร์ต 80 เท่านั้น (ห้ามต่อตรงไปพอร์ต 4000 เพราะจะ Timeout)
+      const frontendIdx = pathname.toLowerCase().indexOf('/frontend');
+      if (frontendIdx !== -1) {
+        const subPath = pathname.substring(0, frontendIdx);
+        if (subPath) candidates.push(`${subPath}/api`);
+      }
+      candidates.push('/Nurse/api');
+      candidates.push('/api');
+
+      // เฉพาะ localhost ในเครื่องแม่เท่านั้นที่อนุญาตให้ลองพอร์ต 4000
+      if (host === 'localhost' || host === '127.0.0.1') {
+        candidates.push('http://localhost:4000/api');
+        candidates.push('http://127.0.0.1:4000/api');
+      }
+
+      return [...new Set(candidates)];
+    }
+
+    let activeApiBase = null;
+    try {
+      const saved = safeStorage.getItem('nursing_active_api_base');
+      if (saved && !saved.includes(':4000')) {
+        activeApiBase = saved;
+      }
+    } catch (e) {}
+
+    function getApiBaseUrl() {
+      if (activeApiBase) return activeApiBase;
+      const candidates = getApiCandidateBases();
+      return candidates[0] || '/api';
     }
 
     const API_BASE = getApiBaseUrl();
+
+    async function requestApi(endpoint, options = {}) {
+      if (activeApiBase && !activeApiBase.includes(':4000')) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          const res = await fetch(`${activeApiBase}${endpoint}`, {
+            ...options,
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok || res.status < 500) {
+            return res;
+          }
+        } catch (e) {
+          activeApiBase = null;
+        }
+      }
+
+      const bases = getApiCandidateBases();
+      let lastErr = null;
+
+      for (const base of bases) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          const res = await fetch(`${base}${endpoint}`, {
+            ...options,
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok || res.status < 500) {
+            activeApiBase = base;
+            safeStorage.setItem('nursing_active_api_base', base);
+            return res;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      throw lastErr || new Error('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ Backend ได้');
+    }
 
     let isRegisterMode = false;
     let modalCallback = null;
@@ -395,8 +521,18 @@
     let currentMfaTicket = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-      const existingToken = localStorage.getItem('nursing_token');
-      const existingUser = localStorage.getItem('nursing_user_name');
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTarget = urlParams.get('redirect');
+      if (redirectTarget) {
+        const quickAdminLink = document.querySelector('.btn-quick-admin');
+        if (quickAdminLink) {
+          quickAdminLink.href = redirectTarget;
+          quickAdminLink.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับไปยัง ${redirectTarget.replace('.html', '')}`;
+        }
+      }
+
+      const existingToken = safeStorage.getItem('nursing_token');
+      const existingUser = safeStorage.getItem('nursing_user_name');
       if (existingToken && existingUser) {
         const banner = document.getElementById('already-logged-banner');
         const userText = document.getElementById('already-user-text');
@@ -409,11 +545,11 @@
     });
 
     function clearExistingLogin() {
-      localStorage.removeItem('nursing_token');
-      localStorage.removeItem('nursing_user_role');
-      localStorage.removeItem('nursing_user_name');
-      localStorage.removeItem('nursing_user_id');
-      localStorage.removeItem('nursing_username');
+      safeStorage.removeItem('nursing_token');
+      safeStorage.removeItem('nursing_user_role');
+      safeStorage.removeItem('nursing_user_name');
+      safeStorage.removeItem('nursing_user_id');
+      safeStorage.removeItem('nursing_username');
       const banner = document.getElementById('already-logged-banner');
       if (banner) {
         banner.classList.add('hidden');
@@ -506,7 +642,7 @@
       submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังตรวจสอบข้อมูล...';
 
       try {
-        const res = await fetch(`${API_BASE}${endpoint}`, {
+        const res = await requestApi(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(bodyData)
@@ -538,6 +674,15 @@
           document.getElementById('auth-main-icon').innerHTML = '<i class="fa-solid fa-envelope-open-text"></i>';
           document.getElementById('mfa-masked-email-display').innerText = data.masked_email;
 
+          const devHint = document.getElementById('mfa-dev-hint');
+          if (data.dev_otp) {
+            devHint.innerHTML = `<i class="fa-solid fa-circle-info"></i> <strong>คำแนะนำ:</strong> เนื่องจากระบบส่งอีเมลไม่สำเร็จ (อาจเกิดจากข้อจำกัดเครือข่าย)<br>รหัส OTP สำหรับเข้าสู่ระบบของคุณคือ: <strong style="font-size: 16px; letter-spacing: 2px; color: #84339c;">${data.dev_otp}</strong>`;
+            devHint.style.display = 'block';
+            document.getElementById('mfa-otp-input').value = data.dev_otp;
+          } else if (devHint) {
+            devHint.style.display = 'none';
+          }
+
           const mfaStep = document.getElementById('mfa-verify-step');
           mfaStep.classList.remove('hidden');
           mfaStep.style.display = 'block';
@@ -546,7 +691,8 @@
       } catch (err) {
         submitBtn.disabled = false;
         submitBtn.innerText = isRegisterMode ? 'ส่งคำขอลงทะเบียน' : 'เข้าสู่ระบบ';
-        showAppModal('การเชื่อมต่อล้มเหลว', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ Backend ได้', 'error');
+        console.error('[Login Connection Error]', err);
+        showAppModal('การเชื่อมต่อล้มเหลว', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ Backend ได้', 'error');
       }
     });
 
@@ -566,7 +712,7 @@
       verifyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังตรวจสอบรหัส OTP...';
 
       try {
-        const res = await fetch(`${API_BASE}/login/verify-otp`, {
+        const res = await requestApi('/login/verify-otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ mfa_ticket: currentMfaTicket, otp })
@@ -582,34 +728,43 @@
         }
 
         // บันทึก Token เข้าสู่ระบบสำเร็จ
-        localStorage.setItem('nursing_token', data.token);
-        localStorage.setItem('nursing_user_role', data.user.role);
-        localStorage.setItem('nursing_user_name', data.user.fullname);
-        localStorage.setItem('nursing_user_id', data.user.id);
-        localStorage.setItem('nursing_username', data.user.username);
+        safeStorage.setItem('nursing_token', data.token);
+        safeStorage.setItem('nursing_user_role', data.user.role);
+        safeStorage.setItem('nursing_user_name', data.user.fullname);
+        safeStorage.setItem('nursing_user_id', data.user.id);
+        safeStorage.setItem('nursing_username', data.user.username);
 
-        const goToAdmin = () => {
-          window.location.href = 'admin.html';
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectTarget = urlParams.get('redirect') || 'admin.html';
+        const goToTarget = () => {
+          window.location.href = redirectTarget;
         };
 
+        const targetTitle = redirectTarget.includes('calendar') ? 'ปฏิทินกิจกรรม...' : 'หน้าจัดการข้อมูล (Admin Portal)...';
         showAppModal(
           'เข้าสู่ระบบสำเร็จ',
-          `ยินดีต้อนรับคุณ ${data.user.fullname}\nกำลังนำท่านเข้าสู่หน้าจัดการข้อมูล (Admin Portal)...`,
+          `ยินดีต้อนรับคุณ ${data.user.fullname}\nกำลังนำท่านเข้าสู่${targetTitle}`,
           'success',
-          goToAdmin
+          goToTarget
         );
 
-        autoRedirectTimeout = setTimeout(goToAdmin, 1200);
+        autoRedirectTimeout = setTimeout(goToTarget, 1200);
       } catch (err) {
         verifyBtn.disabled = false;
         verifyBtn.innerHTML = '<i class="fa-solid fa-key"></i> ยืนยันรหัส OTP เข้าสู่ระบบ';
-        showAppModal('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ล้มเหลว', 'error');
+        console.error('[OTP Verify Error]', err);
+        showAppModal('ข้อผิดพลาด', (err && err.message) ? err.message : 'เชื่อมต่อเซิร์ฟเวอร์ล้มเหลว', 'error');
       }
     });
 
     function cancelMfaStep() {
       currentMfaTicket = null;
       document.getElementById('mfa-otp-form').reset();
+      const devHint = document.getElementById('mfa-dev-hint');
+      if (devHint) {
+        devHint.style.display = 'none';
+        devHint.innerHTML = '';
+      }
       document.getElementById('mfa-verify-step').classList.add('hidden');
       document.getElementById('mfa-verify-step').style.display = 'none';
 

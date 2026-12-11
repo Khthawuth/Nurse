@@ -4,9 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>กลุ่มการพยาบาล โรงพยาบาลแม่สอด | Nursing Division, Mae Sot Hospital</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <meta name="description"
     content="เว็บไซต์กลุ่มการพยาบาล โรงพยาบาลแม่สอด ข้อมูลวิสัยทัศน์ พันธกิจ ข่าวสาร กิจกรรม และบริการทางการพยาบาลที่ได้มาตรฐานสากล">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +18,8 @@
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.7">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
+  <link rel="stylesheet" href="css/themes.css?v=3.0">
 </head>
 
 <body>
@@ -30,7 +34,7 @@
     <div class="navbar-container">
       <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+          <img src="images/logonurse.jpg?v=2" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
@@ -68,7 +72,7 @@
               <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
               <div class="dropdown-item-text">
                 <strong>หน่วยงานภายใน</strong>
-                <span>17 กลุ่มงานการพยาบาลและผังบริหาร</span>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
               </div>
             </a>
             <a href="strategy.html" class="dropdown-item" role="menuitem">
@@ -78,11 +82,11 @@
                 <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
               </div>
             </a>
-            <a href="kpi.html" class="dropdown-item" role="menuitem">
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
               <div class="dropdown-item-text">
                 <strong>ตัวชี้วัด (KPI)</strong>
-                <span>เป้าหมายคุณภาพและความสำเร็จ</span>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
               </div>
             </a>
           </div>
@@ -123,6 +127,30 @@
                 <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
               </div>
             </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -154,14 +182,13 @@
         <a href="calendar.html" class="nav-btn">
           <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
         </a>
-
-        <a href="javascript:void(0)" class="nav-btn"
-          onclick="alert('งานวิจัยและวิชาการ กำลังอยู่ในระหว่างอัปเดตข้อมูล')">
-          <i class="fa-solid fa-book-open"></i> งานวิจัยและวิชาการ
+<!-- เมนูแจ้งปัญหา/ปรับปรุงเว็บไซต์ -->
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
         </a>
 
         <!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
-        <a href="login.html" id="nav-login-link" class="nav-btn btn-nav-login">
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
           <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
         </a>
       </nav>
@@ -204,12 +231,11 @@
         </div>
         <div class="pledge-text">
           <h3>
-            ปฏิญญาพยาบาล NKNURSE
+            Maesot nurse
             <span class="pledge-badge">CORE PLEDGE</span>
           </h3>
           <p>
-            สร้างเครือข่าย มีองค์ความรู้ อ่อนโยน นุ่มนวล เป็นหนึ่งเดียว ความสามัคคี รับผิดชอบในหน้าที่ ฉลาด เฉียบคม
-            มีความเอื้ออาทร
+            บริการด้วยหัวใจ ปลอดภัยได้มาตรฐาน เชี่ยวชาญการพยาบาล ชำนาญเทคโนโลยี มีน้ำใจไมตรี ก้าวข้ามทุกพรมแดน
           </p>
         </div>
       </div>
@@ -379,7 +405,7 @@
           </li>
           <li>
             <a href="structure.html">
-              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (17 กลุ่มงาน)
+              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (16 กลุ่มงาน)
             </a>
           </li>
           <li>
@@ -466,7 +492,8 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <script src="js/app.js"></script>
+  <script src="js/theme-switcher.js?v=3.0"></script>
+  <script src="js/app.js?v=5.2"></script>
 </body>
 
 </html>

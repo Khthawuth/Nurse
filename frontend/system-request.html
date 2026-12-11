@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>ติดต่อเรา | กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
+  <meta name="description"
+    content="ศูนย์บริการติดต่อและรับเรื่อง แบบฟอร์มแจ้งปัญหาการใช้งาน ติดตามสถานะคำขอ กลุ่มการพยาบาล โรงพยาบาลแม่สอด">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=5.2">
+  <style>
+    /* ========================================================
+       หน้าติดต่อเรา (Official Hospital Contact & Service Desk Portal)
+       Layout: แนวนอน กว้างขวาง สบายตา ตัวหนังสือไม่ทับซ้อนกัน
+       ======================================================== */
+    body {
+      background-color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .contact-page-wrapper {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      flex: 1;
+      box-sizing: border-box;
+    }
+
+    /* 1. ส่วนหัวของหน้าติดต่อเรา (Clean Official Header) */
+    .contact-page-header {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-header-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .contact-header-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(126, 34, 206, 0.25);
+      flex-shrink: 0;
+    }
+
+    .contact-header-text h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin: 0 0 4px;
+      line-height: 1.35;
+      letter-spacing: -0.2px;
+    }
+
+    .contact-header-text p {
+      font-size: 14px;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ข้อมูลติดต่อด่วนแนวนอน (Quick Contact Pills) */
+    .contact-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      color: #334155;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .quick-pill:hover {
+      background: #faf5ff;
+      border-color: #d8b4fe;
+      color: #7e22ce;
+    }
+
+    .quick-pill i {
+      color: #7e22ce;
+      font-size: 15px;
+    }
+
+    .quick-pill strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* 2. เมนูแท็บหัวข้อแนวนอน (Horizontal Navigation Tabs) */
+    .contact-tab-navbar {
+      display: flex;
+      background: #f3e8ff;
+      padding: 6px;
+      border-radius: 14px;
+      gap: 8px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .contact-tab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #6b21a8;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .contact-tab-btn i {
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .contact-tab-btn:hover {
+      color: #4c1d95;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .contact-tab-btn.active {
+      background: #ffffff;
+      color: #7e22ce;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(126, 34, 206, 0.16);
+    }
+
+    .contact-tab-btn.active i {
+      transform: scale(1.1);
+      color: #7e22ce;
+    }
+
+    .tab-badge-counter {
+      background: #7e22ce;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+
+    /* 3. ส่วนเนื้อหาแต่ละแท็บ (Tab Content Panes) */
+    .contact-tab-pane {
+      display: none;
+      animation: tabFadeIn 0.22s ease-out;
+    }
+
+    .contact-tab-pane.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 4. กล่องหลักแนวนอน (Horizontal Section Card) */
+    .horizontal-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      padding: 34px 40px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .horizontal-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1.5px solid #f1f5f9;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #faf5ff;
+      color: #7e22ce;
+      flex-shrink: 0;
+    }
+
+    .card-icon-box.secondary {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .card-title-text h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+
+    .card-title-text p {
+      font-size: 13.5px;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* 5. ฟอร์มแนวนอน (Horizontal Form Layout) */
+    .form-grid-horizontal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 28px;
+    }
+
+    .form-full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label-styled {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.4;
+    }
+
+    .form-label-styled .required-star {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .form-label-hint {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .form-control-input,
+    .form-control-select,
+    .form-control-textarea {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: #1e293b;
+      background: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      line-height: 1.5;
+    }
+
+    .form-control-input:focus,
+    .form-control-select:focus,
+    .form-control-textarea:focus {
+      border-color: #7e22ce;
+      box-shadow: 0 0 0 3.5px rgba(126, 34, 206, 0.14);
+      background-color: #ffffff;
+    }
+
+    .form-control-input::placeholder,
+    .form-control-textarea::placeholder {
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+
+    .form-actions-horizontal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1.5px solid #f1f5f9;
+    }
+
+    .form-note-legal {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .btn-submit-official {
+      background: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 36px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(126, 34, 206, 0.28);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-submit-official:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 20px rgba(126, 34, 206, 0.38);
+      filter: brightness(1.06);
+    }
+
+    .btn-submit-official:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 6. หน้าติดตามผลแนวนอน (Horizontal Tracking Layout) */
+    .tracking-toolbar-horizontal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .tracking-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 640px;
+    }
+
+    .tracking-search-input {
+      flex: 1;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+      line-height: 1.5;
+    }
+
+    .tracking-search-input:focus {
+      border-color: #7e22ce;
+      box-shadow: 0 0 0 3.5px rgba(126, 34, 206, 0.12);
+    }
+
+    .btn-tracking-search {
+      background: #7e22ce;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-tracking-search:hover {
+      background: #6b21a8;
+    }
+
+    .btn-tracking-reset {
+      background: #ffffff;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-tracking-reset:hover {
+      border-color: #7e22ce;
+      color: #7e22ce;
+      background: #faf5ff;
+    }
+
+    /* แถบคำอธิบาย Badge สี */
+    .status-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .status-badge-ticket {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .status-badge-ticket.pending {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .status-badge-ticket.in_progress {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+
+    .status-badge-ticket.completed {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    /* ตารางรายการติดตามผลแนวนอน (Desktop Horizontal Table - พอดีหน้าจอ ไม่ต้องเลื่อน) */
+    .table-responsive-horizontal {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .horizontal-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .horizontal-data-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      padding: 12px 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+      white-space: nowrap;
+      font-size: 13px;
+      letter-spacing: 0.1px;
+    }
+
+    .horizontal-data-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    .horizontal-data-table tbody tr {
+      transition: background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .horizontal-data-table tbody tr:hover {
+      background: #faf5ff;
+    }
+
+    .horizontal-data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-index-badge {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      text-align: center;
+      min-width: 22px;
+    }
+
+    .ticket-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .ticket-type-pill.bug {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .ticket-type-pill.feature {
+      background: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .ticket-detail-preview {
+      max-width: 230px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #475569;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .admin-note-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #7e22ce;
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-view-ticket {
+      background: #ffffff;
+      color: #7e22ce;
+      border: 1.5px solid #d8b4fe;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn-view-ticket:hover {
+      background: #7e22ce;
+      color: #ffffff;
+      border-color: #7e22ce;
+    }
+
+    /* แถบแบ่งหน้า Pagination 10 รายการ */
+    .tickets-pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .pagination-info {
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-page-nav {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .btn-page-nav:hover:not(:disabled) {
+      border-color: #7e22ce;
+      color: #7e22ce;
+      background: #faf5ff;
+    }
+
+    .btn-page-nav.active {
+      background: #7e22ce;
+      color: #ffffff;
+      border-color: #7e22ce;
+      box-shadow: 0 2px 6px rgba(126, 34, 206, 0.25);
+    }
+
+    .btn-page-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      background: #f8fafc;
+      border-color: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .pagination-dots {
+      padding: 0 4px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* สถานะเมื่อไม่มีข้อมูล */
+    .empty-data-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: #94a3b8;
+    }
+
+    .empty-data-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    /* 7. Modal รายละเอียดคำขอ */
+    .modal-backdrop-custom {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeInModal 0.2s ease;
+    }
+
+    .modal-card-custom {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: slideUpModal 0.25s ease;
+    }
+
+    .modal-card-header {
+      padding: 20px 26px;
+      border-bottom: 1.5px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 10;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .modal-card-body {
+      padding: 26px;
+    }
+
+    .modal-grid-2col {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .modal-grid-label {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .modal-grid-value {
+      color: #0f172a;
+    }
+
+    .admin-response-box {
+      background: #faf5ff;
+      border-left: 4px solid #7e22ce;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 22px;
+    }
+
+    .btn-close-modal-icon {
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #64748b;
+      transition: all 0.2s;
+    }
+
+    .btn-close-modal-icon:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    @keyframes fadeInModal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUpModal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .form-grid-horizontal {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .contact-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .horizontal-card {
+        padding: 26px 22px;
+      }
+
+      .contact-tab-btn {
+        font-size: 14.5px;
+        padding: 13px 16px;
+      }
+    }
+
+    /* Real-time Live Sync & Row Pulse Effect */
+    .live-sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      box-shadow: 0 1px 3px rgba(16, 185, 129, 0.15);
+      user-select: none;
+    }
+
+    .live-dot-pulse {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: livePulse 1.8s infinite;
+    }
+
+    @keyframes livePulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    @keyframes rowUpdatePulse {
+      0% {
+        background-color: rgba(132, 51, 156, 0.22);
+        box-shadow: inset 0 0 0 2px #c084fc;
+      }
+
+      50% {
+        background-color: rgba(34, 197, 94, 0.18);
+        box-shadow: inset 0 0 0 2px #4ade80;
+      }
+
+      100% {
+        background-color: transparent;
+        box-shadow: none;
+      }
+    }
+
+    .row-updated-highlight {
+      animation: rowUpdatePulse 2.8s ease-out;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- แถบความคืบหน้าการเลื่อนหน้าจอ -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ================= 1. แถบเมนูด้านบน (Sticky Navbar) ================= -->
+  <header class="navbar-wrapper" id="main-header">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
+        <div class="brand-logo-wrap">
+          <img src="images/logonurse.jpg?v=2" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
+        </div>
+        <div class="brand-text">
+          <h2>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h2>
+          <p>Nursing Division, Mae Sot Hospital</p>
+        </div>
+      </a>
+
+      <!-- ปุ่ม Toggle สำหรับหน้าจอมือถือ -->
+      <button class="mobile-toggle-btn" onclick="toggleMobileMenu()" aria-label="เปิดเมนูนำทาง">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- ลิงก์เมนูนำทาง -->
+      <nav class="nav-links" id="primary-navigation" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-btn">
+          <i class="fa-solid fa-house"></i> หน้าแรก
+        </a>
+
+        <!-- ดรอปดาวน์: เกี่ยวกับกลุ่มการพยาบาล -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('about-menu')" aria-expanded="false"
+            aria-controls="about-menu">
+            <i class="fa-solid fa-landmark"></i> เกี่ยวกับกลุ่มการพยาบาล <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="about-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูเกี่ยวกับกลุ่มการพยาบาล">
+            <a href="vision.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-compass"></i></div>
+              <div class="dropdown-item-text">
+                <strong>วิสัยทัศน์ / พันธกิจ</strong>
+                <span>ทิศทางและเป้าหมายองค์กร</span>
+              </div>
+            </a>
+            <a href="structure.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
+              <div class="dropdown-item-text">
+                <strong>หน่วยงานภายใน</strong>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
+              </div>
+            </a>
+            <a href="strategy.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แผนยุทธศาสตร์</strong>
+                <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
+              </div>
+            </a>
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ตัวชี้วัด (KPI)</strong>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: บทบาทหน้าที่ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('roles-menu')" aria-expanded="false"
+            aria-controls="roles-menu">
+            <i class="fa-solid fa-user-nurse"></i> บทบาทหน้าที่ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="roles-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูบทบาทหน้าที่">
+            <a href="roles.html#admin-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-gear"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านบริหาร</strong>
+                <span>กำกับคุณภาพ กำลังคน และระบบบริการ</span>
+              </div>
+            </a>
+            <a href="roles.html#academic-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านวิชาการ</strong>
+                <span>องค์ความรู้ วิจัย R2R นวัตกรรม</span>
+              </div>
+            </a>
+            <a href="roles.html#service-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านบริการ</strong>
+                <span>การพยาบาลแบบองค์รวม ปลอดภัย</span>
+              </div>
+            </a>
+            <a href="roles.html#special-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-star"></i></div>
+              <div class="dropdown-item-text">
+                <strong>กิจกรรมพิเศษ</strong>
+                <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
+              </div>
+            </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: ข่าวสารและกิจกรรม -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('news-menu')" aria-expanded="false"
+            aria-controls="news-menu">
+            <i class="fa-solid fa-newspaper"></i> ข่าวสารและกิจกรรม <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="news-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูข่าวสารและกิจกรรม">
+            <a href="index.html#news-section" class="dropdown-item" role="menuitem" onclick="closeAllDropdowns()">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-bullhorn"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ข่าวประชาสัมพันธ์</strong>
+                <span>ข่าวสาร ประกาศ และเอกสารสำคัญ</span>
+              </div>
+            </a>
+            <a href="index.html#activities-section" class="dropdown-item" role="menuitem" onclick="closeAllDropdowns()">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-calendar-days"></i></div>
+              <div class="dropdown-item-text">
+                <strong>กิจกรรมและโครงการ</strong>
+                <span>ภาพกิจกรรม โครงการ และงานอบรม</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- เมนูปฏิทินกิจกรรม -->
+        <a href="calendar.html" class="nav-btn">
+          <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
+        </a>
+<!-- เมนูติดต่อเรา (Active Page) -->
+        <a href="system-request.html" class="nav-btn active">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
+        </a>
+
+        <!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
+          <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= 2. พื้นที่เนื้อหาหลัก ================= -->
+  <main class="page-body">
+    <div class="contact-page-wrapper">
+
+      <!-- ส่วนหัวอย่างเป็นทางการ (Official Header) -->
+      <section class="contact-page-header">
+        <div class="contact-header-info">
+          <div class="contact-header-emblem">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div class="contact-header-text">
+            <h1>ติดต่อเรา / ศูนย์บริการรับเรื่อง</h1>
+            <p>กลุ่มการพยาบาล โรงพยาบาลแม่สอด — ยินดีรับฟังทุกปัญหาและข้อเสนอแนะในการพัฒนาระบบบริการ</p>
+          </div>
+        </div>
+
+        <!-- แถบข้อมูลติดต่อด่วนแนวนอน -->
+        <div class="contact-quick-pills">
+          <div class="quick-pill">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>สายด่วนภายใน: <strong>ต่อ 2055, 2060</strong></span>
+          </div>
+          <div class="quick-pill">
+            <i class="fa-solid fa-phone"></i>
+            <span>เบอร์กลาง: <strong>061-2670054</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- เมนูหัวข้อแท็บแนวนอน (Horizontal Navigation Tabs) -->
+      <nav class="contact-tab-navbar" role="tablist" aria-label="เมนูติดต่อเราและติดตามสถานะ">
+        <button type="button" class="contact-tab-btn active" id="tab-nav-request" role="tab" aria-selected="true"
+          onclick="switchContactTab('request')">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>1. แจ้งปัญหา / ข้อเสนอแนะ</span>
+        </button>
+        <button type="button" class="contact-tab-btn" id="tab-nav-tracking" role="tab" aria-selected="false"
+          onclick="switchContactTab('tracking')">
+          <i class="fa-solid fa-list-check"></i>
+          <span>2. ติดตามผล</span>
+        </button>
+      </nav>
+
+      <!-- ================= แท็บที่ 1: แบบฟอร์มแจ้งปัญหา (แสดงเป็นค่าเริ่มต้น) ================= -->
+      <div class="contact-tab-pane active" id="tab-pane-request" role="tabpanel">
+        <section class="horizontal-card" aria-labelledby="form-section-title">
+          <div class="horizontal-card-header">
+            <div class="card-title-group">
+              <div class="card-icon-box">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+              <div class="card-title-text">
+                <h2 id="form-section-title">แบบฟอร์มส่งเรื่องและติดต่อขอรับบริการ</h2>
+                <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อส่งเรื่องไปยังทีมงานผู้ดูแลและผู้พัฒนาระบบ</p>
+              </div>
+            </div>
+            <span
+              style="font-size: 13px; color: #7e22ce; background: #faf5ff; padding: 7px 16px; border-radius: 50px; font-weight: 600; border: 1px solid #f3e8ff;">
+              <i class="fa-solid fa-shield-halved"></i> ข้อมูลส่งตรงถึงผู้ดูแลระบบกลุ่มการพยาบาล
+            </span>
+          </div>
+
+          <form id="system-request-form" onsubmit="handleRequestSubmit(event)">
+            <!-- การจัดวางแบบฟอร์มแนวนอน (Horizontal 2-Column Grid) -->
+            <div class="form-grid-horizontal">
+
+              <!-- 1. ชื่อ-นามสกุล ผู้แจ้ง -->
+              <div class="form-group-item">
+                <label for="req-fullname" class="form-label-styled">
+                  ชื่อ-นามสกุล ผู้แจ้ง <span class="required-star">*</span>
+                </label>
+                <input type="text" id="req-fullname" class="form-control-input" required
+                  placeholder="เช่น พว.สมใจ ใจดี (พยาบาลวิชาชีพปฏิบัติการ)">
+              </div>
+
+              <!-- 2. เบอร์โทรศัพท์ติดต่อ -->
+              <div class="form-group-item">
+                <label for="req-phone" class="form-label-styled">
+                  เบอร์โทรศัพท์ติดต่อ (ภายใน หรือ มือถือ) <span class="required-star">*</span>
+                </label>
+                <input type="text" id="req-phone" class="form-control-input" required
+                  placeholder="เช่น ต่อภายใน 2055 หรือ 081-234-5678">
+              </div>
+
+              <!-- 3. กลุ่มงาน / ฝ่าย / แผนก -->
+              <div class="form-group-item">
+                <label for="req-department" class="form-label-styled">
+                  กลุ่มงาน / ฝ่าย / แผนก <span class="required-star">*</span>
+                </label>
+                <select id="req-department" class="form-control-select" required onchange="handleDeptChange(this)">
+                  <option value="">-- กรุณาเลือกกลุ่มงาน/ฝ่าย/แผนก --</option>
+                  <optgroup label="16 กลุ่มงานการพยาบาล โรงพยาบาลแม่สอด">
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยนอก">1. กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยอุบัติเหตุและฉุกเฉิน">2.
+                      กลุ่มงานการพยาบาลผู้ป่วยอุบัติเหตุและฉุกเฉิน (ER)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยวิกฤต">3. กลุ่มงานการพยาบาลผู้ป่วยวิกฤต (ICU)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้คลอด">4. กลุ่มงานการพยาบาลผู้คลอด (LR)</option>
+                    <option value="กลุ่มงานการพยาบาลทารกแรกเกิด">5. กลุ่มงานการพยาบาลทารกแรกเกิด (NICU/SNB)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยอายุรกรรม">6. กลุ่มงานการพยาบาลผู้ป่วยอายุรกรรม (Med)
+                    </option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยศัลยกรรม">7. กลุ่มงานการพยาบาลผู้ป่วยศัลยกรรม (Surg)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยออร์โธปิดิกส์">8. กลุ่มงานการพยาบาลผู้ป่วยออร์โธปิดิกส์
+                      (Ortho)</option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยกุมารเวชกรรม">9. กลุ่มงานการพยาบาลผู้ป่วยกุมารเวชกรรม (Ped)
+                    </option>
+                    <option value="กลุ่มงานการพยาบาลผู้ป่วยสูติ-นรีเวชกรรม">10. กลุ่มงานการพยาบาลผู้ป่วยสูติ-นรีเวชกรรม
+                      (OB-GYN)</option>
+                    <option value="กลุ่มงานการพยาบาลห้องผ่าตัด">11. กลุ่มงานการพยาบาลห้องผ่าตัด (OR)</option>
+                    <option value="กลุ่มงานการพยาบาลวิสัญญี">12. กลุ่มงานการพยาบาลวิสัญญี</option>
+                    <option value="กลุ่มงานการพยาบาลควบคุมและป้องกันการติดเชื้อ">13.
+                      กลุ่มงานการพยาบาลควบคุมและป้องกันการติดเชื้อ (IC)</option>
+                    <option value="กลุ่มงานการพยาบาลด้านการควบคุมคุณภาพ">14. กลุ่มงานการพยาบาลด้านการควบคุมคุณภาพ (QA)
+                    </option>
+                    <option value="กลุ่มงานบริการการพยาบาลชุมชน">15. กลุ่มงานบริการการพยาบาลชุมชน</option>
+                    <option value="กลุ่มงานบริหารและสารสนเทศทางการพยาบาล">16. กลุ่มงานบริหารและสารสนเทศทางการพยาบาล
+                    </option>
+                  </optgroup>
+                  <optgroup label="ส่วนงานสนับสนุนและอื่นๆ">
+                    <option value="สำนักงานกลุ่มภารกิจด้านการพยาบาล">สำนักงานกลุ่มภารกิจด้านการพยาบาล</option>
+                    <option value="ศูนย์เทคโนโลยีสารสนเทศทางการแพทย์">ศูนย์เทคโนโลยีสารสนเทศทางการแพทย์</option>
+                    <option value="other">อื่นๆ (ระบุในช่องด้านล่าง)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- 4. ประเภทคำขอ / เรื่องที่ติดต่อ -->
+              <div class="form-group-item">
+                <label for="req-type" class="form-label-styled">
+                  ประเภทเรื่องที่ติดต่อ / คำขอ <span class="required-star">*</span>
+                </label>
+                <select id="req-type" class="form-control-select" required>
+                  <option value="">-- กรุณาเลือกประเภทเรื่องที่ติดต่อ --</option>
+                  <option value="แจ้งปัญหาการใช้งาน">⚠️ แจ้งปัญหาการใช้งาน (Bug / ข้อผิดพลาดของระบบ)</option>
+                  <option value="ขอฟังก์ชัน/พัฒนาระบบเพิ่ม">✨ ขอฟังก์ชัน/พัฒนาระบบเพิ่ม (Feature Request / ปรับปรุง)
+                  </option>
+                  <option value="ติดต่อสอบถามทั่วไป">💬 ติดต่อสอบถามข้อมูลทั่วไป / ข้อเสนอแนะอื่นๆ</option>
+                </select>
+              </div>
+
+              <!-- ช่องพิมพ์กลุ่มงานเพิ่มเติมเมื่อเลือก Other -->
+              <div class="form-group-item form-full-width" id="custom-dept-wrapper" style="display: none;">
+                <label for="req-custom-dept" class="form-label-styled">
+                  ระบุกลุ่มงาน / แผนกของคุณ <span class="required-star">*</span>
+                </label>
+                <input type="text" id="req-custom-dept" class="form-control-input"
+                  placeholder="เช่น หอผู้ป่วยพิเศษ 5 หรือ คลินิก ARI">
+              </div>
+
+              <!-- 5. ช่วงเวลาที่คาดหวัง (วันที่เริ่มพบปัญหา / วันที่ประสงค์จะใช้) -->
+              <div class="form-group-item">
+                <label for="req-start-date" class="form-label-styled">
+                  วันที่เริ่มพบปัญหา / วันที่ประสงค์จะใช้
+                </label>
+                <input type="date" id="req-start-date" class="form-control-input">
+              </div>
+
+              <!-- 6. กำหนดการที่ต้องการให้แล้วเสร็จ -->
+              <div class="form-group-item">
+                <label for="req-end-date" class="form-label-styled">
+                  กำหนดการที่ต้องการให้แล้วเสร็จ
+                </label>
+                <input type="date" id="req-end-date" class="form-control-input">
+              </div>
+
+              <!-- 7. รายละเอียดปัญหา / สิ่งที่ต้องการติดต่อหรือปรับปรุง -->
+              <div class="form-group-item form-full-width">
+                <label for="req-details" class="form-label-styled">
+                  รายละเอียดปัญหา / ข้อความที่ต้องการติดต่อหรือปรับปรุง <span class="required-star">*</span>
+                </label>
+                <textarea id="req-details" class="form-control-textarea" rows="4" required
+                  placeholder="โปรดระบุรายละเอียด เช่น หน้าที่พบปัญหา, ขั้นตอนการใช้งานที่เกิดข้อผิดพลาด หรือลักษณะการทำงานที่ต้องการให้ทีมงานดำเนินการ"></textarea>
+              </div>
+
+            </div>
+
+            <!-- แถบปุ่มส่งเรื่องแนวนอน -->
+            <div class="form-actions-horizontal">
+              <div class="form-note-legal">
+                <i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 16px;"></i>
+                <span>เมื่อส่งคำขอแล้ว เจ้าหน้าที่จะได้รับข้อมูลทันที
+                  และท่านสามารถตรวจสอบความคืบหน้าได้ในแท็บติดตามผล</span>
+              </div>
+              <button type="submit" id="btn-submit-form" class="btn-submit-official">
+                <i class="fa-solid fa-paper-plane"></i> บันทึกและส่งข้อมูล
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ================= แท็บที่ 2: ติดตามผล (แสดงเมื่อคลิกเมนู) ================= -->
+      <div class="contact-tab-pane" id="tab-pane-tracking" role="tabpanel">
+        <section class="horizontal-card" aria-labelledby="tracking-section-title">
+          <div class="horizontal-card-header">
+            <div class="card-title-group">
+              <div class="card-icon-box secondary">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div class="card-title-text">
+                <h2 id="tracking-section-title">ติดตามผลและสถานะการดำเนินงาน</h2>
+                <p>ตรวจสอบความคืบหน้าของคำขอที่ส่งเข้ามาแบบเรียลไทม์ พร้อมข้อความตอบกลับจากผู้ดูแลระบบ</p>
+              </div>
+            </div>
+            <!-- แถบคำอธิบาย Badge สีบอกสถานะ -->
+            <div class="status-legend-bar">
+              <span class="live-sync-indicator"
+                title="ระบบเชื่อมต่อแบบเรียลไทม์ สถานะจะอัปเดตอัตโนมัติทันทีที่ผู้ดูแลระบบปรับเปลี่ยน">
+                <span class="live-dot-pulse"></span> อัปเดตสด (Live Sync)
+              </span>
+              <span class="status-badge-ticket pending">🟡 รอรับเรื่อง</span>
+              <span class="status-badge-ticket in_progress">🔵 กำลังดำเนินการ</span>
+              <span class="status-badge-ticket completed">🟢 เสร็จสิ้น</span>
+            </div>
+          </div>
+
+          <!-- แถบค้นหาแนวนอน (Horizontal Search Toolbar) -->
+          <div class="tracking-toolbar-horizontal">
+            <div class="tracking-search-box">
+              <input type="text" id="ticket-search-query" class="tracking-search-input"
+                placeholder="ค้นหาด้วย ชื่อผู้แจ้ง, เบอร์โทรศัพท์, หรือกลุ่มงาน/แผนก..."
+                onkeydown="if(event.key === 'Enter') searchMyTickets()">
+              <button type="button" class="btn-tracking-search" onclick="searchMyTickets()">
+                <i class="fa-solid fa-magnifying-glass"></i> ค้นหา
+              </button>
+            </div>
+            <button type="button" class="btn-tracking-reset" onclick="resetTrackingView()">
+              <i class="fa-solid fa-rotate"></i> แสดงรายการทั้งหมด
+            </button>
+          </div>
+
+          <!-- ตารางแสดงรายการติดตามผลแนวนอน (Horizontal Table - พอดีหน้าจอ ไม่ต้องเลื่อน) -->
+          <div class="table-responsive-horizontal" id="tickets-table-container">
+            <table class="horizontal-data-table" id="tickets-data-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px; text-align: center;">ลำดับ</th>
+                  <th style="width: 105px;">วันที่ส่งเรื่อง</th>
+                  <th style="width: 135px;">ประเภทคำขอ</th>
+                  <th style="width: 145px;">ผู้แจ้ง / เบอร์</th>
+                  <th style="width: 155px;">กลุ่มงาน / แผนก</th>
+                  <th style="min-width: 170px;">รายละเอียดคำขอ</th>
+                  <th style="width: 115px; text-align: center;">สถานะ</th>
+                  <th style="width: 75px; text-align: center;">ดูข้อมูล</th>
+                </tr>
+              </thead>
+              <tbody id="tickets-table-body">
+                <tr>
+                  <td colspan="8">
+                    <div class="empty-data-state">
+                      <i class="fa-solid fa-spinner fa-spin empty-data-icon" style="color: #7e22ce;"></i>
+                      <p>กำลังเชื่อมต่อและโหลดข้อมูลคำขอ...</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- แถบแบ่งหน้า (Pagination 10 รายการต่อหน้า) -->
+          <div id="tickets-pagination-container" class="tickets-pagination-bar" style="display: none;">
+            <div class="pagination-info" id="pagination-info-text">
+              แสดง 1 - 10 จากทั้งหมด 0 รายการ
+            </div>
+            <div class="pagination-controls" id="pagination-buttons-wrap">
+              <!-- ปุ่มก่อนหน้า 1 2 3 ถัดไป -->
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= Modal แสดงรายละเอียดคำขอ ================= -->
+  <div id="ticket-detail-modal" class="modal-backdrop-custom" style="display: none;" onclick="closeTicketModal(event)">
+    <div class="modal-card-custom" onclick="event.stopPropagation()">
+      <div class="modal-card-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="modal-ticket-badge" class="status-badge-ticket pending">🟡 รอรับเรื่อง</span>
+          <span id="modal-ticket-type-tag" class="ticket-type-pill">เรื่องทั่วไป</span>
+        </div>
+        <button type="button" class="btn-close-modal-icon" onclick="closeTicketModal()" aria-label="ปิดหน้าต่าง">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-card-body">
+        <h3 id="modal-ticket-type" style="margin: 0 0 18px; font-size: 19px; color: #0f172a; font-weight: 700;"></h3>
+
+        <div class="modal-grid-2col">
+          <div class="modal-grid-label">ผู้แจ้ง:</div>
+          <div class="modal-grid-value" id="modal-ticket-fullname" style="font-weight: 600;">-</div>
+
+          <div class="modal-grid-label">กลุ่มงาน / แผนก:</div>
+          <div class="modal-grid-value" id="modal-ticket-department">-</div>
+
+          <div class="modal-grid-label">เบอร์ติดต่อ:</div>
+          <div class="modal-grid-value" id="modal-ticket-phone">-</div>
+
+          <div class="modal-grid-label">วันที่ส่งคำขอ:</div>
+          <div class="modal-grid-value" id="modal-ticket-created">-</div>
+
+          <div class="modal-grid-label">ช่วงเวลาคาดหวัง:</div>
+          <div class="modal-grid-value" id="modal-ticket-schedule">-</div>
+
+          <div class="modal-grid-label">รายละเอียดปัญหา:</div>
+          <div class="modal-grid-value" id="modal-ticket-details"
+            style="white-space: pre-wrap; word-break: break-word; line-height: 1.6;">-</div>
+        </div>
+
+        <div id="modal-ticket-note-section" class="admin-response-box" style="display: none;">
+          <div
+            style="font-weight: 700; color: #7e22ce; margin-bottom: 6px; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-comment-dots"></i> ข้อความตอบกลับจากผู้ดูแลระบบ / ผู้พัฒนา:
+          </div>
+          <div id="modal-ticket-note" style="font-size: 14px; color: #334155; line-height: 1.6; white-space: pre-wrap;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal ยืนยันการส่งคำขอสำเร็จ ================= -->
+  <div id="ticket-success-modal" class="modal-backdrop-custom" style="display: none;">
+    <div class="modal-card-custom" style="max-width: 500px; text-align: center; padding: 36px 30px;">
+      <div
+        style="width: 68px; height: 68px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 style="font-size: 21px; font-weight: 800; color: #0f172a; margin: 0 0 10px;">ส่งข้อมูลคำขอเรียบร้อยแล้ว!</h3>
+      <p style="font-size: 14.5px; color: #64748b; margin: 0 0 26px; line-height: 1.6;">
+        ระบบได้บันทึกคำขอของท่านเรียบร้อยแล้ว และส่งต่อข้อมูลไปยังทีมผู้ดูแลระบบกลุ่มการพยาบาลเพื่อดำเนินการตรวจสอบต่อไป
+      </p>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn-submit-official" style="flex: 1; min-width: 190px;"
+          onclick="goToTrackingFromSuccess()">
+          <i class="fa-solid fa-list-check"></i> ดูผลการติดตามทันที
+        </button>
+        <button type="button" class="btn-tracking-reset" style="padding: 12px 20px;" onclick="closeSuccessModal()">
+          <i class="fa-solid fa-pen-to-square"></i> ส่งเรื่องอื่นต่อ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ปุ่มเลื่อนกลับขึ้นบนสุด -->
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" onclick="scrollToTop()"
+    aria-label="เลื่อนขึ้นบนสุด" title="เลื่อนขึ้นบนสุด">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/app.js?v=5.0"></script>
+  <script>
+    // ================= Client-side Logic สำหรับหน้าติดต่อเรา / ติดตามผล =================
+    // หมายเหตุ: memoryStore และ safeStorage ถูกประกาศและพร้อมใช้งานจาก js/app.js เรียบร้อยแล้ว
+
+    function getApiCandidateBases() {
+      const protocol = window.location.protocol;
+      const host = window.location.hostname;
+      const port = window.location.port;
+      const pathname = window.location.pathname;
+      const candidates = [];
+
+      if (protocol === 'file:' || !host) {
+        return ['http://localhost:4000/api', 'http://127.0.0.1:4000/api'];
+      }
+      if (port === '4000') {
+        return ['/api'];
+      }
+
+      const frontendIdx = pathname.toLowerCase().indexOf('/frontend');
+      if (frontendIdx !== -1) {
+        const subPath = pathname.substring(0, frontendIdx);
+        if (subPath) candidates.push(`${subPath}/api`);
+      }
+      candidates.push('/Nurse/api');
+      candidates.push('/api');
+
+      if (host === 'localhost' || host === '127.0.0.1') {
+        candidates.push('http://localhost:4000/api');
+        candidates.push('http://127.0.0.1:4000/api');
+      }
+      return [...new Set(candidates)];
+    }
+
+    let requestActiveApiBase = null;
+
+    async function fetchApiWithFallback(endpoint, options = {}) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const fetchOptions = { ...options, signal: controller.signal };
+
+      if (requestActiveApiBase) {
+        try {
+          const res = await fetch(`${requestActiveApiBase}${endpoint}`, fetchOptions);
+          clearTimeout(timeoutId);
+          return res;
+        } catch (e) {
+          requestActiveApiBase = null;
+        }
+      }
+
+      const bases = getApiCandidateBases();
+      let lastErr = null;
+      for (const base of bases) {
+        try {
+          const res = await fetch(`${base}${endpoint}`, fetchOptions);
+          if (res.ok || res.status < 500) {
+            requestActiveApiBase = base;
+            clearTimeout(timeoutId);
+            return res;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      clearTimeout(timeoutId);
+      throw lastErr || new Error('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Backend (Port 4000) ได้ กรุณาตรวจสอบว่า start_server.bat เปิดทำงานอยู่');
+    }
+
+    // สลับแท็บแนวนอน (Switch Tabs: 1. แจ้งปัญหา / 2. ติดตามผล)
+    function switchContactTab(tabName) {
+      const reqTabBtn = document.getElementById('tab-nav-request');
+      const trackTabBtn = document.getElementById('tab-nav-tracking');
+      const reqPane = document.getElementById('tab-pane-request');
+      const trackPane = document.getElementById('tab-pane-tracking');
+
+      if (!reqTabBtn || !trackTabBtn || !reqPane || !trackPane) return;
+
+      if (tabName === 'tracking') {
+        reqTabBtn.classList.remove('active');
+        reqTabBtn.setAttribute('aria-selected', 'false');
+        trackTabBtn.classList.add('active');
+        trackTabBtn.setAttribute('aria-selected', 'true');
+
+        reqPane.classList.remove('active');
+        trackPane.classList.add('active');
+
+        // โหลดข้อมูลติดตามผลเมื่อเปิดแท็บ
+        loadMyTickets();
+      } else {
+        trackTabBtn.classList.remove('active');
+        trackTabBtn.setAttribute('aria-selected', 'false');
+        reqTabBtn.classList.add('active');
+        reqTabBtn.setAttribute('aria-selected', 'true');
+
+        trackPane.classList.remove('active');
+        reqPane.classList.add('active');
+      }
+    }
+
+    // จัดการเลือกแผนกเพิ่มเติม
+    function handleDeptChange(selectElem) {
+      const customWrapper = document.getElementById('custom-dept-wrapper');
+      const customInput = document.getElementById('req-custom-dept');
+      if (!customWrapper || !customInput) return;
+
+      if (selectElem.value === 'other') {
+        customWrapper.style.display = 'block';
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrapper.style.display = 'none';
+        customInput.required = false;
+      }
+    }
+
+    // บันทึกและส่งคำขอ
+    async function handleRequestSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-form');
+      const originalBtnText = btn.innerHTML;
+
+      const fullname = document.getElementById('req-fullname').value.trim();
+      const deptSelect = document.getElementById('req-department').value;
+      const customDept = document.getElementById('req-custom-dept').value.trim();
+      const department = deptSelect === 'other' ? customDept : deptSelect;
+      const phone = document.getElementById('req-phone').value.trim();
+      const request_type = document.getElementById('req-type').value;
+      const details = document.getElementById('req-details').value.trim();
+      const expected_start_date = document.getElementById('req-start-date').value;
+      const expected_end_date = document.getElementById('req-end-date').value;
+
+      if (!fullname || !department || !phone || !request_type || !details) {
+        alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งคำขอ...';
+
+      try {
+        const res = await fetchApiWithFallback('/requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullname,
+            department,
+            phone,
+            request_type,
+            details,
+            expected_start_date,
+            expected_end_date
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'เกิดข้อผิดพลาดในการส่งคำขอ');
+        }
+
+        // แสดง Modal สำเร็จ
+        document.getElementById('ticket-success-modal').style.display = 'flex';
+
+        // รีเซ็ตฟอร์ม
+        document.getElementById('system-request-form').reset();
+        document.getElementById('custom-dept-wrapper').style.display = 'none';
+        setDefaultTodayDate();
+
+      } catch (err) {
+        alert('ไม่สามารถส่งคำขอได้: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnText;
+      }
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('ticket-success-modal').style.display = 'none';
+    }
+
+    function goToTrackingFromSuccess() {
+      closeSuccessModal();
+      switchContactTab('tracking');
+    }
+
+    // การแบ่งหน้าและการโหลดคำขอสำหรับติดตามผล
+    const ITEMS_PER_PAGE = 10;
+    let currentTrackingPage = 1;
+    let currentDisplayedTickets = [];
+    let cachedTicketsList = [];
+    let currentOpenTicketDetailId = null;
+
+    async function loadMyTickets(silent = false) {
+      const tbody = document.getElementById('tickets-table-body');
+      if (!tbody) return;
+
+      if (!silent) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-data-state">
+                <i class="fa-solid fa-spinner fa-spin empty-data-icon" style="color: #7e22ce;"></i>
+                <p>กำลังเชื่อมต่อและโหลดข้อมูลคำขอ...</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+
+      try {
+        // ดึงรายการคำขอทั้งหมดโดยไม่ต้องกรอง ID
+        const res = await fetchApiWithFallback('/requests/my');
+        if (!res.ok) throw new Error('โหลดข้อมูลล้มเหลว');
+        const tickets = await res.json();
+        const newTickets = Array.isArray(tickets) ? tickets : [];
+
+        // Detect changed ticket IDs to highlight
+        const changedIds = [];
+        if (silent && cachedTicketsList.length > 0) {
+          newTickets.forEach(nt => {
+            const old = cachedTicketsList.find(ot => ot.id === nt.id);
+            if (old && (old.status !== nt.status || old.admin_note !== nt.admin_note)) {
+              changedIds.push(nt.id);
+            }
+          });
+        }
+
+        cachedTicketsList = newTickets;
+        currentDisplayedTickets = cachedTicketsList;
+
+        renderTicketsWithPagination();
+
+        // Highlight changed rows smoothly
+        changedIds.forEach(id => highlightTicketRow(id));
+
+        // If modal is currently open, live update its contents
+        if (currentOpenTicketDetailId) {
+          const currentTicket = cachedTicketsList.find(t => t.id === currentOpenTicketDetailId);
+          if (currentTicket) {
+            updateOpenModalData(currentTicket);
+          }
+        }
+      } catch (err) {
+        if (!silent) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8">
+                <div class="empty-data-state" style="color: #dc2626; padding: 36px 20px;">
+                  <i class="fa-solid fa-triangle-exclamation empty-data-icon" style="color: #ef4444;"></i>
+                  <p style="font-weight: 700; font-size: 15px; margin: 0 0 6px;">ไม่สามารถเชื่อมต่อข้อมูลคำขอกับระบบได้</p>
+                  <p style="font-size: 13.5px; color: #64748b; margin: 0 0 16px; max-width: 500px; margin-inline: auto; line-height: 1.5;">
+                    ${escapeHtml(err.message || 'โปรดตรวจสอบว่าเปิดใช้งาน Backend Server เรียบร้อยแล้ว')}
+                  </p>
+                  <button type="button" class="btn-tracking-reset" onclick="loadMyTickets()">
+                    <i class="fa-solid fa-rotate"></i> ลองเชื่อมต่อใหม่อีกครั้ง
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+      }
+    }
+
+    // ค้นหาด้วยคำค้นหา (ชื่อผู้แจ้ง, เบอร์โทร, กลุ่มงาน)
+    async function searchMyTickets() {
+      const q = document.getElementById('ticket-search-query').value.trim();
+      const tbody = document.getElementById('tickets-table-body');
+      if (!tbody) return;
+
+      if (!q) {
+        resetTrackingView();
+        return;
+      }
+
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8">
+            <div class="empty-data-state">
+              <i class="fa-solid fa-spinner fa-spin empty-data-icon" style="color: #7e22ce;"></i>
+              <p>กำลังค้นหาข้อมูลคำขอ...</p>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      try {
+        const url = '/requests/my?q=' + encodeURIComponent(q);
+        const res = await fetchApiWithFallback(url);
+        if (!res.ok) throw new Error('ค้นหาล้มเหลว');
+        const tickets = await res.json();
+        currentDisplayedTickets = Array.isArray(tickets) ? tickets : [];
+        currentTrackingPage = 1;
+        renderTicketsWithPagination(true);
+      } catch (err) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-data-state" style="color: #ef4444;">
+                <i class="fa-solid fa-triangle-exclamation empty-data-icon"></i>
+                <p>เกิดข้อผิดพลาดในการค้นหา (${escapeHtml(err.message)})</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function resetTrackingView() {
+      const input = document.getElementById('ticket-search-query');
+      if (input) input.value = '';
+      currentTrackingPage = 1;
+      currentDisplayedTickets = cachedTicketsList;
+      renderTicketsWithPagination();
+    }
+
+    // ควบคุมการแสดงผลตารางพร้อมระบบแบ่งหน้า (10 รายการต่อหน้า)
+    function renderTicketsWithPagination(isSearch = false) {
+      const tickets = currentDisplayedTickets || [];
+      const totalItems = tickets.length;
+      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE) || 1;
+
+      if (currentTrackingPage > totalPages) {
+        currentTrackingPage = totalPages;
+      }
+      if (currentTrackingPage < 1) {
+        currentTrackingPage = 1;
+      }
+
+      const startIndex = (currentTrackingPage - 1) * ITEMS_PER_PAGE;
+      const pageTickets = tickets.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+      renderTicketsTable(pageTickets, isSearch, startIndex);
+      renderPaginationControls(totalItems, totalPages);
+    }
+
+    // เรนเดอร์ตารางแนวนอน
+    function renderTicketsTable(pageTickets, isSearch = false, startIndex = 0) {
+      const tbody = document.getElementById('tickets-table-body');
+      if (!tbody) return;
+
+      if (!pageTickets || pageTickets.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-data-state">
+                <i class="fa-regular fa-folder-open empty-data-icon"></i>
+                <p style="margin: 0 0 6px; font-weight: 600; color: #475569; font-size: 15px;">
+                  ${isSearch ? 'ไม่พบข้อมูลคำขอที่ตรงกับเงื่อนไขการค้นหา' : 'ยังไม่มีรายการคำขอในระบบ'}
+                </p>
+                <div style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">
+                  ${isSearch ? 'โปรดตรวจสอบชื่อผู้แจ้ง เบอร์โทร หรือกลุ่มงานที่พิมพ์อีกครั้ง' : 'เมื่อส่งคำขอผ่านแบบฟอร์ม รายการจะแสดงที่นี่โดยอัตโนมัติ'}
+                </div>
+                ${isSearch ? '<button type="button" class="btn-tracking-reset" onclick="resetTrackingView()"><i class="fa-solid fa-rotate"></i> แสดงรายการทั้งหมด</button>' : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const statusMap = {
+        pending: { label: '🟡 รอรับเรื่อง', cls: 'pending' },
+        in_progress: { label: '🔵 กำลังดำเนินการ', cls: 'in_progress' },
+        completed: { label: '🟢 เสร็จสิ้น', cls: 'completed' }
+      };
+
+      let rowsHtml = '';
+      pageTickets.forEach((t, index) => {
+        const rowNumber = startIndex + index + 1;
+        const st = statusMap[t.status] || statusMap['pending'];
+        const isBug = t.request_type && t.request_type.includes('ปัญหา');
+        const typeTagCls = isBug ? 'bug' : 'feature';
+        const typeTagIcon = isBug ? 'fa-bug' : 'fa-wand-magic-sparkles';
+        const hasAdminNote = t.admin_note && t.admin_note.trim().length > 0;
+
+        // แยกวันที่และเวลาให้กะทัดรัด ไม่ดันคอลัมน์กว้างเกินไป
+        const rawDate = String(t.created_at || '').trim();
+        const dateParts = rawDate.split(' ');
+        const dateStr = dateParts[0] || rawDate;
+        const timeStr = dateParts[1] ? dateParts[1].substring(0, 5) + ' น.' : '';
+
+        rowsHtml += `
+          <tr id="ticket-row-${t.id}" onclick="openTicketDetailModal(${t.id})">
+            <td style="text-align: center;">
+              <span class="row-index-badge">${rowNumber}</span>
+            </td>
+            <td style="white-space: nowrap; font-size: 12.5px; line-height: 1.35;">
+              <div style="font-weight: 600; color: #334155;">${escapeHtml(dateStr)}</div>
+              ${timeStr ? `<div style="font-size: 11px; color: #94a3b8;"><i class="fa-regular fa-clock" style="font-size: 10px;"></i> ${escapeHtml(timeStr)}</div>` : ''}
+            </td>
+            <td>
+              <span class="ticket-type-pill ${typeTagCls}">
+                <i class="fa-solid ${typeTagIcon}"></i> ${escapeHtml(t.request_type)}
+              </span>
+            </td>
+            <td>
+              <div style="font-weight: 700; color: #0f172a; font-size: 13px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(t.fullname)}">${escapeHtml(t.fullname)}</div>
+              <div style="font-size: 12px; color: #0284c7; display: flex; align-items: center; gap: 4px; margin-top: 2px;">
+                <i class="fa-solid fa-phone" style="font-size: 10px;"></i> ${escapeHtml(t.phone)}
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 500; color: #334155; font-size: 12.5px; line-height: 1.35; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(t.department)}">${escapeHtml(t.department)}</div>
+            </td>
+            <td>
+              <div class="ticket-detail-preview">${escapeHtml(t.details)}</div>
+              ${hasAdminNote ? '<div style="margin-top: 3px;"><span class="admin-note-indicator"><i class="fa-solid fa-comment-dots"></i> มีข้อความตอบกลับ</span></div>' : ''}
+            </td>
+            <td style="text-align: center; white-space: nowrap;">
+              <span class="status-badge-ticket ${st.cls}">${st.label}</span>
+            </td>
+            <td style="text-align: center; white-space: nowrap;">
+              <button type="button" class="btn-view-ticket" onclick="event.stopPropagation(); openTicketDetailModal(${t.id})">
+                <i class="fa-regular fa-eye"></i> ดู
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    // เรนเดอร์ปุ่มแบ่งหน้า (Pagination Buttons)
+    function renderPaginationControls(totalItems, totalPages) {
+      const container = document.getElementById('tickets-pagination-container');
+      const infoText = document.getElementById('pagination-info-text');
+      const buttonsWrap = document.getElementById('pagination-buttons-wrap');
+      if (!container || !infoText || !buttonsWrap) return;
+
+      if (totalItems === 0) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'flex';
+
+      const startNum = (currentTrackingPage - 1) * ITEMS_PER_PAGE + 1;
+      const endNum = Math.min(currentTrackingPage * ITEMS_PER_PAGE, totalItems);
+      infoText.innerText = `แสดง ${startNum} - ${endNum} จากทั้งหมด ${totalItems} รายการ`;
+
+      if (totalPages <= 1) {
+        buttonsWrap.innerHTML = `
+          <button type="button" class="btn-page-nav active" disabled>1</button>
+        `;
+        return;
+      }
+
+      let btnHtml = '';
+
+      // ปุ่มก่อนหน้า
+      const prevDisabled = currentTrackingPage === 1 ? 'disabled' : '';
+      btnHtml += `
+        <button type="button" class="btn-page-nav" ${prevDisabled} onclick="goToTrackingPage(${currentTrackingPage - 1})" aria-label="หน้าก่อนหน้า" title="หน้าก่อนหน้า">
+          <i class="fa-solid fa-angle-left"></i> ก่อนหน้า
+        </button>
+      `;
+
+      if (totalPages <= 7) {
+        for (let p = 1; p <= totalPages; p++) {
+          const isActive = p === currentTrackingPage ? 'active' : '';
+          btnHtml += `<button type="button" class="btn-page-nav ${isActive}" onclick="goToTrackingPage(${p})">${p}</button>`;
+        }
+      } else {
+        btnHtml += `<button type="button" class="btn-page-nav ${currentTrackingPage === 1 ? 'active' : ''}" onclick="goToTrackingPage(1)">1</button>`;
+
+        if (currentTrackingPage > 3) {
+          btnHtml += `<span class="pagination-dots">...</span>`;
+        }
+
+        const startP = Math.max(2, currentTrackingPage - 1);
+        const endP = Math.min(totalPages - 1, currentTrackingPage + 1);
+
+        for (let p = startP; p <= endP; p++) {
+          const isActive = p === currentTrackingPage ? 'active' : '';
+          btnHtml += `<button type="button" class="btn-page-nav ${isActive}" onclick="goToTrackingPage(${p})">${p}</button>`;
+        }
+
+        if (currentTrackingPage < totalPages - 2) {
+          btnHtml += `<span class="pagination-dots">...</span>`;
+        }
+
+        btnHtml += `<button type="button" class="btn-page-nav ${currentTrackingPage === totalPages ? 'active' : ''}" onclick="goToTrackingPage(${totalPages})">${totalPages}</button>`;
+      }
+
+      // ปุ่มถัดไป
+      const nextDisabled = currentTrackingPage === totalPages ? 'disabled' : '';
+      btnHtml += `
+        <button type="button" class="btn-page-nav" ${nextDisabled} onclick="goToTrackingPage(${currentTrackingPage + 1})" aria-label="หน้าถัดไป" title="หน้าถัดไป">
+          ถัดไป <i class="fa-solid fa-angle-right"></i>
+        </button>
+      `;
+
+      buttonsWrap.innerHTML = btnHtml;
+    }
+
+    function goToTrackingPage(page) {
+      const totalPages = Math.ceil((currentDisplayedTickets ? currentDisplayedTickets.length : 0) / ITEMS_PER_PAGE) || 1;
+      if (page < 1 || page > totalPages || page === currentTrackingPage) return;
+      currentTrackingPage = page;
+      renderTicketsWithPagination();
+
+      const tableContainer = document.getElementById('tickets-table-container');
+      if (tableContainer && typeof tableContainer.scrollIntoView === 'function') {
+        tableContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // เปิด Modal ดูรายละเอียด
+    function openTicketDetailModal(id) {
+      const t = cachedTicketsList.find(item => item.id === id);
+      if (!t) return;
+      currentOpenTicketDetailId = id;
+
+      const statusMap = {
+        pending: { label: '🟡 รอรับเรื่อง', cls: 'pending' },
+        in_progress: { label: '🔵 กำลังดำเนินการ', cls: 'in_progress' },
+        completed: { label: '🟢 เสร็จสิ้น', cls: 'completed' }
+      };
+      const st = statusMap[t.status] || statusMap['pending'];
+
+      const badge = document.getElementById('modal-ticket-badge');
+      badge.className = 'status-badge-ticket ' + st.cls;
+      badge.innerText = st.label;
+
+      const typeTag = document.getElementById('modal-ticket-type-tag');
+      const isBug = t.request_type && t.request_type.includes('ปัญหา');
+      typeTag.className = 'ticket-type-pill ' + (isBug ? 'bug' : 'feature');
+      typeTag.innerHTML = '<i class="fa-solid ' + (isBug ? 'fa-bug' : 'fa-wand-magic-sparkles') + '"></i> ' + escapeHtml(t.request_type);
+
+      document.getElementById('modal-ticket-type').innerText = t.request_type;
+      document.getElementById('modal-ticket-fullname').innerText = t.fullname;
+      document.getElementById('modal-ticket-department').innerText = t.department;
+      document.getElementById('modal-ticket-phone').innerText = t.phone;
+      document.getElementById('modal-ticket-created').innerText = t.created_at;
+
+      let scheduleText = 'ไม่ได้ระบุช่วงเวลา';
+      if (t.expected_start_date || t.expected_end_date) {
+        scheduleText = (t.expected_start_date || 'เริ่มทันที') + ' ถึง ' + (t.expected_end_date || 'ไม่มีกำหนดสิ้นสุด');
+      }
+      document.getElementById('modal-ticket-schedule').innerText = scheduleText;
+      document.getElementById('modal-ticket-details').innerText = t.details;
+
+      const noteSection = document.getElementById('modal-ticket-note-section');
+      if (t.admin_note && t.admin_note.trim()) {
+        document.getElementById('modal-ticket-note').innerText = t.admin_note;
+        noteSection.style.display = 'block';
+      } else {
+        noteSection.style.display = 'none';
+      }
+
+      document.getElementById('ticket-detail-modal').style.display = 'flex';
+    }
+
+    function closeTicketModal(e) {
+      if (!e || e.target.id === 'ticket-detail-modal' || e.target.closest('.btn-close-modal-icon')) {
+        document.getElementById('ticket-detail-modal').style.display = 'none';
+        currentOpenTicketDetailId = null;
+      }
+    }
+
+    // ================= REAL-TIME EVENT SYNC =================
+    function handleRealtimeIncomingEvent(data) {
+      if (!data || !data.type) return;
+
+      if (data.type === 'STATUS_UPDATED') {
+        const id = Number(data.id);
+        const target = cachedTicketsList.find(t => t.id === id);
+        if (target) {
+          target.status = data.status;
+          if (data.admin_note !== undefined) {
+            target.admin_note = data.admin_note;
+          }
+          renderTicketsWithPagination();
+          highlightTicketRow(id);
+
+          if (currentOpenTicketDetailId === id) {
+            updateOpenModalData(target);
+          }
+        }
+        // Silent reload in background to ensure database consistency
+        loadMyTickets(true);
+      } else if (data.type === 'NEW_REQUEST' || data.type === 'REQUEST_DELETED') {
+        loadMyTickets(true);
+      }
+    }
+
+    function initRealtimeSync() {
+      // 1. Cross-tab BroadcastChannel (Same Browser Instant Sync)
+      if (typeof BroadcastChannel !== 'undefined') {
+        try {
+          const bc = new BroadcastChannel('nurse_system_requests');
+          bc.onmessage = (evt) => {
+            handleRealtimeIncomingEvent(evt.data);
+          };
+        } catch (e) { }
+      }
+
+      // 2. LocalStorage StorageEvent
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'nurse_requests_last_update' && e.newValue) {
+          try {
+            const parsed = JSON.parse(e.newValue);
+            handleRealtimeIncomingEvent(parsed);
+          } catch (err) { }
+        }
+      });
+
+      // 3. Network-level Server-Sent Events (SSE) (Multi-device Realtime Sync)
+      try {
+        const sseUrl = requestActiveApiBase + '/api/requests/events';
+        const evtSource = new EventSource(sseUrl);
+
+        evtSource.onmessage = (evt) => {
+          try {
+            const payload = JSON.parse(evt.data);
+            handleRealtimeIncomingEvent(payload);
+          } catch (e) { }
+        };
+
+        evtSource.onerror = () => {
+          // Browser will automatically retry connecting
+        };
+      } catch (err) {
+        console.warn('SSE connection notice:', err);
+      }
+
+      // 4. Background heartbeat poller every 6 seconds if on tracking tab
+      setInterval(() => {
+        const trackingPane = document.getElementById('tab-pane-tracking');
+        if (trackingPane && trackingPane.classList.contains('active')) {
+          loadMyTickets(true);
+        }
+      }, 6000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function setDefaultTodayDate() {
+      const startDateInput = document.getElementById('req-start-date');
+      const endDateInput = document.getElementById('req-end-date');
+      if (startDateInput) {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const todayStr = `${year}-${month}-${day}`;
+        startDateInput.value = todayStr;
+        if (endDateInput) {
+          endDateInput.min = todayStr;
+        }
+      }
+    }
+
+    // เริ่มต้นหน้า
+    document.addEventListener('DOMContentLoaded', () => {
+      setDefaultTodayDate();
+      const startInput = document.getElementById('req-start-date');
+      const endInput = document.getElementById('req-end-date');
+      if (startInput && endInput) {
+        startInput.addEventListener('change', () => {
+          if (startInput.value) {
+            endInput.min = startInput.value;
+          }
+        });
+      }
+      initRealtimeSync();
+      if (window.location.hash === '#tracking') {
+        switchContactTab('tracking');
+      }
+    });
+
+    // เรียกทันทีเผื่อ DOM โหลดพร้อมแล้ว
+    setDefaultTodayDate();
+
+    // ส่งออกฟังก์ชันสู่ Global Scope เพื่อความปลอดภัยในการเรียกผ่าน onclick
+    window.switchContactTab = switchContactTab;
+    window.handleDeptChange = handleDeptChange;
+    window.handleRequestSubmit = handleRequestSubmit;
+    window.closeSuccessModal = closeSuccessModal;
+    window.goToTrackingFromSuccess = goToTrackingFromSuccess;
+    window.loadMyTickets = loadMyTickets;
+    window.searchMyTickets = searchMyTickets;
+    window.resetTrackingView = resetTrackingView;
+    window.openTicketDetailModal = openTicketDetailModal;
+    window.closeTicketModal = closeTicketModal;
+    window.goToTrackingPage = goToTrackingPage;
+  </script>
+</body>
+
+</html>

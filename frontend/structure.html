@@ -4,16 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>หน่วยงานภายใน - กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>หน่วยงานภายใน (16 กลุ่มงาน) - กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
   <style>
     /* ==========================================================================
        สไตล์โครงสร้างการบริหารระดับ High-Tech Enterprise Healthcare
@@ -277,7 +280,7 @@
       box-shadow: 0 4px 14px rgba(132, 51, 156, 0.3);
     }
 
-    /* 3. ตารางการ์ด 17 กลุ่มงานการพยาบาล สไตล์รูปที่สอง (Units V2 Grid) */
+    /* 3. ตารางการ์ด 16 กลุ่มงานการพยาบาล สไตล์รูปที่สอง (Units V2 Grid) */
     .units-v2-grid,
     .groups-grid {
       display: grid !important;
@@ -353,12 +356,21 @@
       transform: scale(1.08) !important;
     }
 
-    .unit-card-v2-illustration svg,
-    .unit-card-v2-illustration img {
+    .unit-card-v2-illustration svg {
       width: 100% !important;
       height: 100% !important;
       max-width: 120px !important;
       max-height: 110px !important;
+      object-fit: contain !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+
+    .unit-card-v2-illustration img {
+      width: 78px !important;
+      height: 78px !important;
+      max-width: 78px !important;
+      max-height: 78px !important;
       object-fit: contain !important;
       display: block !important;
       margin: 0 auto !important;
@@ -384,30 +396,6 @@
       gap: 8px !important;
       width: 100% !important;
       margin-top: auto !important;
-    }
-
-    .unit-website-link {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 6px !important;
-      color: #84339c !important;
-      font-size: 14px !important;
-      font-weight: 600 !important;
-      text-decoration: none !important;
-      transition: color 0.2s ease, transform 0.2s ease !important;
-    }
-
-    .unit-website-link:hover {
-      color: #6c2682 !important;
-      transform: translateY(-1px) !important;
-    }
-
-    .unit-website-subtext {
-      font-size: 11.5px !important;
-      color: #94a3b8 !important;
-      font-weight: 400 !important;
-      margin-top: -6px !important;
     }
 
     .unit-detail-link-btn {
@@ -461,7 +449,7 @@
     <div class="navbar-container">
       <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
@@ -499,7 +487,7 @@
               <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
               <div class="dropdown-item-text">
                 <strong>หน่วยงานภายใน</strong>
-                <span>17 กลุ่มงานการพยาบาลและผังบริหาร</span>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
               </div>
             </a>
             <a href="strategy.html" class="dropdown-item" role="menuitem">
@@ -509,11 +497,11 @@
                 <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
               </div>
             </a>
-            <a href="kpi.html" class="dropdown-item" role="menuitem">
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
               <div class="dropdown-item-text">
                 <strong>ตัวชี้วัด (KPI)</strong>
-                <span>เป้าหมายคุณภาพและความสำเร็จ</span>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
               </div>
             </a>
           </div>
@@ -554,6 +542,30 @@
                 <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
               </div>
             </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -585,14 +597,14 @@
         <a href="calendar.html" class="nav-btn">
           <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
         </a>
-
-        <a href="javascript:void(0)" class="nav-btn"
-          onclick="alert('งานวิจัยและวิชาการ กำลังอยู่ในระหว่างอัปเดตข้อมูล')">
-          <i class="fa-solid fa-book-open"></i> งานวิจัยและวิชาการ
+<!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
+        
+        <!-- เมนูแจ้งปัญหา/ปรับปรุงเว็บไซต์ -->
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
         </a>
 
-        <!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
-        <a href="login.html" id="nav-login-link" class="nav-btn btn-nav-login">
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
           <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
         </a>
       </nav>
@@ -611,7 +623,7 @@
           หน่วยงานภายใน
         </h1>
         <p style="font-size: 15px; color: #64748b; margin: 0;">
-          ข้อมูลและช่องทางติดต่อหน่วยงานภายใน (17 กลุ่มงานการพยาบาล โรงพยาบาลแม่สอด จังหวัดตาก)
+          ข้อมูลและช่องทางติดต่อหน่วยงานภายใน (16 กลุ่มงานการพยาบาล โรงพยาบาลแม่สอด จังหวัดตาก)
         </p>
 
         <!-- แถบสลับหน้าย่อย -->
@@ -620,22 +632,22 @@
           <a href="structure.html" class="subpage-tab-link active"><i class="fa-solid fa-hospital-user"></i>
             หน่วยงานภายใน</a>
           <a href="strategy.html" class="subpage-tab-link"><i class="fa-solid fa-chart-line"></i> แผนยุทธศาสตร์</a>
-          <a href="kpi.html" class="subpage-tab-link"><i class="fa-solid fa-arrow-trend-up"></i> ตัวชี้วัด (KPI)</a>
+          <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="subpage-tab-link"><i class="fa-solid fa-arrow-trend-up"></i> ตัวชี้วัด (KPI)</a>
           <a href="calendar.html" class="subpage-tab-link"><i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม</a>
         </div>
       </div>
 
-      <!-- แถบสลับมุมมองระหว่าง 17 กลุ่มงาน (สไตล์รูปที่สอง) และ ผังสายการบังคับบัญชาบริหาร -->
+      <!-- แถบสลับมุมมองระหว่าง 16 กลุ่มงาน (สไตล์รูปที่สอง) และ ผังสายการบังคับบัญชาบริหาร -->
       <div style="display: flex; gap: 10px; margin: 24px 0 16px; flex-wrap: wrap;">
         <button type="button" class="cluster-filter-btn active" id="btn-mode-cards" onclick="toggleStructureMode('cards')">
-          <i class="fa-solid fa-table-cells-large"></i> 17 กลุ่มงานการพยาบาล
+          <i class="fa-solid fa-table-cells-large"></i> 16 กลุ่มงานการพยาบาล
         </button>
         <button type="button" class="cluster-filter-btn" id="btn-mode-tree" onclick="toggleStructureMode('tree')">
           <i class="fa-solid fa-sitemap"></i> ผังสายการบังคับบัญชา
         </button>
       </div>
 
-      <!-- ================= มุมมองที่ 1: 17 กลุ่มงานการพยาบาล สไตล์รูปที่สอง ================= -->
+      <!-- ================= มุมมองที่ 1: 16 กลุ่มงานการพยาบาล สไตล์รูปที่สอง ================= -->
       <div id="view-cards-container">
         <div class="internal-units-header">
           <h2>หน่วยงานภายใน</h2>
@@ -652,7 +664,7 @@
 
           <div class="cluster-filter-nav">
             <button type="button" class="cluster-filter-btn active" onclick="filterOrgCluster('all', this)">
-              <i class="fa-solid fa-layer-group"></i> ทั้งหมด (17 กลุ่มงาน)
+              <i class="fa-solid fa-layer-group"></i> ทั้งหมด (16 กลุ่มงาน)
             </button>
             <button type="button" class="cluster-filter-btn" onclick="filterOrgCluster('critical', this)">
               <i class="fa-solid fa-truck-medical" style="color: #ea580c;"></i> วิกฤต ฉุกเฉิน & ผู้ป่วยนอก
@@ -669,7 +681,7 @@
           </div>
         </div>
 
-        <!-- กริดแสดงการ์ดทั้ง 17 กลุ่มงาน (สไตล์รูปที่สอง) -->
+        <!-- กริดแสดงการ์ดทั้ง 16 กลุ่มงาน (สไตล์รูปที่สอง) -->
         <div class="units-v2-grid" id="groups-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin-top: 20px;">
           <!-- Rendered dynamically by JavaScript from js/units-data.js -->
         </div>
@@ -826,7 +838,7 @@
           </li>
           <li>
             <a href="structure.html">
-              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (17 กลุ่มงาน)
+              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (16 กลุ่มงาน)
             </a>
           </li>
           <li>
@@ -851,8 +863,8 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <script src="js/app.js?v=3.2"></script>
-  <script src="js/units-data.js?v=3.2"></script>
+  <script src="js/app.js?v=5.2"></script>
+  <script src="js/units-data.js?v=5.2"></script>
   <script>
     let currentFilter = 'all';
     let currentSearchKeyword = '';
@@ -877,12 +889,14 @@
       }
     }
 
-    // ฟังก์ชันเรนเดอร์การ์ดทั้ง 17 กลุ่มงานตามแบบรูปที่สอง
+    let loadedUnits = (typeof unitsData !== 'undefined') ? unitsData : [];
+
+    // ฟังก์ชันเรนเดอร์การ์ดทั้ง 16 กลุ่มงานตามแบบรูปที่สอง
     function renderOrgUnits() {
       const container = document.getElementById('groups-container');
       if (!container) return;
 
-      const dataSource = typeof unitsData !== 'undefined' ? unitsData : [];
+      const dataSource = loadedUnits;
 
       let list = currentFilter === 'all'
         ? dataSource
@@ -909,25 +923,18 @@
       }
 
       container.innerHTML = list.map(u => `
-        <article class="unit-card-v2" onclick="handleCardNavigate('${u.detailUrl}')" style="cursor: pointer; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 26px 18px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.04); box-sizing: border-box;">
-          <!-- 1. ภาพไอคอนเวกเตอร์สไตล์รูปที่สอง (ทั้ง 17 กลุ่มการพยาบาล) -->
+        <article class="unit-card-v2" onclick="handleCardNavigate('${u.detailUrl}')" style="cursor: pointer; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 26px 18px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.04); box-sizing: border-box; transition: all 0.2s ease;">
+          <!-- 1. ภาพไอคอนเวกเตอร์สไตล์รูปที่สอง (ทั้ง 16 กลุ่มการพยาบาล) -->
           <div class="unit-card-v2-illustration" style="width: 120px; height: 110px; max-width: 120px; max-height: 110px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; overflow: hidden;">
-            ${u.iconSvg || `<img src="${u.iconImage || 'images/logo.png'}" alt="${u.name}" style="max-width:100%; max-height:100%;">`}
+            ${u.iconImage ? `<img src="${u.iconImage}" alt="${u.name}" style="max-width:100%; max-height:100%; object-fit:contain;">` : (u.iconSvg || `<img src="images/logonurse.jpg" alt="${u.name}" style="max-width:100%; max-height:100%;">`)}
           </div>
 
           <!-- 2. ชื่อกลุ่มงาน -->
           <h3 class="unit-card-v2-title" style="font-size: 15.5px; font-weight: 700; color: #230534; line-height: 1.45; margin: 0 0 16px 0; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center;">${u.name}</h3>
 
-          <!-- 3. ลิงก์และปุ่มกด -->
-          <div class="unit-card-v2-actions" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin-top: auto;">
-            <!-- โค้ดไว้ให้ว่าเมื่อคลิกแล้วจะเด้งไปหน้าเว็บต่างๆ (เปิดในแท็บใหม่) -->
-            <a href="${u.websiteUrl}" target="_blank" rel="noopener noreferrer" class="unit-website-link" onclick="event.stopPropagation()" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #84339c; font-size: 14px; font-weight: 600; text-decoration: none;">
-              เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-            <span class="unit-website-subtext" style="font-size: 11.5px; color: #a885bd; font-weight: 400; margin-top: -6px;">เปิดในแท็บใหม่</span>
-
-            <!-- โค้ดไว้ให้ในการเมื่อคลิกแล้วจะโหลดอีกหน้านึงเพื่อดูข้อมูล -->
-            <a href="${u.detailUrl}" class="unit-detail-link-btn" onclick="event.stopPropagation()" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #faf0fc; color: #84339c; border: 1px solid #f2d2fa; padding: 6px 14px; border-radius: 50px; font-size: 12.5px; font-weight: 600; text-decoration: none; width: 100%; margin-top: 6px; box-sizing: border-box;">
+          <!-- 3. ปุ่มกดดูข้อมูลกลุ่มงาน (ลบลิงก์เข้าสู่เว็บไซต์ออกตามคำขอ) -->
+          <div class="unit-card-v2-actions" style="width: 100%; margin-top: auto;">
+            <a href="${u.detailUrl}" class="unit-detail-link-btn" onclick="event.stopPropagation()" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #faf0fc; color: #84339c; border: 1.5px solid #f2d2fa; padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; text-decoration: none; width: 100%; box-sizing: border-box; transition: all 0.2s ease;">
               <i class="fa-solid fa-circle-info"></i> ดูข้อมูลกลุ่มงาน
             </a>
           </div>
@@ -955,8 +962,29 @@
       renderOrgUnits();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    async function initUnitsData() {
+      // 1. ลองดึงข้อมูลจาก API ผ่าน fetchWithFallback
+      if (typeof fetchWithFallback === 'function') {
+        try {
+          const apiUnits = await fetchWithFallback(`/units?t=${Date.now()}`);
+          if (Array.isArray(apiUnits) && apiUnits.length > 0) {
+            loadedUnits = apiUnits.map(au => {
+              const local = (typeof unitsData !== 'undefined') ? unitsData.find(u => u.id === au.id) : null;
+              return {
+                ...au,
+                iconSvg: (local && local.iconSvg) || null
+              };
+            });
+          }
+        } catch (e) {
+          console.warn('API units fetch failed, using local unitsData:', e);
+        }
+      }
       renderOrgUnits();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initUnitsData();
     });
   </script>
 </body>

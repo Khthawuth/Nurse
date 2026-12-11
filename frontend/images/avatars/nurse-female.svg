@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf0fc"/>
+      <stop offset="100%" stop-color="#ffe4f2"/>
+    </linearGradient>
+    <linearGradient id="hairF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d1b36"/>
+      <stop offset="100%" stop-color="#1a0f20"/>
+    </linearGradient>
+    <linearGradient id="uniformF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgF)" stroke="#ff51a3" stroke-width="3"/>
+  <!-- Hair Behind -->
+  <path d="M38 52 C38 32 82 32 82 52 C82 66 78 78 78 82 L42 82 C42 78 38 66 38 52 Z" fill="url(#hairF)"/>
+  <!-- Shoulders & Uniform -->
+  <path d="M24 116 C24 92 40 82 60 82 C80 82 96 92 96 116 Z" fill="url(#uniformF)" stroke="#84339c" stroke-width="2.5"/>
+  <path d="M52 82 L60 96 L68 82 Z" fill="#ff51a3"/>
+  <path d="M60 96 L60 116" stroke="#84339c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Neck -->
+  <rect x="52" y="70" width="16" height="16" rx="4" fill="#ffd1b3"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="56" rx="19" ry="22" fill="#ffe0cc"/>
+  <!-- Hair Front / Bangs -->
+  <path d="M41 46 C44 34 76 34 79 46 C76 42 66 40 60 42 C54 40 44 42 41 46 Z" fill="url(#hairF)"/>
+  <!-- Eyes -->
+  <circle cx="53" cy="56" r="2.5" fill="#2d1b36"/>
+  <circle cx="67" cy="56" r="2.5" fill="#2d1b36"/>
+  <circle cx="54" cy="55" r="0.8" fill="#ffffff"/>
+  <circle cx="68" cy="55" r="0.8" fill="#ffffff"/>
+  <!-- Smile -->
+  <path d="M55 64 Q60 69 65 64" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+  <!-- Cheeks -->
+  <circle cx="49" cy="62" r="3.5" fill="#f43f5e" opacity="0.25"/>
+  <circle cx="71" cy="62" r="3.5" fill="#f43f5e" opacity="0.25"/>
+  <!-- Nurse Cap -->
+  <path d="M44 36 L76 36 L72 26 L48 26 Z" fill="#ffffff" stroke="#84339c" stroke-width="2"/>
+  <path d="M44 36 Q60 40 76 36" fill="#ffffff" stroke="#84339c" stroke-width="2"/>
+  <!-- Nurse Cap Stripe -->
+  <path d="M50 31 L70 31" stroke="#84339c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

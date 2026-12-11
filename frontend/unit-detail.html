@@ -4,16 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title id="page-title">ข้อมูลหน่วยงานภายใน - กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
   <style>
     .unit-detail-header-card {
       background: linear-gradient(135deg, #faf0fc 0%, #ffffff 50%, #f8fafc 100%);
@@ -180,21 +183,373 @@
     .leader-profile-box {
       display: flex;
       align-items: center;
-      gap: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      gap: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+      border: 1.5px solid #ebd5f7;
+      border-radius: 18px;
       padding: 18px;
       margin-top: 14px;
+      box-shadow: 0 4px 16px rgba(132, 51, 156, 0.06);
+    }
+
+    .leader-portrait-wrap {
+      position: relative;
+      width: 94px;
+      height: 122px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #84339c;
+      box-shadow: 0 6px 18px rgba(132, 51, 156, 0.22);
+      background: #fdfaff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .leader-portrait-wrap:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(132, 51, 156, 0.32);
+      border-color: #6c2682;
     }
 
     .leader-profile-img {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border: 3px solid #84339c;
-      box-shadow: 0 4px 12px rgba(132, 51, 156, 0.2);
+      object-position: center 12%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .leader-portrait-wrap:hover .leader-profile-img {
+      transform: scale(1.06);
+    }
+
+    .leader-profile-img.is-svg {
+      object-fit: contain !important;
+      padding: 10px;
+      background: linear-gradient(180deg, #fdf4ff 0%, #fae8ff 100%);
+    }
+
+    .portrait-zoom-badge {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .leader-portrait-wrap:hover .portrait-zoom-badge,
+    .member-portrait-wrap:hover .portrait-zoom-badge {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .subunit-member-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1.5px solid #edf2f7;
+      border-radius: 14px;
+      padding: 10px 14px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .subunit-member-card:hover {
+      border-color: #d8b4fe;
+      background: #fdfaff;
+      box-shadow: 0 6px 18px rgba(132, 51, 156, 0.08);
+      transform: translateX(3px);
+    }
+
+    /* Subunit Collapsible Accordion (ตามรูปตัวอย่าง) */
+    .subunit-accordion-item {
+      background: #ffffff;
+      border: 1.5px solid #edf2f7;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+      transition: all 0.25s ease;
+    }
+
+    .subunit-accordion-item:hover {
+      border-color: #e2d4ea;
+    }
+
+    .subunit-accordion-item.is-open {
+      border-color: #ebd5f7;
+      box-shadow: 0 4px 14px rgba(132, 51, 156, 0.07);
+    }
+
+    .subunit-accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      user-select: none;
+      background: #ffffff;
+      transition: background-color 0.2s ease;
+    }
+
+    .subunit-accordion-header:hover {
+      background: #faf7fc;
+    }
+
+    .subunit-accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e1b4b;
+      min-width: 0;
+    }
+
+    .subunit-chevron-icon {
+      font-size: 13px;
+      color: #64748b;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+      width: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .subunit-accordion-item.is-open .subunit-chevron-icon {
+      transform: rotate(180deg);
+      color: #84339c;
+    }
+
+    .subunit-accordion-header-left span.subunit-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .subunit-count-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 3px 12px;
+      border-radius: 9999px;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .subunit-accordion-item.is-open .subunit-count-badge {
+      background: #faf0fc;
+      color: #84339c;
+      border-color: #f2d2fa;
+    }
+
+    .subunit-accordion-body {
+      display: none;
+      padding: 14px 16px 16px 16px;
+      border-top: 1px solid #f1f5f9;
+      background: #ffffff;
+      animation: subunitFadeDown 0.2s ease-out;
+    }
+
+    .subunit-accordion-item.is-open .subunit-accordion-body {
+      display: block;
+    }
+
+    @keyframes subunitFadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .member-portrait-wrap {
+      position: relative;
+      width: 66px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #84339c;
+      box-shadow: 0 3px 10px rgba(132, 51, 156, 0.15);
+      background: #fdfaff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .member-portrait-wrap:hover {
+      transform: scale(1.04);
+      border-color: #6c2682;
+      box-shadow: 0 6px 16px rgba(132, 51, 156, 0.26);
+    }
+
+    .member-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .member-portrait-wrap:hover .member-portrait-img {
+      transform: scale(1.07);
+    }
+
+    .member-portrait-img.is-svg {
+      object-fit: contain !important;
+      padding: 6px;
+      background: linear-gradient(180deg, #fdf4ff 0%, #fae8ff 100%);
+    }
+
+    /* Lightbox Modal */
+    .photo-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-modal-backdrop.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .photo-modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPopIn {
+      0% {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .photo-modal-header {
+      background: linear-gradient(135deg, #4c1d95 0%, #84339c 100%);
+      padding: 16px 20px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .photo-modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .photo-modal-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .photo-modal-body {
+      padding: 24px 20px 20px;
+      text-align: center;
+      background: #fbfbfb;
+    }
+
+    .photo-modal-img-container {
+      display: inline-block;
+      width: 220px;
+      height: 285px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3.5px solid #84339c;
+      box-shadow: 0 10px 28px rgba(132, 51, 156, 0.25);
+      background: #ffffff;
+    }
+
+    .photo-modal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .photo-modal-img.is-svg {
+      object-fit: contain !important;
+      padding: 14px;
+      background: linear-gradient(180deg, #fdf4ff 0%, #fae8ff 100%);
+    }
+
+    .photo-modal-footer {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .btn-close-photo-modal {
+      background: #84339c;
+      color: #ffffff;
+      border: none;
+      padding: 9px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(132, 51, 156, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-close-photo-modal:hover {
+      background: #6c2682;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(132, 51, 156, 0.35);
     }
 
     .duty-list {
@@ -250,16 +605,1083 @@
       font-weight: 600;
       margin-top: 2px;
     }
+
+    /* Personnel & Team Members Section Styles */
+    .unit-team-section {
+      margin-top: 32px;
+    }
+
+    .leader-highlight-card {
+      background: linear-gradient(135deg, #faf0fc 0%, #fdf4ff 50%, #ffffff 100%);
+      border: 1.5px solid #f2d2fa;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(132, 51, 156, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .leader-highlight-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .leader-highlight-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid #84339c;
+      box-shadow: 0 6px 16px rgba(132, 51, 156, 0.22);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .leader-highlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #84339c 0%, #6c2682 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(132, 51, 156, 0.25);
+    }
+
+    .leader-highlight-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .leader-highlight-pos {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .subunit-block {
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    }
+
+    .subunit-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #f1f5f9;
+    }
+
+    .subunit-header i {
+      color: #84339c;
+      font-size: 16px;
+    }
+
+    .subunit-members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: all 0.2s ease;
+    }
+
+    .member-card:hover {
+      background: #ffffff;
+      border-color: #d8b4e2;
+      box-shadow: 0 4px 14px rgba(132, 51, 156, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .member-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #84339c;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .member-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .member-role-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #84339c;
+      background: #faf0fc;
+      border: 1px solid #f2d2fa;
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: normal;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .member-pos {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* ================= Canva Showcase Section ================= */
+    .unit-canva-section {
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    .canva-showcase-card {
+      background: #ffffff;
+      border: 1.5px solid #ebd5f7;
+      border-radius: 22px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 6px 24px -4px rgba(132, 51, 156, 0.07), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .canva-showcase-card:hover {
+      border-color: #d8b4e2;
+      box-shadow: 0 12px 30px -4px rgba(132, 51, 156, 0.12);
+    }
+
+    .canva-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .canva-actions-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .btn-canva-external {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #faf5ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-canva-external:hover {
+      background: linear-gradient(135deg, #84339c 0%, #a855f7 100%);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(132, 51, 156, 0.28);
+    }
+
+    .canva-responsive-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      /* 16:9 Aspect Ratio */
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+      border: 1px solid #cbd5e1;
+    }
+
+    .canva-responsive-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .canva-responsive-container:fullscreen,
+    .canva-responsive-container:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      padding-top: 0 !important;
+      border-radius: 0 !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canva-responsive-container:fullscreen iframe,
+    .canva-responsive-container:-webkit-full-screen iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+    }
+
+    #detail-pdf-container:fullscreen,
+    #detail-pdf-container:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      background: #000 !important;
+    }
+
+    /* ================= Activity Gallery Section ================= */
+    .unit-activity-section {
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    .activity-search-box {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .activity-search-box input {
+      width: 100%;
+      padding: 10px 16px 10px 42px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+      color: #0f172a;
+    }
+
+    .activity-search-box input:focus {
+      outline: none;
+      border-color: #84339c;
+      background: #ffffff;
+      box-shadow: 0 0 0 3.5px rgba(132, 51, 156, 0.12);
+    }
+
+    .activity-search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .activity-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .activity-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .activity-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-3px);
+      border-color: #d8b4fe;
+      box-shadow: 0 10px 24px rgba(132, 51, 156, 0.08);
+    }
+
+    .act-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .act-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .act-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #faf0fc;
+      color: #84339c;
+      border: 1px solid #f2d2fa;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .activity-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      line-height: 1.4;
+    }
+
+    .activity-card-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.55;
+      margin: 0 0 12px 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Collage Containers */
+    .act-collage-wrap {
+      margin-top: auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+    }
+
+    /* 1 Photo */
+    .act-collage-1 {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .act-collage-1 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .act-collage-1:hover img {
+      transform: scale(1.04);
+    }
+
+    /* 2 Photos */
+    .act-collage-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      height: 165px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .act-collage-2 .act-photo-item {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .act-collage-2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .act-collage-2 .act-photo-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* 3 Photos */
+    .act-collage-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      height: 190px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .act-collage-3 .act-photo-main {
+      grid-row: 1 / 3;
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .act-collage-3 .act-photo-sub {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .act-collage-3 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .act-collage-3 div:hover img {
+      transform: scale(1.06);
+    }
+
+    /* 4+ Photos */
+    .act-collage-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .act-collage-4 .act-photo-item {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .act-collage-4 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .act-collage-4 .act-photo-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Overlay for +N Photos */
+    .act-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 2;
+    }
+
+    .act-photo-overlay:hover {
+      background: rgba(132, 51, 156, 0.85);
+    }
+
+    .act-overlay-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .act-overlay-text {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.95;
+      margin-top: 3px;
+    }
+
+    .act-hover-zoom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      opacity: 0;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .act-collage-1:hover .act-hover-zoom,
+    .act-photo-item:hover .act-hover-zoom,
+    .act-photo-main:hover .act-hover-zoom,
+    .act-photo-sub:hover .act-hover-zoom {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .btn-activity-card-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #faf0fc;
+      color: #84339c;
+      border: 1.5px solid #f2d2fa;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-activity-card-action:hover {
+      background: #84339c;
+      color: #ffffff;
+      border-color: #84339c;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(132, 51, 156, 0.2);
+    }
+
+    /* ================= Activity Lightbox Modal ================= */
+    .activity-lightbox-card {
+      max-width: 980px !important;
+      width: 95% !important;
+      background: #090d16 !important;
+      border: 1px solid #334155 !important;
+      border-radius: 20px !important;
+      overflow: hidden !important;
+    }
+
+    .activity-lightbox-card .photo-modal-header {
+      background: #111827 !important;
+      border-bottom: 1px solid #1f2937 !important;
+      color: #ffffff !important;
+      padding: 14px 20px !important;
+    }
+
+    .activity-lightbox-card .photo-modal-header span {
+      color: #ffffff !important;
+    }
+
+    .activity-lightbox-card .photo-modal-close {
+      color: #94a3b8 !important;
+    }
+
+    .activity-lightbox-card .photo-modal-close:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+      max-height: 65vh;
+      background: #050811;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .lightbox-main-img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.2s ease;
+      border-radius: 10px;
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .lightbox-nav-btn:hover {
+      background: #84339c;
+      border-color: #84339c;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .lightbox-nav-btn.prev {
+      left: 14px;
+    }
+
+    .lightbox-nav-btn.next {
+      right: 14px;
+    }
+
+    .lightbox-caption-bar {
+      padding: 12px 20px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid #1f2937;
+    }
+
+    .lightbox-counter-badge {
+      background: #84339c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .lightbox-thumbs-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 20px;
+      background: #080c14;
+      border-top: 1px solid #1e293b;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 #080c14;
+    }
+
+    .lightbox-thumb-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .lightbox-thumb-item:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    .lightbox-thumb-item.active {
+      border-color: #c084fc;
+      opacity: 1;
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+      transform: scale(1.05);
+    }
+
+    /* ========================================================
+       Coverflow 3D Carousel (Modern React/Shadcn Style)
+       ======================================================== */
+    .coverflow-carousel-container {
+      width: 100%;
+      position: relative;
+      padding: 10px 0 20px;
+      user-select: none;
+      --cf-card: clamp(190px, 24vw, 290px);
+    }
+
+    .cf-viewport {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 0 35px;
+      outline: none;
+      cursor: grab;
+      touch-action: pan-y;
+      border-radius: 16px;
+    }
+
+    .cf-viewport:active {
+      cursor: grabbing;
+    }
+
+    .cf-stage {
+      position: relative;
+      height: var(--cf-card);
+      transform-style: preserve-3d;
+      margin: 0 auto;
+    }
+
+    .cf-card {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: var(--cf-card);
+      height: var(--cf-card);
+      aspect-ratio: 1 / 1;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: #f1f5f9;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.22), 0 8px 12px -6px rgba(0, 0, 0, 0.12);
+      will-change: transform, opacity;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .cf-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.3s ease;
+    }
+
+    .cf-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .cf-card .cf-card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .cf-card .cf-card-overlay-btn {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      color: #84339c;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 50px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      border: 1.5px solid rgba(132, 51, 156, 0.25);
+      cursor: pointer;
+      z-index: 20;
+      outline: none;
+    }
+
+    .cf-card .cf-card-overlay-btn i {
+      pointer-events: none;
+    }
+
+    .cf-card.is-active {
+      box-shadow: 0 25px 35px -8px rgba(132, 51, 156, 0.3), 0 10px 15px -5px rgba(0, 0, 0, 0.1);
+      border-color: #d8b4fe;
+    }
+
+    .cf-card.is-active .cf-card-overlay-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cf-card.is-active .cf-card-overlay-btn:hover {
+      background: #84339c;
+      color: #ffffff;
+      transform: translateX(-50%) scale(1.06);
+      box-shadow: 0 6px 20px rgba(132, 51, 156, 0.35);
+      border-color: #84339c;
+    }
+
+    .cf-card.is-active .cf-card-overlay-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    /* Nav buttons */
+    .cf-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 300;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+
+    .cf-nav-btn i {
+      pointer-events: none;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .cf-nav-btn:hover {
+      background: #84339c;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+      border-color: #84339c;
+      box-shadow: 0 8px 24px rgba(132, 51, 156, 0.35);
+    }
+
+    .cf-nav-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .cf-nav-prev {
+      left: 16px;
+    }
+
+    .cf-nav-next {
+      right: 16px;
+    }
+
+    .cf-nav-prev:hover i {
+      transform: translateX(-2px);
+    }
+
+    .cf-nav-next:hover i {
+      transform: translateX(2px);
+    }
+
+    /* Captions */
+    .cf-caption-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      animation: cfFadeIn 0.3s ease;
+    }
+
+    @keyframes cfFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cf-caption-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .cf-caption-desc {
+      font-size: 13.5px;
+      color: #64748b;
+      margin: 4px 0 0;
+      max-width: 620px;
+    }
+
+    .cf-meta-list {
+      margin: 14px auto 0;
+      width: 100%;
+      max-width: 290px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+    }
+
+    .cf-meta-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .cf-meta-item:last-child {
+      border-bottom: none;
+    }
+
+    .cf-meta-label {
+      color: #64748b;
+    }
+
+    .cf-meta-val {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Pagination dots */
+    .cf-pagination {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #84339c;
+      opacity: 0.25;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .cf-dot.active {
+      opacity: 1;
+      width: 24px;
+      border-radius: 10px;
+    }
+
+    /* Switcher tabs */
+    .activity-view-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .act-view-toggle {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .act-view-toggle:hover {
+      color: #1e293b;
+    }
+
+    .act-view-toggle.active {
+      background: #ffffff;
+      color: #84339c;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
   </style>
 </head>
 
 <body>
+  <!-- แถบความคืบหน้าการเลื่อนหน้าจอ (Top Scroll Progress Bar) -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
   <!-- ================= 1. แถบเมนูด้านบน (Sticky Navbar) ================= -->
   <header class="navbar-wrapper" id="main-header">
     <div class="navbar-container">
       <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
@@ -297,7 +1719,7 @@
               <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
               <div class="dropdown-item-text">
                 <strong>หน่วยงานภายใน</strong>
-                <span>17 กลุ่มงานการพยาบาลและผังบริหาร</span>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
               </div>
             </a>
             <a href="strategy.html" class="dropdown-item" role="menuitem">
@@ -307,11 +1729,12 @@
                 <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
               </div>
             </a>
-            <a href="kpi.html" class="dropdown-item" role="menuitem">
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item"
+              role="menuitem">
               <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
               <div class="dropdown-item-text">
                 <strong>ตัวชี้วัด (KPI)</strong>
-                <span>เป้าหมายคุณภาพและความสำเร็จ</span>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
               </div>
             </a>
           </div>
@@ -352,7 +1775,33 @@
                 <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
               </div>
             </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
           </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
         <!-- ดรอปดาวน์: ข่าวสารและกิจกรรม -->
         <div class="nav-dropdown">
           <button type="button" class="nav-btn" onclick="toggleDropdown('news-menu')" aria-expanded="false"
@@ -381,15 +1830,16 @@
         <a href="calendar.html" class="nav-btn">
           <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
         </a>
-
-        <!-- งานวิจัยและวิชาการ -->
-        <a href="javascript:void(0)" class="nav-btn"
-          onclick="alert('งานวิจัยและวิชาการ กำลังอยู่ในระหว่างอัปเดตข้อมูล')">
-          <i class="fa-solid fa-book-open"></i> งานวิจัยและวิชาการ
-        </a>
+<!-- งานวิจัยและวิชาการ -->
 
         <!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
-        <a href="login.html" id="nav-login-link" class="nav-btn btn-nav-login">
+
+        <!-- เมนูแจ้งปัญหา/ปรับปรุงเว็บไซต์ -->
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
+        </a>
+
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
           <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
         </a>
       </nav>
@@ -401,7 +1851,8 @@
     <div class="subpage-card">
       <!-- Breadcrumb -->
       <nav aria-label="breadcrumb" style="margin-bottom: 20px;">
-        <ol style="display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: #64748b;">
+        <ol
+          style="display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: #64748b;">
           <li><a href="index.html" style="color: #84339c; text-decoration: none;">หน้าแรก</a></li>
           <li>/</li>
           <li><a href="structure.html" style="color: #84339c; text-decoration: none;">หน่วยงานภายใน</a></li>
@@ -422,11 +1873,7 @@
           <p class="unit-detail-desc" id="detail-desc">คำอธิบายภาพรวมและภารกิจหลักของหน่วยงาน</p>
 
           <div class="unit-detail-buttons">
-            <!-- โค้ดสำหรับคลิกแล้วจะเด้งไปหน้าเว็บภายนอก (เปิดในแท็บใหม่) -->
-            <a href="#" target="_blank" rel="noopener noreferrer" id="detail-website-btn" class="btn-unit-action-ext">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> เข้าสู่เว็บไซต์หน่วยงาน (เปิดในแท็บใหม่)
-            </a>
-            <!-- ปุ่มย้อนกลับ -->
+            <!-- ปุ่มย้อนกลับสู่หน่วยงานภายใน (ลบปุ่มเข้าสู่เว็บไซต์หน่วยงานออกตามคำขอ) -->
             <a href="structure.html" class="btn-unit-action-back">
               <i class="fa-solid fa-arrow-left"></i> ย้อนกลับสู่หน่วยงานภายใน
             </a>
@@ -435,9 +1882,11 @@
       </div>
 
       <!-- รายละเอียดแบ่ง 2 คอลัมน์ -->
+      <!-- รายละเอียดแบ่ง 2 คอลัมน์ -->
       <div class="unit-detail-grid">
-        <!-- คอลัมน์ซ้าย: ภารกิจและขอบเขตบริการ -->
+        <!-- คอลัมน์ซ้าย: ภารกิจ, ขอบเขต, ภาพกิจกรรม, สไลด์ Canva และสถานที่ติดต่อ -->
         <div>
+          <!-- 1. พันธกิจและหน้าที่ความรับผิดชอบ -->
           <div class="info-card-box">
             <h3><i class="fa-solid fa-bullseye" style="color: #84339c;"></i> พันธกิจและหน้าที่ความรับผิดชอบ</h3>
             <ul class="duty-list" id="detail-duties">
@@ -445,47 +1894,106 @@
             </ul>
           </div>
 
+          <!-- 2. ขอบเขตการให้บริการทางคลินิก -->
           <div class="info-card-box">
             <h3><i class="fa-solid fa-stethoscope" style="color: #0284c7;"></i> ขอบเขตการให้บริการทางคลินิก</h3>
             <p id="detail-services" style="font-size: 14.5px; color: var(--slate-700); line-height: 1.7; margin: 0;">
               ให้บริการดูแลผู้ป่วยด้วยมาตรฐานวิชาชีพการพยาบาลขั้นสูง พร้อมอุปกรณ์และเทคโนโลยีทางการแพทย์ที่ทันสมัย
             </p>
           </div>
-        </div>
 
-        <!-- คอลัมน์ขวา: ผู้บริหารหน่วยงาน และข้อมูลติดต่อ -->
-        <div>
-          <div class="info-card-box">
-            <h3><i class="fa-solid fa-user-tie" style="color: #84339c;"></i> หัวหน้ากลุ่มงาน / ผู้รับผิดชอบ</h3>
-            <div class="leader-profile-box">
-              <img id="detail-leader-img" src="" alt="หัวหน้ากลุ่มงาน" class="leader-profile-img">
-              <div>
-                <div id="detail-leader-name" style="font-size: 16px; font-weight: 800; color: #0f172a;">พว. สมศรี ใจดี</div>
-                <div id="detail-leader-pos" style="font-size: 13px; color: #64748b; margin-top: 3px;">หัวหน้ากลุ่มงาน</div>
-              </div>
-            </div>
-
-            <div style="margin-top: 20px;">
-              <strong style="font-size: 13.5px; color: #334155; display: block; margin-bottom: 10px;">
-                <i class="fa-solid fa-users" style="color: #84339c;"></i> ข้อมูลกำลังคนในหน่วยงาน:
-              </strong>
-              <div class="staff-count-row">
-                <div class="staff-count-pill">
-                  <div class="staff-count-num" id="detail-rn-count">18</div>
-                  <div class="staff-count-label">พยาบาลวิชาชีพ (RN)</div>
+          <!-- 3. ภาพกิจกรรมและผลงานกลุ่มงาน (มาต่อหัวข้อขอบเขตการให้บริการทางคลินิก) -->
+          <section class="unit-activity-section" id="section-activities">
+            <div class="info-card-box">
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div
+                    style="width: 42px; height: 42px; border-radius: 12px; background: #faf0fc; color: #84339c; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 1.5px solid #f2d2fa;">
+                    <i class="fa-solid fa-images"></i>
+                  </div>
+                  <div>
+                    <h3
+                      style="margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; border-bottom: none; padding-bottom: 0;">
+                      ภาพกิจกรรมและผลงานกลุ่มงาน</h3>
+                    <p style="margin: 2px 0 0; font-size: 13px; color: #64748b;">ภาพบรรยากาศการปฏิบัติงาน
+                      กิจกรรมพัฒนาคุณภาพ และการบริการทางพยาบาล</p>
+                  </div>
                 </div>
-                <div class="staff-count-pill">
-                  <div class="staff-count-num" id="detail-tn-count">4</div>
-                  <div class="staff-count-label">พยาบาลเทคนิค (TN)</div>
-                </div>
-                <div class="staff-count-pill">
-                  <div class="staff-count-num" id="detail-pn-count">8</div>
-                  <div class="staff-count-label">ผู้ช่วยพยาบาล (PN)</div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span id="activity-count-badge"
+                    style="background: #faf0fc; color: #84339c; font-size: 13px; font-weight: 700; padding: 5px 16px; border-radius: 9999px; border: 1.5px solid #f2d2fa; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-camera-retro"></i> 0 กิจกรรม
+                  </span>
                 </div>
               </div>
-            </div>
-          </div>
 
+              <!-- 3D Coverflow Carousel Container -->
+              <div id="unit-activities-coverflow-wrapper">
+                <div id="unit-activities-coverflow"></div>
+              </div>
+
+              <!-- ช่องค้นหากิจกรรม (จะแสดงอัตโนมัติเมื่อมีกิจกรรมจำนวนมาก) -->
+              <div class="activity-search-box" id="activity-search-box" style="display: none;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="activity-search-input" placeholder="ค้นหาชื่อกิจกรรม หรือรายละเอียดกิจกรรม..."
+                  oninput="handleActivitySearch(this.value)">
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. สไลด์นำเสนอผลงานและวิชาการ (Canva Presentation) (มาต่อหัวข้อรูปภาพกิจกรรม) -->
+          <!-- 4. สไลด์นำเสนอผลงาน Canva หรือ เอกสาร PDF -->
+          <section class="unit-canva-section" id="section-canva" style="display: none;">
+            <div class="canva-showcase-card">
+              <div class="canva-header-bar">
+                <!-- Switcher หากมีทั้ง Canva และ PDF -->
+                <div id="presentation-switch-group" style="display: none; gap: 6px; align-items: center;">
+                  <button type="button" id="btn-toggle-view-canva" onclick="switchDetailPresentationView('canva')"
+                    style="padding: 6px 14px; font-size: 12.5px; font-weight: 700; border-radius: 9999px; border: 1px solid #7d2ae8; background: #faf5ff; color: #7d2ae8; cursor: pointer;">
+                    <i class="fa-solid fa-desktop"></i> สไลด์ Canva
+                  </button>
+                  <button type="button" id="btn-toggle-view-pdf" onclick="switchDetailPresentationView('pdf')"
+                    style="padding: 6px 14px; font-size: 12.5px; font-weight: 700; border-radius: 9999px; border: 1px solid #dc2626; background: #fef2f2; color: #dc2626; cursor: pointer;">
+                    <i class="fa-solid fa-file-pdf"></i> เอกสาร PDF
+                  </button>
+                </div>
+                <div class="canva-actions-group">
+                  <button type="button" id="btn-fullscreen-toggle" onclick="togglePresentationFullscreen()"
+                    class="btn-canva-external" style="cursor: pointer;" title="ดูสไลด์แบบเต็มหน้าจอ (Fullscreen)">
+                    <i class="fa-solid fa-expand"></i> ดูเต็มหน้าจอ
+                  </button>
+                  <a id="btn-open-canva-external" href="#" target="_blank" rel="noopener noreferrer"
+                    class="btn-canva-external" style="display: none;" title="เปิดสไลด์ Canva ในแท็บใหม่">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดดูสไลด์เต็มหน้าจอ
+                  </a>
+                  <a id="btn-open-pdf-external" href="#" target="_blank" rel="noopener noreferrer"
+                    class="btn-canva-external"
+                    style="display: none; background: #fef2f2; color: #dc2626; border-color: #fecaca;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดไฟล์ PDF
+                  </a>
+                  <a id="btn-download-pdf-external" href="#" download class="btn-canva-external"
+                    style="display: none; background: #f0fdf4; color: #16a34a; border-color: #bbf7d0;">
+                    <i class="fa-solid fa-download"></i> ดาวน์โหลด PDF
+                  </a>
+                </div>
+              </div>
+
+              <!-- Canva Container (16:9) -->
+              <div class="canva-responsive-container" id="detail-canva-container" style="display: none;">
+                <iframe id="canva-iframe" src="" allowfullscreen="allowfullscreen" allow="fullscreen"
+                  loading="lazy"></iframe>
+              </div>
+
+              <!-- PDF Container -->
+              <div id="detail-pdf-container"
+                style="display: none; width: 100%; height: 600px; border-radius: 16px; overflow: hidden; background: #334155; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1); border: 1px solid #cbd5e1;">
+                <iframe id="pdf-iframe" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. สถานที่ตั้งและช่องทางติดต่อ (อยู่ส่วนท้ายต่อกับ canva) -->
           <div class="info-card-box">
             <h3><i class="fa-solid fa-location-dot" style="color: #ea580c;"></i> สถานที่ตั้งและช่องทางติดต่อ</h3>
             <div style="font-size: 14px; color: #475569; display: flex; flex-direction: column; gap: 12px;">
@@ -510,6 +2018,87 @@
             </div>
           </div>
         </div>
+
+        <!-- คอลัมน์ขวา: โซนหัวหน้ากลุ่มงานและทำเนียบบุคลากรตามหน่วยงาน (ย้ายมาอยู่โซนนี้ตามคำขอ) -->
+        <div>
+          <div class="info-card-box">
+            <h3><i class="fa-solid fa-user-tie" style="color: #84339c;"></i> หัวหน้ากลุ่มงาน / ผู้รับผิดชอบ</h3>
+            <div class="leader-profile-box">
+              <div class="leader-portrait-wrap" onclick="openLeaderPhotoModal()" title="คลิกเพื่อดูภาพขนาดใหญ่">
+                <img id="detail-leader-img" src="" alt="หัวหน้ากลุ่มงาน" class="leader-profile-img">
+                <div class="portrait-zoom-badge" title="คลิกเพื่อดูภาพขนาดใหญ่"><i
+                    class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <span
+                  style="display:inline-block; font-size:12px; font-weight:700; background:#faf0fc; color:#84339c; padding:3px 10px; border-radius:50px; border:1px solid #f2d2fa; margin-bottom:6px;">
+                  <i class="fa-solid fa-crown" style="margin-right: 4px;"></i> หัวหน้ากลุ่มงาน / ผู้รับผิดชอบ
+                </span>
+                <div id="detail-leader-name"
+                  style="font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.35;">พว. สมศรี ใจดี</div>
+                <div id="detail-leader-pos"
+                  style="font-size: 13.5px; color: #475569; margin-top: 4px; line-height: 1.45;">หัวหน้ากลุ่มงาน</div>
+                <div style="margin-top: 6px;">
+                  <button type="button" onclick="openLeaderPhotoModal()"
+                    style="background: none; border: none; padding: 0; color: #84339c; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                    <i class="fa-solid fa-expand"></i> ดูภาพขนาดใหญ่
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <strong style="font-size: 13.5px; color: #334155; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-users" style="color: #84339c;"></i> ข้อมูลกำลังคนในหน่วยงาน:
+                </strong>
+                <a id="btn-admin-edit-staff" href="#"
+                  style="display: none; font-size: 12px; color: #84339c; background: #faf0fc; border: 1.5px solid #f2d2fa; padding: 4px 12px; border-radius: 9999px; text-decoration: none; font-weight: 700; transition: all 0.2s;"
+                  title="แก้ไขจำนวนกำลังคนในหน้าแอดมิน">
+                  <i class="fa-solid fa-pen-to-square"></i> แก้ไขจำนวนกำลังคน (Admin)
+                </a>
+              </div>
+              <div class="staff-count-row" id="detail-staff-count-row">
+                <div class="staff-count-pill">
+                  <div class="staff-count-num" id="detail-rn-count">18</div>
+                  <div class="staff-count-label">พยาบาลวิชาชีพ (RN)</div>
+                </div>
+                <div class="staff-count-pill" id="detail-tn-box">
+                  <div class="staff-count-num" id="detail-tn-count">4</div>
+                  <div class="staff-count-label">พยาบาลเทคนิค (TN)</div>
+                </div>
+                <div class="staff-count-pill">
+                  <div class="staff-count-num" id="detail-pn-count">8</div>
+                  <div class="staff-count-label">ผู้ช่วยพยาบาล (PN)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ทำเนียบบุคลากรและทีมงานย่อย (ย้ายมาอยู่โซนนี้และไล่ลำดับลงมาตามหน่วยงาน) -->
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1.5px dashed #e2e8f0;">
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+                <strong style="font-size: 14.5px; color: #1e1b4b; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-sitemap" style="color: #84339c;"></i> โครงสร้างบุคลากรตามหน่วยงาน
+                </strong>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button type="button" id="btn-toggle-all-subunits" onclick="toggleAllSubunits()"
+                    style="display: none; background: #faf0fc; color: #84339c; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; border: 1px solid #f2d2fa; cursor: pointer; align-items: center; gap: 4px; transition: all 0.2s;"
+                    title="คลิกเพื่อพับหรือขยายทุกหน่วยงานย่อย">
+                    <i class="fa-solid fa-chevron-down" id="icon-toggle-all-subunits"></i> <span
+                      id="text-toggle-all-subunits">ขยายทั้งหมด</span>
+                  </button>
+                  <span id="detail-team-count-badge"
+                    style="background: #faf0fc; color: #84339c; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; border: 1px solid #f2d2fa;"></span>
+                </div>
+              </div>
+              <div id="detail-subunits-container">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -520,7 +2109,8 @@
       <div class="footer-col footer-about">
         <h4>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h4>
         <p>
-          มุ่งมั่นพัฒนาการบริการพยาบาลที่ได้มาตรฐานสากล บริการด้วยหัวใจความเป็นมนุษย์ ดำรงไว้ซึ่งจริยธรรมวิชาชีพ เพื่อสุขภาวะที่ดีของผู้รับบริการในพื้นที่ชายแดน
+          มุ่งมั่นพัฒนาการบริการพยาบาลที่ได้มาตรฐานสากล บริการด้วยหัวใจความเป็นมนุษย์ ดำรงไว้ซึ่งจริยธรรมวิชาชีพ
+          เพื่อสุขภาวะที่ดีของผู้รับบริการในพื้นที่ชายแดน
         </p>
 
         <div class="footer-emergency-card">
@@ -551,7 +2141,8 @@
           </li>
           <li>
             <i class="fa-solid fa-clock"></i>
-            <span>เปิดทำการ: แผนก OPD (จันทร์ - ศุกร์ 08:00 - 16:30 น.) / แผนกอุบัติเหตุ-ฉุกเฉิน (บริการ 24 ชั่วโมง)</span>
+            <span>เปิดทำการ: แผนก OPD (จันทร์ - ศุกร์ 08:00 - 16:30 น.) / แผนกอุบัติเหตุ-ฉุกเฉิน (บริการ 24
+              ชั่วโมง)</span>
           </li>
         </ul>
       </div>
@@ -581,7 +2172,7 @@
           </li>
           <li>
             <a href="structure.html">
-              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (17 กลุ่มงาน)
+              <i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (16 กลุ่มงาน)
             </a>
           </li>
           <li>
@@ -605,44 +2196,155 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <script src="js/app.js?v=3.2"></script>
-  <script src="js/units-data.js?v=3.2"></script>
+  <!-- Lightbox Modal สำหรับแสดงรูปภาพบุคลากรขนาดใหญ่ คมชัด เป็นทางการ -->
+  <div id="photo-preview-modal" class="photo-modal-backdrop" onclick="closePhotoModal(event)">
+    <div class="photo-modal-card" onclick="event.stopPropagation()">
+      <div class="photo-modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-id-badge"></i> ข้อมูลภาพถ่ายบุคลากรทางการพยาบาล
+        </div>
+        <button type="button" class="photo-modal-close" onclick="closePhotoModal()" aria-label="ปิด">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="photo-modal-body">
+        <div class="photo-modal-img-container">
+          <img id="photo-modal-img" src="" alt="ภาพบุคลากร" class="photo-modal-img"
+            onerror="this.src='images/avatars/nurse-female.svg'; this.classList.add('is-svg');">
+        </div>
+        <div style="margin-top: 18px; text-align: center;">
+          <div id="photo-modal-role-badge"></div>
+          <h4 id="photo-modal-name"
+            style="font-size: 19px; font-weight: 800; color: #0f172a; margin: 6px 0 4px 0; line-height: 1.35;"></h4>
+          <p id="photo-modal-pos" style="font-size: 14px; color: #475569; margin: 0; line-height: 1.45;"></p>
+        </div>
+      </div>
+
+      <div class="photo-modal-footer">
+        <button type="button" class="btn-close-photo-modal" onclick="closePhotoModal()">
+          <i class="fa-solid fa-check" style="margin-right: 4px;"></i> ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal สำหรับแสดงภาพกิจกรรมขนาดใหญ่ พร้อมปุ่มเลื่อนหน้า/หลัง -->
+  <div id="activity-lightbox-modal" class="photo-modal-backdrop" onclick="closeActivityLightbox(event)">
+    <div class="photo-modal-card activity-lightbox-card" onclick="event.stopPropagation()">
+      <div class="photo-modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-camera" style="color: #c084fc;"></i>
+          <span id="lightbox-activity-title"
+            style="font-weight: 700; font-size: 15px; color: #ffffff;">ภาพกิจกรรม</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a id="lightbox-full-link" href="#" target="_blank" rel="noopener noreferrer"
+            style="color: #c084fc; font-size: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 50px; transition: all 0.2s;"
+            title="เปิดดูภาพขนาดเต็มต้นฉบับ">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>ดูภาพต้นฉบับ</span>
+          </a>
+          <button type="button" class="photo-modal-close" onclick="closeActivityLightbox()" aria-label="ปิด">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="photo-modal-body" style="padding: 0; position: relative; background: #090d16;">
+        <div class="lightbox-img-wrap">
+          <button type="button" class="lightbox-nav-btn prev" id="btn-lightbox-prev" onclick="lightboxNav(-1)"
+            aria-label="ภาพก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <img id="lightbox-current-img" src="" alt="ภาพกิจกรรม" class="lightbox-main-img">
+          <button type="button" class="lightbox-nav-btn next" id="btn-lightbox-next" onclick="lightboxNav(1)"
+            aria-label="ภาพถัดไป">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="lightbox-caption-bar">
+          <div style="min-width: 0; flex: 1;">
+            <div id="lightbox-caption-desc"
+              style="font-size: 14px; color: #f8fafc; font-weight: 500; line-height: 1.4;"></div>
+            <div id="lightbox-caption-date" style="font-size: 12px; color: #94a3b8; margin-top: 3px;"></div>
+          </div>
+          <div id="lightbox-counter" class="lightbox-counter-badge">1 / 1</div>
+        </div>
+        <!-- Thumbnail strip at bottom of lightbox -->
+        <div class="lightbox-thumbs-strip" id="lightbox-thumbs-strip"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=5.2"></script>
+  <script src="js/units-data.js?v=5.2"></script>
   <script>
     // ดึงค่า ID จาก URL เช่น unit-detail.html?id=1
     const urlParams = new URLSearchParams(window.location.search);
     const unitId = parseInt(urlParams.get('id')) || 1;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      // ค้นหาข้อมูลกลุ่มงานจาก unitsData
-      const unit = (typeof unitsData !== 'undefined' && unitsData.find(u => u.id === unitId)) || null;
+    async function loadUnitDetail() {
+      let unit = null;
+
+      // 1. ดึงข้อมูลจาก API ของ Backend ผ่าน fetchWithFallback
+      if (typeof fetchWithFallback === 'function') {
+        try {
+          unit = await fetchWithFallback(`/units/${unitId}?t=${Date.now()}`);
+        } catch (err) {
+          console.warn('API fetch failed, falling back to unitsData:', err);
+        }
+      }
+
+      // 2. ถ้าต่อ Backend ไม่ได้ ให้ใช้ข้อมูลจากไฟล์ units-data.js
+      if (!unit && typeof unitsData !== 'undefined') {
+        const found = unitsData.find(u => u.id === unitId);
+        if (found) unit = { ...found };
+      }
+
+      // 3. ผสานข้อมูลอัปเดตล่าสุดที่บันทึกไว้ใน safeStorage (กรณีแก้ไขหรือออฟไลน์)
+      try {
+        const storageVal = typeof safeStorage !== 'undefined' ? safeStorage.getItem(`unit_override_${unitId}`) : localStorage.getItem(`unit_override_${unitId}`);
+        if (storageVal) {
+          const parsed = JSON.parse(storageVal);
+          if (parsed) {
+            unit = { ...(unit || {}), ...parsed };
+            if (parsed.canva_url && !unit.canvaUrl) unit.canvaUrl = parsed.canva_url;
+            if (parsed.canvaUrl && !unit.canva_url) unit.canva_url = parsed.canvaUrl;
+            if (parsed.canva_pdf && !unit.canvaPdf) unit.canvaPdf = parsed.canva_pdf;
+            if (parsed.canvaPdf && !unit.canva_pdf) unit.canva_pdf = parsed.canvaPdf;
+          }
+        }
+      } catch (e) { }
 
       if (!unit) {
         document.getElementById('detail-title').innerText = 'ไม่พบข้อมูลกลุ่มงาน';
         return;
       }
 
+      renderUnitDetail(unit);
+    }
+
+    function renderUnitDetail(unit) {
       document.getElementById('page-title').innerText = `${unit.name} - กลุ่มการพยาบาล โรงพยาบาลแม่สอด`;
       document.getElementById('breadcrumb-current').innerText = unit.name;
-      document.getElementById('detail-cluster').innerText = unit.clusterLabel;
+      document.getElementById('detail-cluster').innerText = unit.clusterLabel || 'กลุ่มงานการพยาบาล';
       document.getElementById('detail-title').innerText = unit.name;
       document.getElementById('detail-desc').innerText = unit.desc || `ภารกิจการพยาบาลและการดูแลผู้ป่วยเฉพาะทางตามมาตรฐานวิชาชีพ กลุ่มงานการพยาบาล โรงพยาบาลแม่สอด`;
-      
-      // ลิงก์สำหรับเด้งไปหน้าเว็บต่างๆ (เปิดในแท็บใหม่)
-      const websiteBtn = document.getElementById('detail-website-btn');
-      websiteBtn.href = unit.websiteUrl || '#';
 
       // ไอคอนภาพการ์ด
       const iconBox = document.getElementById('detail-icon-box');
-      if (unit.iconSvg) {
+      if (unit.iconImage) {
+        iconBox.innerHTML = `<img src="${unit.iconImage}" alt="${unit.name}" style="max-width:100%; max-height:100%; object-fit:contain;">`;
+      } else if (unit.iconSvg) {
         iconBox.innerHTML = unit.iconSvg;
       } else {
-        iconBox.innerHTML = `<img src="${unit.iconImage || 'images/logo.png'}" alt="${unit.name}">`;
+        iconBox.innerHTML = `<img src="images/logonurse.jpg" alt="${unit.name}">`;
       }
 
       // ภารกิจและหน้าที่
       const dutiesContainer = document.getElementById('detail-duties');
-      if (unit.duties && unit.duties.length > 0) {
-        dutiesContainer.innerHTML = unit.duties.map(d => `<li>${d}</li>`).join('');
+      const duties = typeof unit.duties === 'string' ? JSON.parse(unit.duties) : unit.duties;
+      if (duties && duties.length > 0) {
+        dutiesContainer.innerHTML = duties.map(d => `<li>${d}</li>`).join('');
       } else {
         dutiesContainer.innerHTML = `
           <li>ให้การดูแลและพยาบาลผู้ป่วยด้วยความปลอดภัยตามมาตรฐานวิชาชีพ</li>
@@ -656,20 +2358,1082 @@
         document.getElementById('detail-services').innerText = unit.services;
       }
 
-      // หัวหน้ากลุ่มงาน
-      document.getElementById('detail-leader-img').src = unit.avatar;
-      document.getElementById('detail-leader-name').innerText = unit.leader;
-      document.getElementById('detail-leader-pos').innerText = unit.leaderPos;
+      // หัวหน้ากลุ่มงาน (Profile Box)
+      const leaderImg = (typeof resolveMediaUrl === 'function' ? resolveMediaUrl(unit.avatar) : unit.avatar) || 'images/avatars/nurse-female.svg';
+      const leaderImgEl = document.getElementById('detail-leader-img');
+      leaderImgEl.src = leaderImg;
+      if (leaderImg.toLowerCase().includes('.svg')) {
+        leaderImgEl.classList.add('is-svg');
+      } else {
+        leaderImgEl.classList.remove('is-svg');
+      }
+      leaderImgEl.onerror = function () {
+        this.src = 'images/avatars/nurse-female.svg';
+        this.classList.add('is-svg');
+      };
+      document.getElementById('detail-leader-name').innerText = unit.leader || '-';
+      document.getElementById('detail-leader-pos').innerText = unit.leaderPos || unit.leader_pos || 'หัวหน้ากลุ่มงาน';
+      window.currentUnitLeader = {
+        img: leaderImg,
+        name: unit.leader || '-',
+        pos: unit.leaderPos || unit.leader_pos || 'หัวหน้ากลุ่มงาน'
+      };
 
-      // สถิติกำลังคน
-      document.getElementById('detail-rn-count').innerText = unit.rnCount || 16;
-      document.getElementById('detail-tn-count').innerText = unit.tnCount || 4;
-      document.getElementById('detail-pn-count').innerText = unit.pnCount || 8;
+      // ตรวจสอบว่าเป็นกลุ่มงานการพยาบาลผู้ป่วยศัลยกรรมหรือไม่ (คง TN ไว้เฉพาะกลุ่มงานนี้)
+      const isSurgicalUnit = (unit.id === 8 || (unit.name && unit.name.includes('ศัลยกรรม')));
 
-      // ติดต่อ
+      // สถิติกำลังคน (RN, TN, PN)
+      const rnVal = (unit.rnCount !== undefined && unit.rnCount !== null) ? unit.rnCount : (unit.rn_count !== undefined && unit.rn_count !== null ? unit.rn_count : 0);
+      const tnVal = (unit.tnCount !== undefined && unit.tnCount !== null) ? unit.tnCount : (unit.tn_count !== undefined && unit.tn_count !== null ? unit.tn_count : 0);
+      const pnVal = (unit.pnCount !== undefined && unit.pnCount !== null) ? unit.pnCount : (unit.pn_count !== undefined && unit.pn_count !== null ? unit.pn_count : 0);
+
+      document.getElementById('detail-rn-count').innerText = rnVal;
+      document.getElementById('detail-pn-count').innerText = pnVal;
+
+      const tnBox = document.getElementById('detail-tn-box');
+      const staffRow = document.getElementById('detail-staff-count-row');
+      if (isSurgicalUnit) {
+        if (tnBox) {
+          tnBox.style.display = 'block';
+          document.getElementById('detail-tn-count').innerText = tnVal;
+        }
+        if (staffRow) staffRow.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      } else {
+        if (tnBox) tnBox.style.display = 'none';
+        if (staffRow) staffRow.style.gridTemplateColumns = 'repeat(2, 1fr)';
+      }
+
+      // แสดงปุ่มแก้ไขด่วนไปยังหน้าแอดมินหมวด 16 กลุ่มงานหากล็อกอินอยู่
+      try {
+        const token = (typeof safeStorage !== 'undefined' ? safeStorage.getItem('nursing_token') : localStorage.getItem('nursing_token'));
+        const editBtn = document.getElementById('btn-admin-edit-staff');
+        if (editBtn) {
+          if (token) {
+            editBtn.href = `admin.html?unitId=${unit.id || unitId}#units`;
+            editBtn.style.display = 'inline-flex';
+            editBtn.style.alignItems = 'center';
+            editBtn.style.gap = '5px';
+          } else {
+            editBtn.style.display = 'none';
+          }
+        }
+      } catch (e) { }
+
+      // ข้อมูลติดต่อ
       document.getElementById('detail-location').innerText = unit.location || 'อาคารเฉลิมพระเกียรติฯ โรงพยาบาลแม่สอด';
-      document.getElementById('detail-phone').innerText = unit.phone || '1387';
+      document.getElementById('detail-phone').innerText = unit.phone || '-';
       document.getElementById('detail-hours').innerText = unit.hours || 'เปิดบริการตลอด 24 ชั่วโมง';
+
+      // รายชื่อลูกทีมและหน่วยย่อย (ย้ายมาโซนนี้และจัดเรียงเป็น Accordion พับ/ขยาย ตามรูปที่ 1)
+      const subunitsContainer = document.getElementById('detail-subunits-container');
+      const toggleAllBtn = document.getElementById('btn-toggle-all-subunits');
+      const teamData = typeof unit.team === 'string' ? JSON.parse(unit.team || '[]') : (unit.team || []);
+
+      if (subunitsContainer && Array.isArray(teamData) && teamData.length > 0) {
+        let totalMembers = 0;
+        let html = '';
+
+        teamData.forEach((sub, sIdx) => {
+          const members = sub.members || [];
+          totalMembers += members.length;
+
+          const subRn = (sub.rnCount !== undefined && sub.rnCount !== null) ? sub.rnCount : (sub.rn_count !== undefined && sub.rn_count !== null ? sub.rn_count : 0);
+          const subTn = (sub.tnCount !== undefined && sub.tnCount !== null) ? sub.tnCount : (sub.tn_count !== undefined && sub.tn_count !== null ? sub.tn_count : 0);
+          const subPn = (sub.pnCount !== undefined && sub.pnCount !== null) ? sub.pnCount : (sub.pn_count !== undefined && sub.pn_count !== null ? sub.pn_count : 0);
+
+          // ตัด TN ออกในหน่วยงานย่อยทั่วไป และในกลุ่มงานศัลยกรรมให้คง TN ไว้เฉพาะหอผู้ป่วยพิเศษ 3 (หรือเมื่อระบุ hasTn เป็นจริง)
+          // ส่วนอีก 3 หน่วยงานย่อย (ฝ่ายบริหารกลุ่มงานศัลยกรรม, หอผู้ป่วยศัลยกรรมชาย 2, หอผู้ป่วยพิเศษ SMC-IPD) ตัด TN ออก
+          const subHasTn = isSurgicalUnit && (
+            sub.hasTn === true ||
+            (sub.hasTn !== false && sub.subunit && sub.subunit.includes('พิเศษ 3'))
+          );
+
+          // เริ่มต้นให้พับปิดไว้ทั้งหมดตามรูปที่ 2 (ให้เหลือแค่ข้อมูลหัวหน้ากลุ่มงานด้านบน และผู้ใช้สามารถคลิกเปิดดูทีละหน่วยได้)
+          const isOpen = false;
+
+          html += `
+            <div class="subunit-accordion-item ${isOpen ? 'is-open' : ''}" id="subunit-item-${sIdx}">
+              <!-- 1. ส่วนหัวของหน่วยงานย่อย (คลิกพับ-ขยาย ตามรูปที่ 1) -->
+              <div class="subunit-accordion-header" onclick="toggleSubunitAccordion(${sIdx})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubunitAccordion(${sIdx});}" title="คลิกเพื่อพับ/ขยายข้อมูล ${sub.subunit}">
+                <div class="subunit-accordion-header-left">
+                  <i class="fa-solid fa-chevron-down subunit-chevron-icon"></i>
+                  <span class="subunit-title">${sub.subunit}</span>
+                </div>
+                <span class="subunit-count-badge">
+                  ${members.length} ท่าน
+                </span>
+              </div>
+
+              <!-- 2. เนื้อหาภายในที่พับขยายได้ (รายชื่อบุคลากร + สถิติกำลังคน) -->
+              <div class="subunit-accordion-body">
+                <!-- รายชื่อบุคลากร -->
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+                  ${members.map(m => {
+            const mAvatar = (typeof resolveMediaUrl === 'function' ? resolveMediaUrl(m.avatar) : m.avatar) || 'images/avatars/nurse-female.svg';
+            const isSvg = mAvatar.toLowerCase().includes('.svg');
+            const escapedName = (m.name || '').replace(/'/g, "\\'");
+            const escapedPos = (m.pos || '').replace(/'/g, "\\'");
+            const escapedRole = (m.role || '').replace(/'/g, "\\'");
+            const safeImgSrc = mAvatar.replace(/'/g, "\\'");
+
+            return `
+                    <div class="subunit-member-card">
+                      <div class="member-portrait-wrap" onclick="openPhotoModal('${safeImgSrc}', '${escapedName}', '${escapedPos}', '${escapedRole}')" title="คลิกดูภาพขยาย: ${m.name}">
+                        <img src="${mAvatar}" alt="${m.name}" class="member-portrait-img ${isSvg ? 'is-svg' : ''}" onerror="this.src='images/avatars/nurse-female.svg'; this.classList.add('is-svg');">
+                        <div class="portrait-zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                      </div>
+                      <div style="min-width: 0; flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                          <span style="font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.35;">${m.name}</span>
+                          ${m.role ? `<span style="font-size: 11px; font-weight: 700; color: #84339c; background: #faf0fc; padding: 2px 8px; border-radius: 50px; border: 1px solid #f2d2fa; display: inline-flex; align-items: center; gap: 3px;"><i class="fa-solid fa-award" style="font-size: 10px;"></i>${m.role}</span>` : ''}
+                        </div>
+                        <div style="font-size: 13px; color: #475569; margin-top: 3px; line-height: 1.4;">${m.pos || '-'}</div>
+                      </div>
+                    </div>
+                  `;
+          }).join('')}
+                  ${members.length === 0 ? '<p style="font-size: 12.5px; color: #94a3b8; margin: 4px 0 0;">ไม่มีรายชื่อบุคลากร</p>' : ''}
+                </div>
+
+                <!-- กล่องแสดงจำนวนสมาชิก RN, TN, PN ประจำหน่วยงานย่อย -->
+                <div class="staff-count-row" style="margin-top: 0; grid-template-columns: ${subHasTn ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)'}; gap: 8px;">
+                  <div class="staff-count-pill" style="padding: 10px 6px; border-radius: 12px;">
+                    <div class="staff-count-num" style="font-size: 20px; line-height: 1.1;">${subRn}</div>
+                    <div class="staff-count-label" style="font-size: 11px; margin-top: 3px;">พยาบาลวิชาชีพ (RN)</div>
+                  </div>
+                  ${subHasTn ? `
+                  <div class="staff-count-pill" style="padding: 10px 6px; border-radius: 12px;">
+                    <div class="staff-count-num" style="font-size: 20px; line-height: 1.1;">${subTn}</div>
+                    <div class="staff-count-label" style="font-size: 11px; margin-top: 3px;">พยาบาลเทคนิค (TN)</div>
+                  </div>` : ''}
+                  <div class="staff-count-pill" style="padding: 10px 6px; border-radius: 12px;">
+                    <div class="staff-count-num" style="font-size: 20px; line-height: 1.1;">${subPn}</div>
+                    <div class="staff-count-label" style="font-size: 11px; margin-top: 3px;">ผู้ช่วยพยาบาล (PN)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        subunitsContainer.innerHTML = html;
+        const countBadge = document.getElementById('detail-team-count-badge');
+        if (countBadge) countBadge.innerText = `${teamData.length} หน่วยย่อย (${totalMembers} ท่าน)`;
+
+        if (toggleAllBtn) {
+          if (teamData.length > 1) {
+            toggleAllBtn.style.display = 'inline-flex';
+            updateToggleAllSubunitsButton();
+          } else {
+            toggleAllBtn.style.display = 'none';
+          }
+        }
+      } else if (subunitsContainer) {
+        subunitsContainer.innerHTML = `
+          <div style="text-align: center; padding: 20px; color: #94a3b8; font-size: 13px; background: #f8fafc; border-radius: 10px; border: 1px dashed #cbd5e1;">
+            <i class="fa-solid fa-info-circle" style="color: #84339c; margin-right: 4px;"></i> กำลังอยู่ในระหว่างอัปเดตข้อมูลโครงสร้างบุคลากรย่อย
+          </div>
+        `;
+        if (toggleAllBtn) toggleAllBtn.style.display = 'none';
+      }
+
+      // 1. สไลด์ผลงาน Canva หรือ เอกสาร PDF
+      const canvaSection = document.getElementById('section-canva');
+      const canvaIframe = document.getElementById('canva-iframe');
+      const pdfIframe = document.getElementById('pdf-iframe');
+      const switchGroup = document.getElementById('presentation-switch-group');
+
+      const canvaRaw = unit.canvaUrl || unit.canva_url || '';
+      const canvaEmbedUrl = extractCanvaEmbedUrl(canvaRaw);
+      const pdfRaw = unit.canvaPdf || unit.canva_pdf || '';
+      const resolvedPdf = pdfRaw ? resolveMediaUrl(pdfRaw) : '';
+
+      window._detailCanvaUrl = canvaEmbedUrl;
+      window._detailPdfUrl = resolvedPdf;
+
+      if (canvaEmbedUrl || resolvedPdf) {
+        canvaSection.style.display = 'block';
+
+        if (canvaEmbedUrl && resolvedPdf) {
+          if (switchGroup) switchGroup.style.display = 'inline-flex';
+          switchDetailPresentationView('canva');
+        } else if (canvaEmbedUrl) {
+          if (switchGroup) switchGroup.style.display = 'none';
+          switchDetailPresentationView('canva');
+        } else {
+          if (switchGroup) switchGroup.style.display = 'none';
+          switchDetailPresentationView('pdf');
+        }
+      } else {
+        canvaSection.style.display = 'none';
+        if (canvaIframe) canvaIframe.src = '';
+        if (pdfIframe) pdfIframe.src = '';
+      }
+
+      // 2. ภาพกิจกรรมและผลงานกลุ่มงาน (Activity Gallery)
+      window.currentUnitActivities = [];
+      window.activitiesSearchQuery = '';
+      let rawActivities = unit.activities;
+      if (typeof rawActivities === 'string') {
+        try { rawActivities = JSON.parse(rawActivities); } catch (e) { rawActivities = []; }
+      }
+      if (Array.isArray(rawActivities)) {
+        window.currentUnitActivities = rawActivities;
+      }
+      renderActivitiesGallery();
+    }
+
+    window.currentActivityViewMode = 'coverflow';
+    let coverflowInstance = null;
+
+    class CoverflowCarouselEngine {
+      constructor(options) {
+        this.container = options.container;
+        this.slides = options.slides || [];
+        this.rotate = options.rotate !== undefined ? options.rotate : 44;
+        this.depth = options.depth !== undefined ? options.depth : 0.6;
+        this.perspective = options.perspective !== undefined ? options.perspective : 3;
+        this.falloff = options.falloff !== undefined ? options.falloff : 0.56;
+        this.fade = options.fade !== undefined ? options.fade : 0.1;
+        this.gap = options.gap !== undefined ? options.gap : 0.05;
+        this.cardWidth = options.cardWidth || 'clamp(190px, 24vw, 290px)';
+        this.count = this.slides.length;
+        this.loop = this.count > 1;
+
+        this.pos = 0;
+        this.target = 0;
+        this.selected = 0;
+        this.width = 0;
+        this.rafId = null;
+        this.drag = null;
+
+        this.init();
+      }
+
+      init() {
+        if (!this.container) return;
+        this.container.innerHTML = '';
+        if (this.count === 0) {
+          const isSearch = !!window.activitiesSearchQuery;
+          this.container.innerHTML = `
+            <div style="text-align: center; padding: 36px 16px; background: #fafafc; border-radius: 16px; border: 2px dashed #cbd5e1; margin-bottom: 10px;">
+              <div style="width: 50px; height: 50px; border-radius: 50%; background: #faf0fc; color: #84339c; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 12px;">
+                <i class="fa-solid ${isSearch ? 'fa-magnifying-glass' : 'fa-camera'}"></i>
+              </div>
+              <h4 style="font-size: 15px; font-weight: 700; color: #334155; margin: 0 0 4px;">${isSearch ? 'ไม่พบกิจกรรมที่ตรงกับคำค้นหา' : 'กำลังรวบรวมภาพกิจกรรมและผลงาน'}</h4>
+              <p style="font-size: 13px; color: #64748b; margin: 0;">${isSearch ? 'ลองค้นหาด้วยคำอื่น หรือกดล้างข้อความในช่องค้นหา' : 'อยู่ระหว่างการประมวลภาพกิจกรรมการปฏิบัติงานของกลุ่มงาน'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'coverflow-carousel-container';
+        wrapper.style.setProperty('--cf-card', this.cardWidth);
+
+        wrapper.innerHTML = `
+          <div class="cf-viewport" tabindex="0" style="perspective: calc(var(--cf-card) * ${this.perspective}); touch-action: pan-y;">
+            <div class="cf-stage" style="height: var(--cf-card); transform-style: preserve-3d;">
+              ${this.slides.map((s, idx) => `
+                <div class="cf-card" data-idx="${idx}" style="width: var(--cf-card);">
+                  <img src="${s.src}" alt="${escapeHtml(s.alt)}" draggable="false" onerror="this.src='images/welcome-hero.jpg'">
+                  <div class="cf-card-badge"><i class="fa-solid fa-images"></i> ${s.totalPhotos} รูป</div>
+                  <button type="button" class="cf-card-overlay-btn" title="คลิกเพื่อดูภาพขยาย"><i class="fa-solid fa-expand"></i> ดูภาพขยาย</button>
+                </div>
+              `).join('')}
+            </div>
+            ${this.count > 1 ? `
+              <button type="button" class="cf-nav-btn cf-nav-prev" aria-label="Previous slide" title="เลื่อนไปภาพก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="cf-nav-btn cf-nav-next" aria-label="Next slide" title="เลื่อนไปภาพถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+            ` : ''}
+          </div>
+          <div class="cf-caption-box"></div>
+          ${this.count > 1 ? `<div class="cf-pagination"></div>` : ''}
+        `;
+
+        this.container.appendChild(wrapper);
+
+        this.viewport = wrapper.querySelector('.cf-viewport');
+        this.cards = Array.from(wrapper.querySelectorAll('.cf-card'));
+        this.prevBtn = wrapper.querySelector('.cf-nav-prev');
+        this.nextBtn = wrapper.querySelector('.cf-nav-next');
+        this.captionEl = wrapper.querySelector('.cf-caption-box');
+        this.paginationEl = wrapper.querySelector('.cf-pagination');
+
+        this.bindEvents();
+        this.measureAndPaint();
+
+        this.resizeObserver = new ResizeObserver(() => this.measureAndPaint());
+        this.resizeObserver.observe(this.viewport);
+      }
+
+      indexAt(p) {
+        if (!this.count) return 0;
+        return ((Math.round(p) % this.count) + this.count) % this.count;
+      }
+
+      clamp(p) {
+        return this.loop ? p : Math.max(0, Math.min(this.count - 1, p));
+      }
+
+      paint() {
+        if (!this.width) return;
+        const pitch = this.width * (1 + this.gap);
+        const pos = this.pos;
+
+        this.cards.forEach((card, index) => {
+          let offset = index - pos;
+          if (this.loop) {
+            offset = ((offset % this.count) + this.count) % this.count;
+            if (offset > this.count / 2) offset -= this.count;
+          }
+
+          const distance = Math.abs(offset);
+          const ramp = Math.pow(distance, this.falloff);
+          const tilt = Math.min(this.rotate * ramp, 82) * Math.sign(offset);
+
+          card.style.transform = `translateX(calc(-50% + ${offset * pitch}px)) translateZ(${-this.depth * this.width * ramp}px) rotateY(${-tilt}deg)`;
+          const edge = this.loop ? Math.min(1, Math.max(0, this.count / 2 - distance)) : 1;
+          card.style.opacity = String(Math.max(0, 1 - this.fade * distance) * edge);
+          card.style.zIndex = String(100 - Math.round(distance));
+
+          if (Math.round(distance) === 0) {
+            card.classList.add('is-active');
+          } else {
+            card.classList.remove('is-active');
+          }
+        });
+      }
+
+      settle(target) {
+        if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+        this.target = target;
+        this.selected = this.indexAt(target);
+        this.updateCaption();
+        this.updatePagination();
+
+        const step = () => {
+          const remaining = this.target - this.pos;
+          if (Math.abs(remaining) < 0.0004) {
+            this.pos = this.target;
+            if (this.loop && this.count > 0) {
+              const norm = ((this.pos % this.count) + this.count) % this.count;
+              this.pos = norm;
+              this.target = norm;
+            }
+            this.paint();
+            this.rafId = null;
+            return;
+          }
+          this.pos += remaining * 0.18;
+          this.paint();
+          this.rafId = requestAnimationFrame(step);
+        };
+        this.rafId = requestAnimationFrame(step);
+      }
+
+      goTo(index) {
+        if (!this.loop) {
+          this.settle(this.clamp(index));
+          return;
+        }
+        let current = ((Math.round(this.target) % this.count) + this.count) % this.count;
+        let diff = index - current;
+        diff = ((diff % this.count) + this.count) % this.count;
+        if (diff > this.count / 2) diff -= this.count;
+        this.settle(this.target + diff);
+      }
+
+      nudge(by) {
+        this.settle(this.clamp(Math.round(this.target) + by));
+      }
+
+      measureAndPaint() {
+        if (!this.cards[0]) return;
+        this.width = this.cards[0].offsetWidth;
+        this.paint();
+        this.updateCaption();
+        this.updatePagination();
+      }
+
+      updateCaption() {
+        if (!this.captionEl) return;
+        const active = this.slides[this.selected];
+        if (!active) {
+          this.captionEl.innerHTML = '';
+          return;
+        }
+
+        this.captionEl.innerHTML = `
+          <h4 class="cf-caption-title">${escapeHtml(active.title || 'กิจกรรมและการดำเนินงาน')}</h4>
+          ${active.subtitle ? `<p class="cf-caption-desc">${escapeHtml(active.subtitle)}</p>` : ''}
+          <div class="cf-meta-list">
+            <div class="cf-meta-item">
+              <span class="cf-meta-label"><i class="fa-regular fa-calendar-check" style="margin-right: 4px;"></i> วันที่จัดกิจกรรม</span>
+              <span class="cf-meta-val">${escapeHtml(active.date || '-')}</span>
+            </div>
+            <div class="cf-meta-item">
+              <span class="cf-meta-label"><i class="fa-solid fa-images" style="margin-right: 4px;"></i> จำนวนภาพ</span>
+              <span class="cf-meta-val">${active.totalPhotos} รูป</span>
+            </div>
+          </div>
+          <button type="button" class="btn-activity-card-action" style="margin-top: 14px; max-width: 290px; justify-content: center;" onclick="openActivityLightbox(${active.activityIdx}, 0)">
+            <span><i class="fa-solid fa-expand" style="margin-right: 6px;"></i> เปิดดูภาพทั้งหมด (${active.totalPhotos} รูป)</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        `;
+      }
+
+      updatePagination() {
+        if (!this.paginationEl) return;
+        this.paginationEl.innerHTML = this.slides.map((_, i) => `
+          <button type="button" class="cf-dot ${i === this.selected ? 'active' : ''}" aria-label="Go to slide ${i + 1}" data-dot-idx="${i}"></button>
+        `).join('');
+
+        this.paginationEl.querySelectorAll('.cf-dot').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(btn.getAttribute('data-dot-idx'), 10);
+            this.goTo(idx);
+          });
+        });
+      }
+
+      bindEvents() {
+        if (!this.viewport) return;
+
+        // 1. Navigation buttons (Left / Right arrows)
+        if (this.prevBtn) {
+          const onPrev = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.nudge(-1);
+          };
+          this.prevBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+          this.prevBtn.addEventListener('click', onPrev);
+        }
+        if (this.nextBtn) {
+          const onNext = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.nudge(1);
+          };
+          this.nextBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+          this.nextBtn.addEventListener('click', onNext);
+        }
+
+        // 2. Viewport drag / swipe
+        this.viewport.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.cf-nav-btn')) return;
+
+          if (this.rafId !== null) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
+          this.target = this.pos;
+          this.drag = {
+            id: e.pointerId,
+            startX: e.clientX,
+            x: e.clientX,
+            pos: this.pos,
+            v: 0,
+            t: performance.now(),
+            moved: false,
+            captured: false
+          };
+        });
+
+        this.viewport.addEventListener('pointermove', (e) => {
+          if (!this.drag || this.drag.id !== e.pointerId) return;
+          const diff = Math.abs(e.clientX - this.drag.startX);
+          if (diff > 5) {
+            this.drag.moved = true;
+            if (!this.drag.captured) {
+              try {
+                this.viewport.setPointerCapture(e.pointerId);
+                this.drag.captured = true;
+              } catch (_) { }
+            }
+          }
+          if (!this.drag.moved) return;
+
+          const pitch = this.width * (1 + this.gap);
+          if (!pitch) return;
+          const now = performance.now();
+          const prevPos = this.pos;
+          this.pos = this.clamp(this.drag.pos - (e.clientX - this.drag.startX) / pitch);
+          this.drag.v = ((this.pos - prevPos) / Math.max(now - this.drag.t, 1)) * 1000;
+          this.drag.t = now;
+
+          const idx = this.indexAt(this.pos);
+          if (idx !== this.selected) {
+            this.selected = idx;
+            this.updateCaption();
+            this.updatePagination();
+          }
+          this.paint();
+        });
+
+        const endDrag = (e) => {
+          if (!this.drag || this.drag.id !== e.pointerId) return;
+          if (this.drag.captured) {
+            try {
+              this.viewport.releasePointerCapture(e.pointerId);
+            } catch (_) { }
+          }
+          if (this.drag.moved) {
+            const carried = Math.max(-2, Math.min(2, this.drag.v * 0.18));
+            this.settle(this.clamp(Math.round(this.pos + carried)));
+          }
+          setTimeout(() => { this.drag = null; }, 50);
+        };
+
+        this.viewport.addEventListener('pointerup', endDrag);
+        this.viewport.addEventListener('pointercancel', endDrag);
+
+        // 3. Keyboard arrow navigation
+        this.viewport.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            this.nudge(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            this.nudge(1);
+          }
+        });
+
+        // 4. Cards and "ดูภาพขยาย" click
+        this.cards.forEach((card, idx) => {
+          const overlayBtn = card.querySelector('.cf-card-overlay-btn');
+          if (overlayBtn) {
+            overlayBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+            overlayBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const activeSlide = this.slides[this.selected];
+              if (activeSlide && typeof openActivityLightbox === 'function') {
+                openActivityLightbox(activeSlide.activityIdx, 0);
+              }
+            });
+          }
+
+          card.addEventListener('click', (e) => {
+            if (this.drag && this.drag.moved) return;
+            if (e.target.closest('.cf-card-overlay-btn')) return;
+
+            if (this.selected === idx) {
+              const activeSlide = this.slides[idx];
+              if (activeSlide && typeof openActivityLightbox === 'function') {
+                openActivityLightbox(activeSlide.activityIdx, 0);
+              }
+            } else {
+              this.goTo(idx);
+            }
+          });
+        });
+      }
+
+      destroy() {
+        if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+        if (this.resizeObserver) this.resizeObserver.disconnect();
+      }
+    }
+
+    function renderCoverflowCarousel() {
+      const container = document.getElementById('unit-activities-coverflow');
+      if (!container) return;
+
+      const allActivities = window.currentUnitActivities || [];
+      let filtered = allActivities;
+      if (window.activitiesSearchQuery) {
+        filtered = allActivities.filter(act => {
+          const t = (act.title || '').toLowerCase();
+          const d = (act.desc || '').toLowerCase();
+          const dt = (act.date || '').toLowerCase();
+          return t.includes(window.activitiesSearchQuery) || d.includes(window.activitiesSearchQuery) || dt.includes(window.activitiesSearchQuery);
+        });
+      }
+
+      const slides = filtered.map((act) => {
+        const originalIdx = allActivities.indexOf(act);
+        const actIdx = originalIdx >= 0 ? originalIdx : 0;
+        const images = (Array.isArray(act.images) && act.images.length > 0) ? act.images : (act.image ? [act.image] : []);
+        const img0 = images[0] ? (typeof resolveMediaUrl === 'function' ? resolveMediaUrl(images[0]) : images[0]) : 'images/welcome-hero.jpg';
+        return {
+          src: img0,
+          alt: act.title || 'ภาพกิจกรรม',
+          title: act.title || 'กิจกรรมและการดำเนินงาน',
+          subtitle: act.desc || '',
+          date: act.date || 'กิจกรรมกลุ่มงาน',
+          totalPhotos: images.length || 1,
+          activityIdx: actIdx
+        };
+      });
+
+      if (coverflowInstance) {
+        coverflowInstance.destroy();
+        coverflowInstance = null;
+      }
+
+      coverflowInstance = new CoverflowCarouselEngine({
+        container: container,
+        slides: slides,
+        cardWidth: 'clamp(190px, 24vw, 290px)',
+        rotate: 44,
+        depth: 0.6,
+        perspective: 3,
+        falloff: 0.56,
+        fade: 0.1,
+        gap: 0.05
+      });
+    }
+
+    function switchActivityView(mode) {
+      window.currentActivityViewMode = 'coverflow';
+      renderCoverflowCarousel();
+    }
+
+    function handleActivitySearch(query) {
+      window.activitiesSearchQuery = (query || '').trim().toLowerCase();
+      renderActivitiesGallery();
+    }
+
+    function renderActivitiesGallery() {
+      const countBadge = document.getElementById('activity-count-badge');
+      const searchBox = document.getElementById('activity-search-box');
+      const allActivities = window.currentUnitActivities || [];
+
+      // Filter based on search query
+      let filtered = allActivities;
+      if (window.activitiesSearchQuery) {
+        filtered = allActivities.filter(act => {
+          const t = (act.title || '').toLowerCase();
+          const d = (act.desc || '').toLowerCase();
+          const dt = (act.date || '').toLowerCase();
+          return t.includes(window.activitiesSearchQuery) || d.includes(window.activitiesSearchQuery) || dt.includes(window.activitiesSearchQuery);
+        });
+      }
+
+      // Update badge
+      if (countBadge) {
+        countBadge.innerHTML = `<i class="fa-solid fa-camera-retro"></i> ${filtered.length} กิจกรรม`;
+      }
+
+      // Show search bar if there are 4+ total activities
+      if (searchBox) {
+        searchBox.style.display = allActivities.length >= 4 ? 'block' : 'none';
+      }
+
+      // Render coverflow
+      renderCoverflowCarousel();
+    }
+
+    function extractCanvaEmbedUrl(input) {
+      if (!input) return '';
+      let str = String(input).trim();
+      if (!str) return '';
+
+      // 1. ถอดรหัส HTML entities เช่น &#x2F; -> /, &amp; -> &
+      str = str
+        .replace(/&#x2F;/gi, '/')
+        .replace(/&#47;/gi, '/')
+        .replace(/&#x3A;/gi, ':')
+        .replace(/&#58;/gi, ':')
+        .replace(/&amp;/gi, '&')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#039;/gi, "'");
+
+      // 2. หากเป็นโค้ดฝัง <iframe> หรือ <div ...> ดึงค่าจาก src="..."
+      const srcMatch = str.match(/src=["']([^"']+)["']/i);
+      if (srcMatch && srcMatch[1]) {
+        str = srcMatch[1].trim();
+      }
+
+      // 3. ค้นหาและแปลง URL ของ Canva ให้อยู่ในรูป /view?embed เสมอ
+      const canvaMatch = str.match(/(?:https?:)?\/\/(?:www\.)?canva\.com\/design\/[^\s"'<>?]+/i);
+      if (canvaMatch) {
+        let fullUrl = canvaMatch[0];
+        if (fullUrl.startsWith('//')) fullUrl = 'https:' + fullUrl;
+        else if (!fullUrl.startsWith('http')) fullUrl = 'https://' + fullUrl;
+
+        let basePath = fullUrl.replace(/\/(edit|watch|view|preview)\/?$/i, '') + '/view';
+        return basePath + '?embed';
+      }
+
+      if (str.startsWith('http://') || str.startsWith('https://')) {
+        return str;
+      }
+      return str;
+    }
+
+    function switchDetailPresentationView(mode) {
+      const canvaContainer = document.getElementById('detail-canva-container');
+      const canvaIframe = document.getElementById('canva-iframe');
+      const canvaExternalBtn = document.getElementById('btn-open-canva-external');
+
+      const pdfContainer = document.getElementById('detail-pdf-container');
+      const pdfIframe = document.getElementById('pdf-iframe');
+      const pdfExternalBtn = document.getElementById('btn-open-pdf-external');
+      const pdfDownloadBtn = document.getElementById('btn-download-pdf-external');
+
+      const iconBadge = document.getElementById('presentation-icon-badge');
+      const iconFa = document.getElementById('presentation-icon-fa');
+      const badgeTag = document.getElementById('presentation-badge-tag');
+      const btnCanva = document.getElementById('btn-toggle-view-canva');
+      const btnPdf = document.getElementById('btn-toggle-view-pdf');
+
+      if (mode === 'canva' && window._detailCanvaUrl) {
+        if (canvaContainer) canvaContainer.style.display = 'block';
+        if (pdfContainer) pdfContainer.style.display = 'none';
+
+        if (canvaIframe && canvaIframe.src !== window._detailCanvaUrl) {
+          canvaIframe.src = window._detailCanvaUrl;
+        }
+
+        if (canvaExternalBtn) {
+          canvaExternalBtn.href = window._detailCanvaUrl.replace('?embed', '').replace('&embed', '');
+          canvaExternalBtn.style.display = 'inline-flex';
+        }
+        if (pdfExternalBtn) pdfExternalBtn.style.display = 'none';
+        if (pdfDownloadBtn) pdfDownloadBtn.style.display = 'none';
+
+        if (badgeTag) {
+          badgeTag.innerText = 'Canva';
+          badgeTag.style.background = 'linear-gradient(135deg, #7d2ae8 0%, #00c4cc 100%)';
+        }
+        if (iconFa) iconFa.className = 'fa-solid fa-file-powerpoint';
+        if (iconBadge) iconBadge.style.background = 'linear-gradient(135deg, #7d2ae8 0%, #00c4cc 100%)';
+
+        if (btnCanva) {
+          btnCanva.style.background = '#7d2ae8';
+          btnCanva.style.color = '#ffffff';
+        }
+        if (btnPdf) {
+          btnPdf.style.background = '#fef2f2';
+          btnPdf.style.color = '#dc2626';
+        }
+      } else if (mode === 'pdf' && window._detailPdfUrl) {
+        if (canvaContainer) canvaContainer.style.display = 'none';
+        if (pdfContainer) pdfContainer.style.display = 'block';
+
+        const pdfUrlWithToolbar = window._detailPdfUrl.includes('#') ? window._detailPdfUrl : `${window._detailPdfUrl}#toolbar=1`;
+        if (pdfIframe && pdfIframe.src !== pdfUrlWithToolbar) {
+          pdfIframe.src = pdfUrlWithToolbar;
+        }
+
+        if (canvaExternalBtn) canvaExternalBtn.style.display = 'none';
+        if (pdfExternalBtn) {
+          pdfExternalBtn.href = window._detailPdfUrl;
+          pdfExternalBtn.style.display = 'inline-flex';
+        }
+        if (pdfDownloadBtn) {
+          pdfDownloadBtn.href = window._detailPdfUrl;
+          pdfDownloadBtn.style.display = 'inline-flex';
+        }
+
+        if (badgeTag) {
+          badgeTag.innerText = 'PDF Presentation';
+          badgeTag.style.background = 'linear-gradient(135deg, #dc2626 0%, #f97316 100%)';
+        }
+        if (iconFa) iconFa.className = 'fa-solid fa-file-pdf';
+        if (iconBadge) iconBadge.style.background = 'linear-gradient(135deg, #dc2626 0%, #ea580c 100%)';
+
+        if (btnPdf) {
+          btnPdf.style.background = '#dc2626';
+          btnPdf.style.color = '#ffffff';
+        }
+        if (btnCanva) {
+          btnCanva.style.background = '#faf5ff';
+          btnCanva.style.color = '#7d2ae8';
+        }
+      }
+    }
+
+    function togglePresentationFullscreen() {
+      const canvaContainer = document.getElementById('detail-canva-container');
+      const pdfContainer = document.getElementById('detail-pdf-container');
+      let target = null;
+      if (canvaContainer && canvaContainer.style.display !== 'none') {
+        target = canvaContainer;
+      } else if (pdfContainer && pdfContainer.style.display !== 'none') {
+        target = pdfContainer;
+      } else {
+        target = document.getElementById('section-canva');
+      }
+
+      if (!target) return;
+
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (target.requestFullscreen) {
+          target.requestFullscreen().catch(err => console.warn('Fullscreen error:', err));
+        } else if (target.webkitRequestFullscreen) {
+          target.webkitRequestFullscreen();
+        } else if (target.msRequestFullscreen) {
+          target.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(err => console.warn('Exit fullscreen error:', err));
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('btn-fullscreen-toggle');
+      if (!btn) return;
+      if (document.fullscreenElement) {
+        btn.innerHTML = '<i class="fa-solid fa-compress"></i> ออกจากเต็มหน้าจอ';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-expand"></i> ดูเต็มหน้าจอ';
+      }
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let activeLightboxState = {
+      activityIdx: 0,
+      photoIdx: 0,
+      images: [],
+      title: '',
+      date: '',
+      desc: ''
+    };
+
+    function openActivityLightbox(activityIdx, photoIdx = 0) {
+      const act = window.currentUnitActivities && window.currentUnitActivities[activityIdx];
+      if (!act) return;
+
+      let images = (Array.isArray(act.images) && act.images.length > 0) ? act.images : (act.image ? [act.image] : []);
+      if (images.length === 0) {
+        images = ['images/welcome-hero.jpg'];
+      }
+
+      activeLightboxState = {
+        activityIdx,
+        photoIdx: Math.max(0, Math.min(photoIdx, images.length - 1)),
+        images,
+        title: act.title || 'ภาพกิจกรรม',
+        date: act.date || '',
+        desc: act.desc || ''
+      };
+
+      updateLightboxContent();
+      const modal = document.getElementById('activity-lightbox-modal');
+      if (modal) {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function updateLightboxContent() {
+      const { photoIdx, images, title, date, desc } = activeLightboxState;
+      const rawImg = images[photoIdx] || '';
+      const currentImg = typeof resolveMediaUrl === 'function' ? resolveMediaUrl(rawImg) : rawImg;
+
+      const titleEl = document.getElementById('lightbox-activity-title');
+      const imgEl = document.getElementById('lightbox-current-img');
+      const descEl = document.getElementById('lightbox-caption-desc');
+      const dateEl = document.getElementById('lightbox-caption-date');
+      const counterEl = document.getElementById('lightbox-counter');
+      const prevBtn = document.getElementById('btn-lightbox-prev');
+      const nextBtn = document.getElementById('btn-lightbox-next');
+      const fullLink = document.getElementById('lightbox-full-link');
+      const thumbsStrip = document.getElementById('lightbox-thumbs-strip');
+
+      if (titleEl) titleEl.innerText = title || 'ภาพกิจกรรม';
+      if (imgEl) {
+        imgEl.style.opacity = '0';
+        imgEl.src = currentImg;
+        imgEl.onload = () => { imgEl.style.opacity = '1'; };
+        imgEl.onerror = () => { imgEl.src = 'images/welcome-hero.jpg'; imgEl.style.opacity = '1'; };
+      }
+      if (descEl) descEl.innerText = desc || title || '';
+      if (dateEl) dateEl.innerText = date ? `วันที่จัดกิจกรรม: ${date}` : '';
+      if (counterEl) counterEl.innerText = `${photoIdx + 1} / ${images.length}`;
+      if (fullLink) fullLink.href = currentImg || '#';
+
+      if (prevBtn && nextBtn) {
+        if (images.length <= 1) {
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+        } else {
+          prevBtn.style.display = 'flex';
+          nextBtn.style.display = 'flex';
+        }
+      }
+
+      // Render thumbnail strip
+      if (thumbsStrip) {
+        if (images.length > 1) {
+          thumbsStrip.style.display = 'flex';
+          thumbsStrip.innerHTML = images.map((img, idx) => {
+            const thumbUrl = typeof resolveMediaUrl === 'function' ? resolveMediaUrl(img) : img;
+            const isActive = idx === photoIdx;
+            return `
+              <img src="${thumbUrl}" alt="Thumbnail ${idx + 1}" class="lightbox-thumb-item ${isActive ? 'active' : ''}" onclick="selectLightboxPhoto(${idx})" onerror="this.src='images/welcome-hero.jpg'">
+            `;
+          }).join('');
+
+          // Auto-scroll active thumbnail into view
+          const activeThumb = thumbsStrip.querySelector('.lightbox-thumb-item.active');
+          if (activeThumb) {
+            activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        } else {
+          thumbsStrip.style.display = 'none';
+          thumbsStrip.innerHTML = '';
+        }
+      }
+    }
+
+    function selectLightboxPhoto(idx) {
+      if (idx < 0 || idx >= activeLightboxState.images.length) return;
+      activeLightboxState.photoIdx = idx;
+      updateLightboxContent();
+    }
+
+    function lightboxNav(delta) {
+      const { photoIdx, images } = activeLightboxState;
+      if (!images || images.length <= 1) return;
+      let nextIdx = photoIdx + delta;
+      if (nextIdx < 0) nextIdx = images.length - 1;
+      if (nextIdx >= images.length) nextIdx = 0;
+      activeLightboxState.photoIdx = nextIdx;
+      updateLightboxContent();
+    }
+
+    function closeActivityLightbox(event) {
+      if (event && event.target && event.target.closest('.activity-lightbox-card') && !event.target.closest('.photo-modal-close')) {
+        return;
+      }
+      const modal = document.getElementById('activity-lightbox-modal');
+      if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // ฟังก์ชันจัดการ Accordion พับ/ขยาย หน่วยงานย่อย
+    window.toggleSubunitAccordion = function (index) {
+      const item = document.getElementById(`subunit-item-${index}`);
+      if (item) {
+        item.classList.toggle('is-open');
+        updateToggleAllSubunitsButton();
+      }
+    };
+
+    window.toggleAllSubunits = function () {
+      const items = document.querySelectorAll('.subunit-accordion-item');
+      if (!items.length) return;
+      const anyClosed = Array.from(items).some(el => !el.classList.contains('is-open'));
+      items.forEach(el => {
+        if (anyClosed) {
+          el.classList.add('is-open');
+        } else {
+          el.classList.remove('is-open');
+        }
+      });
+      updateToggleAllSubunitsButton();
+    };
+
+    function updateToggleAllSubunitsButton() {
+      const items = document.querySelectorAll('.subunit-accordion-item');
+      const btn = document.getElementById('btn-toggle-all-subunits');
+      const icon = document.getElementById('icon-toggle-all-subunits');
+      const text = document.getElementById('text-toggle-all-subunits');
+      if (!btn || !items.length) return;
+
+      const anyClosed = Array.from(items).some(el => !el.classList.contains('is-open'));
+      if (anyClosed) {
+        if (icon) icon.className = 'fa-solid fa-chevron-down';
+        if (text) text.innerText = 'ขยายทั้งหมด';
+      } else {
+        if (icon) icon.className = 'fa-solid fa-chevron-up';
+        if (text) text.innerText = 'พับทั้งหมด';
+      }
+    }
+
+    function openLeaderPhotoModal() {
+      if (window.currentUnitLeader) {
+        openPhotoModal(window.currentUnitLeader.img, window.currentUnitLeader.name, window.currentUnitLeader.pos, 'หัวหน้ากลุ่มงาน');
+      } else {
+        const img = document.getElementById('detail-leader-img');
+        const name = document.getElementById('detail-leader-name');
+        const pos = document.getElementById('detail-leader-pos');
+        openPhotoModal(img ? img.src : '', name ? name.innerText : '', pos ? pos.innerText : '', 'หัวหน้ากลุ่มงาน');
+      }
+    }
+
+    function openPhotoModal(imgSrc, name, pos, role) {
+      const modal = document.getElementById('photo-preview-modal');
+      const imgEl = document.getElementById('photo-modal-img');
+      const nameEl = document.getElementById('photo-modal-name');
+      const posEl = document.getElementById('photo-modal-pos');
+      const roleBadge = document.getElementById('photo-modal-role-badge');
+
+      if (!modal || !imgEl) return;
+
+      const safeSrc = imgSrc || 'images/avatars/nurse-female.svg';
+      imgEl.src = safeSrc;
+      if (safeSrc.toLowerCase().includes('.svg')) {
+        imgEl.classList.add('is-svg');
+      } else {
+        imgEl.classList.remove('is-svg');
+      }
+
+      nameEl.innerText = name || '-';
+      posEl.innerText = pos || '-';
+
+      if (role) {
+        roleBadge.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #84339c; background: #faf0fc; padding: 3px 12px; border-radius: 50px; border: 1px solid #f2d2fa;"><i class="fa-solid fa-crown" style="font-size: 11px;"></i> ${role}</span>`;
+      } else {
+        roleBadge.innerHTML = '';
+      }
+
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoModal(event) {
+      if (event && event.target && event.target.closest('.photo-modal-card')) {
+        return;
+      }
+      const modal = document.getElementById('photo-preview-modal');
+      if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePhotoModal();
+        closeActivityLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        const modal = document.getElementById('activity-lightbox-modal');
+        if (modal && modal.classList.contains('show')) {
+          lightboxNav(-1);
+        }
+      } else if (e.key === 'ArrowRight') {
+        const modal = document.getElementById('activity-lightbox-modal');
+        if (modal && modal.classList.contains('show')) {
+          lightboxNav(1);
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUnitDetail();
     });
   </script>
 </body>

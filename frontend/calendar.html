@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ปฏิทินกิจกรรม - กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
   <style>
     /* ==========================================================================
        สไตล์ระบบปฏิทินกิจกรรมโรงพยาบาลแม่สอด
@@ -722,7 +722,7 @@
     <div class="navbar-container">
       <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
@@ -758,7 +758,7 @@
               <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
               <div class="dropdown-item-text">
                 <strong>หน่วยงานภายใน</strong>
-                <span>17 กลุ่มงานการพยาบาลและผังบริหาร</span>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
               </div>
             </a>
             <a href="strategy.html" class="dropdown-item" role="menuitem">
@@ -768,11 +768,11 @@
                 <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
               </div>
             </a>
-            <a href="kpi.html" class="dropdown-item" role="menuitem">
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
               <div class="dropdown-item-text">
                 <strong>ตัวชี้วัด (KPI)</strong>
-                <span>เป้าหมายคุณภาพและความสำเร็จ</span>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
               </div>
             </a>
           </div>
@@ -813,6 +813,30 @@
                 <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
               </div>
             </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -844,13 +868,12 @@
         <a href="calendar.html" class="nav-btn active">
           <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
         </a>
-
-        <a href="javascript:void(0)" class="nav-btn"
-          onclick="alert('งานวิจัยและวิชาการ กำลังอยู่ในระหว่างอัปเดตข้อมูล')">
-          <i class="fa-solid fa-book-open"></i> งานวิจัยและวิชาการ
+<!-- เมนูแจ้งปัญหา/ปรับปรุงเว็บไซต์ -->
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
         </a>
 
-        <a href="login.html" id="nav-login-link" class="nav-btn btn-nav-login">
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
           <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
         </a>
       </nav>
@@ -879,7 +902,7 @@
           <a href="vision.html" class="subpage-tab-link"><i class="fa-solid fa-compass"></i> วิสัยทัศน์ / พันธกิจ</a>
           <a href="structure.html" class="subpage-tab-link"><i class="fa-solid fa-hospital-user"></i> หน่วยงานภายใน</a>
           <a href="strategy.html" class="subpage-tab-link"><i class="fa-solid fa-chart-line"></i> แผนยุทธศาสตร์</a>
-          <a href="kpi.html" class="subpage-tab-link"><i class="fa-solid fa-arrow-trend-up"></i> ตัวชี้วัด (KPI)</a>
+          <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="subpage-tab-link"><i class="fa-solid fa-arrow-trend-up"></i> ตัวชี้วัด (KPI)</a>
           <a href="calendar.html" class="subpage-tab-link active"><i class="fa-solid fa-calendar-alt"></i>
             ปฏิทินกิจกรรม</a>
         </div>
@@ -948,9 +971,10 @@
               </button>
             </div>
 
-            <!-- ปุ่มเพิ่มกิจกรรมใหม่ด้านบน -->
-            <div>
-              <button type="button" onclick="openAddEventModal()"
+            <!-- ปุ่มเพิ่มกิจกรรมใหม่ด้านบน & สถานะสิทธิ์การเข้าสู่ระบบ -->
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div id="cal-auth-indicator"></div>
+              <button type="button" id="btn-top-add-event" onclick="openAddEventModal()"
                 style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #ffffff; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 14px rgba(13,148,136,0.3); transition: transform 0.2s ease;">
                 <i class="fa-solid fa-calendar-plus"></i> เพิ่มกิจกรรมใหม่
               </button>
@@ -1021,8 +1045,8 @@
                 วันที่เลือก
               </h3>
             </div>
-            <button type="button" onclick="openAddEventModal()"
-              style="font-size: 12.5px; font-weight: 700; color: #0f766e; background: #ccfbf1; border: 1px solid #99f6e4; padding: 6px 14px; border-radius: 8px; cursor: pointer;">
+            <button type="button" id="btn-sidebar-add-event" onclick="openAddEventModal()"
+              style="font-size: 12.5px; font-weight: 700; color: #0f766e; background: #ccfbf1; border: 1px solid #99f6e4; padding: 6px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
               <i class="fa-solid fa-plus"></i> เพิ่ม
             </button>
           </div>
@@ -1033,87 +1057,6 @@
     </div>
   </main>
 
-  <!-- ================= 3. Footer ท้ายเว็บไซต์ ================= -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-col footer-about">
-        <h4>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h4>
-        <p>
-          มุ่งมั่นพัฒนาการบริการพยาบาลที่ได้มาตรฐานสากล บริการด้วยหัวใจความเป็นมนุษย์ ดำรงไว้ซึ่งจริยธรรมวิชาชีพ
-          เพื่อสุขภาวะที่ดีของผู้รับบริการในพื้นที่ชายแดน
-        </p>
-
-        <div class="footer-emergency-card">
-          <div class="footer-emergency-icon">
-            <i class="fa-solid fa-truck-medical"></i>
-          </div>
-          <div class="footer-emergency-text">
-            <strong>อุบัติเหตุ - ฉุกเฉิน (EMS 24 ชม.)</strong>
-            <span>โทร. 1669 หรือ 055-541600</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>ข้อมูลการติดต่อ</h4>
-        <ul class="footer-contact-list">
-          <li>
-            <i class="fa-solid fa-location-dot"></i>
-            <span>เลขที่ 11 ถนนศรีพานิช ตำบลแม่สอด อำเภอแม่สอด จังหวัดตาก 63110</span>
-          </li>
-          <li>
-            <i class="fa-solid fa-phone"></i>
-            <span>โทรศัพท์กลาง: 055-531229, 055-531224</span>
-          </li>
-          <li>
-            <i class="fa-solid fa-user-nurse"></i>
-            <span>กลุ่มภารกิจด้านการพยาบาล: ต่อเบอร์ภายใน 1120, 1121</span>
-          </li>
-          <li>
-            <i class="fa-solid fa-clock"></i>
-            <span>เปิดทำการ: แผนก OPD (จันทร์ - ศุกร์ 08:00 - 16:30 น.) / แผนกอุบัติเหตุ-ฉุกเฉิน (บริการ 24
-              ชั่วโมง)</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>หน่วยงานที่เกี่ยวข้อง</h4>
-        <ul class="footer-links-list">
-          <li>
-            <a href="https://maesothospital.go.th/" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-angle-right"></i> โรงพยาบาลแม่สอด
-            </a>
-          </li>
-          <li>
-            <a href="https://www.nhso.go.th" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-angle-right"></i> สำนักงานหลักประกันสุขภาพแห่งชาติ (สปสช.)
-            </a>
-          </li>
-          <li>
-            <a href="https://www.tnmc.or.th" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-angle-right"></i> สภาการพยาบาลแห่งประเทศไทย
-            </a>
-          </li>
-          <li>
-            <a href="vision.html">
-              <i class="fa-solid fa-angle-right"></i> วิสัยทัศน์และพันธกิจกลุ่มการพยาบาล
-            </a>
-          </li>
-          <li>
-            <a href="structure.html">
-              <i class="fa-solid fa-angle-right"></i> โครงสร้างการบริหารงานพยาบาล
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 กลุ่มการพยาบาล โรงพยาบาลแม่สอด (Mae Sot Hospital). สงวนลิขสิทธิ์</p>
-      <p>ระบบสารสนเทศและการสื่อสารงานพยาบาล</p>
-    </div>
-  </footer>
 
   <!-- ปุ่มเลื่อนกลับขึ้นบนสุด -->
   <button type="button" id="back-to-top-btn" class="back-to-top-btn" onclick="scrollToTop()"
@@ -1161,15 +1104,29 @@
         <div><strong>ผู้รับผิดชอบ / วิทยากร:</strong> <span id="modal-event-speaker">-</span></div>
       </div>
 
-      <!-- ปุ่ม Action: ลบกิจกรรม และปิดหน้าต่าง -->
+      <!-- ปุ่ม Action: แก้ไข, ลบกิจกรรม และปิดหน้าต่าง -->
       <div
-        style="display: flex; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 18px;">
-        <button type="button" onclick="confirmDeleteCurrentEvent()"
-          style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease;">
-          <i class="fa-solid fa-trash-can"></i> ลบกิจกรรมนี้
-        </button>
+        style="display: flex; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 18px; flex-wrap: wrap;">
+        <div id="modal-event-admin-actions" style="display: flex; gap: 10px; align-items: center;">
+          <button type="button" id="btn-edit-current-event" onclick="openEditEventModal()"
+            style="background: #e0f2fe; color: #0284c7; border: 1.5px solid #bae6fd; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-pen-to-square"></i> แก้ไขกิจกรรม
+          </button>
+          <button type="button" onclick="confirmDeleteCurrentEvent()"
+            style="background: #fee2e2; color: #dc2626; border: 1.5px solid #fca5a5; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-trash-can"></i> ลบกิจกรรมนี้
+          </button>
+        </div>
 
-        <button type="button" class="btn-back" onclick="closeEventModal()" style="padding: 10px 22px;">
+        <div id="modal-event-guest-notice"
+          style="display: none; align-items: center; gap: 8px; font-size: 12.5px; color: #64748b; background: #f8fafc; padding: 8px 14px; border-radius: 10px; border: 1px dashed #cbd5e1;">
+          <i class="fa-solid fa-lock" style="color: #ea580c;"></i>
+          <span>ต้องเข้าสู่ระบบเพื่อแก้ไขหรือลบกิจกรรม</span>
+          <a href="login.html?redirect=calendar.html"
+            style="color: #0d9488; font-weight: 700; text-decoration: underline; margin-left: 4px;">เข้าสู่ระบบ</a>
+        </div>
+
+        <button type="button" class="btn-back" onclick="closeEventModal()" style="padding: 10px 22px; margin-left: auto;">
           ปิดหน้าต่าง
         </button>
       </div>
@@ -1256,6 +1213,112 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= 5.1 Modal แก้ไขกิจกรรม ================= -->
+  <div id="edit-event-modal" class="cal-modal-overlay hidden" style="display: none;" onclick="closeEditEventModal(event)">
+    <div class="cal-modal-box" onclick="event.stopPropagation()">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #0f172a;">
+          <i class="fa-solid fa-pen-to-square" style="color: #0284c7;"></i> แก้ไขกิจกรรม / แผนการดำเนินงาน
+        </h3>
+        <button type="button" class="btn-close-modal" onclick="closeEditEventModal()">&times;</button>
+      </div>
+
+      <form onsubmit="handleSaveEditEvent(event)" style="display: flex; flex-direction: column; gap: 14px;">
+        <input type="hidden" id="edit-ev-id">
+        <div>
+          <label
+            style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">ชื่อกิจกรรม
+            / โครงการ *</label>
+          <input type="text" id="edit-ev-title" required placeholder="เช่น ประชุมกลุ่มงาน, อบรมวิชาการ..."
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; outline: none; font-family: inherit; font-size: 14px;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label
+              style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">หมวดหมู่
+              *</label>
+            <select id="edit-ev-cat" required
+              style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px;">
+              <option value="academic">อบรมวิชาการ</option>
+              <option value="meeting">ประชุมกลุ่มงาน</option>
+              <option value="community">กิจกรรมโรงพยาบาล</option>
+              <option value="quality">งานพัฒนาคุณภาพ HA</option>
+            </select>
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">วันที่จัดกิจกรรม
+              *</label>
+            <input type="date" id="edit-ev-date" required
+              style="width: 100%; padding: 9px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px;">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label
+              style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">เวลาเริ่ม
+              - สิ้นสุด</label>
+            <input type="text" id="edit-ev-time" placeholder="เช่น 09:00 - 12:00 น."
+              style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px;">
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">สถานที่ /
+              ห้องประชุม</label>
+            <input type="text" id="edit-ev-location" placeholder="เช่น ห้องประชุมเพชรชมพู"
+              style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px;">
+          </div>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">ผู้รับผิดชอบ
+            / วิทยากร</label>
+          <input type="text" id="edit-ev-speaker" placeholder="เช่น หัวหน้ากลุ่มงาน, ทีมแพทย์..."
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px;">
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 4px;">รายละเอียดเพิ่มเติม</label>
+          <textarea id="edit-ev-desc" rows="2" placeholder="รายละเอียดหรือวัตถุประสงค์โดยย่อ..."
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn-back" onclick="closeEditEventModal()">ยกเลิก</button>
+          <button type="submit" class="btn-submit"
+            style="padding: 10px 22px; border-radius: 10px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกการแก้ไข
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= 5.2 Modal แจ้งเตือนต้องเข้าสู่ระบบก่อน ================= -->
+  <div id="login-required-modal" class="cal-modal-overlay hidden" style="display: none;"
+    onclick="closeLoginRequiredModal(event)">
+    <div class="custom-dialog-box" onclick="event.stopPropagation()">
+      <div class="dialog-icon-circle" style="background: #fef3c7; color: #d97706;">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3 class="dialog-title" id="login-required-title">จำเป็นต้องเข้าสู่ระบบ</h3>
+      <p class="dialog-desc" id="login-required-msg">
+        เฉพาะเจ้าหน้าที่ที่เข้าสู่ระบบเท่านั้น จึงจะสามารถเพิ่ม แก้ไข หรือลบกิจกรรมในปฏิทินได้
+      </p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-dialog-cancel" onclick="closeLoginRequiredModal()">ยกเลิก</button>
+        <a href="login.html?redirect=calendar.html" class="btn-dialog-confirm"
+          style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+          <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบตอนนี้
+        </a>
+      </div>
     </div>
   </div>
 
@@ -1604,6 +1667,7 @@
 
       renderSidebarEvents();
       updateCounts();
+      updateAuthUI();
     }
 
     function showDayPopover(e, dateKey, events, holiday) {
@@ -1696,6 +1760,7 @@
         return;
       }
 
+      const loggedIn = isUserLoggedIn();
       container.innerHTML = holidayBannerHtml + dayEvents.map(ev => `
         <article class="agenda-item-card" onclick="openEventDetailModal(${ev.id})">
           <div class="agenda-item-time">
@@ -1707,7 +1772,9 @@
           </div>
           <div style="font-size: 12px; color: #0d9488; font-weight: 700; margin-top: 8px; display: flex; align-items: center; justify-content: space-between;">
             <span><i class="fa-solid fa-tag"></i> ${ev.categoryLabel || 'กิจกรรม'}</span>
-            <span style="color: #0284c7;">คลิกเพื่อดู / ลบ <i class="fa-solid fa-arrow-right"></i></span>
+            <span style="color: ${loggedIn ? '#0284c7' : '#64748b'};">
+              ${loggedIn ? '<i class="fa-solid fa-pen-to-square"></i> ดู / แก้ไข / ลบ' : '<i class="fa-solid fa-circle-info"></i> ดูรายละเอียด'} <i class="fa-solid fa-arrow-right"></i>
+            </span>
           </div>
         </article>
       `).join('');
@@ -1780,6 +1847,103 @@
       renderCalendar();
     }
 
+    // =========================================================================
+    // ระบบตรวจสอบสิทธิ์เข้าสู่ระบบ (Authentication & Permission Check)
+    // =========================================================================
+    function isUserLoggedIn() {
+      try {
+        const token = (typeof safeStorage !== 'undefined' && safeStorage.getItem)
+          ? safeStorage.getItem('nursing_token')
+          : (localStorage.getItem('nursing_token') || sessionStorage.getItem('nursing_token'));
+        return !!token && token !== 'null' && token !== 'undefined' && token !== '';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getCurrentUser() {
+      try {
+        const name = (typeof safeStorage !== 'undefined' && safeStorage.getItem)
+          ? safeStorage.getItem('nursing_user_name')
+          : (localStorage.getItem('nursing_user_name') || sessionStorage.getItem('nursing_user_name'));
+        const role = (typeof safeStorage !== 'undefined' && safeStorage.getItem)
+          ? safeStorage.getItem('nursing_user_role')
+          : (localStorage.getItem('nursing_user_role') || sessionStorage.getItem('nursing_user_role'));
+        return { name: name || 'เจ้าหน้าที่', role: role || 'user' };
+      } catch (e) {
+        return { name: 'เจ้าหน้าที่', role: 'user' };
+      }
+    }
+
+    function updateAuthUI() {
+      const loggedIn = isUserLoggedIn();
+      const indicator = document.getElementById('cal-auth-indicator');
+      const topBtn = document.getElementById('btn-top-add-event');
+      const sideBtn = document.getElementById('btn-sidebar-add-event');
+
+      if (indicator) {
+        if (loggedIn) {
+          const user = getCurrentUser();
+          indicator.innerHTML = `
+            <div style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #0f766e; background: #f0fdfa; border: 1.5px solid #99f6e4; padding: 7px 14px; border-radius: 12px;">
+              <i class="fa-solid fa-circle-check" style="color: #0d9488;"></i>
+              <span>เข้าสู่ระบบแล้ว: <strong>${user.name}</strong></span>
+            </div>
+          `;
+        } else {
+          indicator.innerHTML = `
+            <a href="login.html?redirect=calendar.html" title="เข้าสู่ระบบเพื่อเพิ่มหรือแก้ไขกิจกรรม"
+              style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #475569; background: #f8fafc; border: 1.5px solid #e2e8f0; padding: 7px 14px; border-radius: 12px; text-decoration: none; transition: all 0.2s ease;">
+              <i class="fa-solid fa-lock" style="color: #ea580c;"></i>
+              <span>โหมดดูอย่างเดียว (เข้าสู่ระบบเพื่อแก้ไข)</span>
+            </a>
+          `;
+        }
+      }
+
+      if (topBtn) {
+        if (loggedIn) {
+          topBtn.innerHTML = '<i class="fa-solid fa-calendar-plus"></i> เพิ่มกิจกรรมใหม่';
+          topBtn.title = 'เพิ่มกิจกรรมใหม่ลงในปฏิทิน';
+        } else {
+          topBtn.innerHTML = '<i class="fa-solid fa-lock" style="font-size: 12px;"></i> เพิ่มกิจกรรม (ต้องเข้าสู่ระบบ)';
+          topBtn.title = 'กรุณาเข้าสู่ระบบก่อนทำการเพิ่มหรือแก้ไขกิจกรรม';
+        }
+      }
+
+      if (sideBtn) {
+        if (loggedIn) {
+          sideBtn.innerHTML = '<i class="fa-solid fa-plus"></i> เพิ่ม';
+          sideBtn.title = 'เพิ่มกิจกรรม';
+        } else {
+          sideBtn.innerHTML = '<i class="fa-solid fa-lock" style="font-size: 11px;"></i> เพิ่ม';
+          sideBtn.title = 'ต้องเข้าสู่ระบบเพื่อเพิ่มกิจกรรม';
+        }
+      }
+    }
+
+    function showLoginRequiredModal(actionName = 'เพิ่มหรือแก้ไขกิจกรรม') {
+      const msgEl = document.getElementById('login-required-msg');
+      if (msgEl) {
+        msgEl.innerText = `ระบบอนุญาตให้เฉพาะเจ้าหน้าที่ที่เข้าสู่ระบบแล้วเท่านั้น จึงจะสามารถ${actionName}ในปฏิทินได้ กรุณาเข้าสู่ระบบเพื่อดำเนินการ`;
+      }
+      const modal = document.getElementById('login-required-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+      }
+    }
+
+    function closeLoginRequiredModal(e) {
+      if (!e || e.target.id === 'login-required-modal' || e.target.closest('.btn-dialog-cancel') || e.target.closest('.btn-close-modal')) {
+        const modal = document.getElementById('login-required-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.style.display = 'none';
+        }
+      }
+    }
+
     // Modal รายละเอียดกิจกรรม
     function openEventDetailModal(id) {
       hideDayPopover();
@@ -1793,6 +1957,14 @@
       document.getElementById('modal-event-location').innerText = ev.location || 'โรงพยาบาลแม่สอด';
       document.getElementById('modal-event-desc').innerText = ev.desc || 'ไม่มีคำอธิบายเพิ่มเติม';
       document.getElementById('modal-event-speaker').innerText = ev.speaker || 'กลุ่มการพยาบาล โรงพยาบาลแม่สอด';
+
+      // สลับการแสดงปุ่มแก้ไข/ลบ ตามสถานะการล็อกอิน
+      const loggedIn = isUserLoggedIn();
+      const adminActions = document.getElementById('modal-event-admin-actions');
+      const guestNotice = document.getElementById('modal-event-guest-notice');
+
+      if (adminActions) adminActions.style.display = loggedIn ? 'flex' : 'none';
+      if (guestNotice) guestNotice.style.display = loggedIn ? 'none' : 'flex';
 
       const modal = document.getElementById('event-detail-modal');
       modal.classList.remove('hidden');
@@ -1808,8 +1980,105 @@
       }
     }
 
+    // Modal แก้ไขกิจกรรม (Edit Event)
+    let editingEventId = null;
+
+    function openEditEventModal(id = null) {
+      const targetId = id || viewingEventId;
+      if (!isUserLoggedIn()) {
+        closeEventModal();
+        showLoginRequiredModal('แก้ไขกิจกรรม');
+        return;
+      }
+      const ev = calendarEvents.find(e => e.id === targetId);
+      if (!ev) return;
+
+      editingEventId = ev.id;
+      document.getElementById('edit-ev-id').value = ev.id;
+      document.getElementById('edit-ev-title').value = ev.title || '';
+      document.getElementById('edit-ev-cat').value = ev.category || 'academic';
+      document.getElementById('edit-ev-date').value = ev.date || selectedDateStr;
+      document.getElementById('edit-ev-time').value = ev.time || '';
+      document.getElementById('edit-ev-location').value = ev.location || '';
+      document.getElementById('edit-ev-speaker').value = ev.speaker || '';
+      document.getElementById('edit-ev-desc').value = ev.desc || '';
+
+      closeEventModal();
+      const modal = document.getElementById('edit-event-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function closeEditEventModal(e) {
+      if (!e || e.target.id === 'edit-event-modal' || e.target.closest('.btn-close-modal') || e.target.closest('.btn-back')) {
+        const modal = document.getElementById('edit-event-modal');
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+        editingEventId = null;
+      }
+    }
+
+    function handleSaveEditEvent(e) {
+      e.preventDefault();
+      if (!isUserLoggedIn()) {
+        closeEditEventModal();
+        showLoginRequiredModal('แก้ไขกิจกรรม');
+        return;
+      }
+
+      const id = Number(document.getElementById('edit-ev-id').value);
+      const evIndex = calendarEvents.findIndex(item => item.id === id);
+      if (evIndex === -1) {
+        showToast('ไม่พบข้อมูลกิจกรรมที่ต้องการแก้ไข', 'fa-triangle-exclamation', '#ef4444');
+        return;
+      }
+
+      const title = document.getElementById('edit-ev-title').value.trim();
+      const cat = document.getElementById('edit-ev-cat').value;
+      const date = document.getElementById('edit-ev-date').value;
+      const time = document.getElementById('edit-ev-time').value.trim();
+      const location = document.getElementById('edit-ev-location').value.trim();
+      const speaker = document.getElementById('edit-ev-speaker').value.trim();
+      const desc = document.getElementById('edit-ev-desc').value.trim();
+
+      const catLabels = {
+        academic: 'อบรมวิชาการ',
+        meeting: 'ประชุมกลุ่มงาน',
+        community: 'กิจกรรมโรงพยาบาล',
+        quality: 'งานพัฒนาคุณภาพ HA'
+      };
+
+      calendarEvents[evIndex] = {
+        ...calendarEvents[evIndex],
+        title,
+        category: cat,
+        categoryLabel: catLabels[cat] || 'กิจกรรม',
+        date,
+        time,
+        location,
+        speaker,
+        desc
+      };
+
+      localStorage.setItem('nursing_calendar_events', JSON.stringify(calendarEvents));
+
+      closeEditEventModal();
+      selectedDateStr = date;
+      const [y, m, d] = date.split('-').map(Number);
+      currentCalDate = new Date(y, m - 1, 1);
+      renderCalendar();
+
+      showToast('บันทึกการแก้ไขกิจกรรมสำเร็จ!', 'fa-circle-check', '#10b981');
+    }
+
     // ระบบ Custom Confirm ยืนยันการลบ
     function confirmDeleteCurrentEvent() {
+      if (!isUserLoggedIn()) {
+        closeEventModal();
+        showLoginRequiredModal('ลบกิจกรรม');
+        return;
+      }
+
       if (!viewingEventId) return;
       const ev = calendarEvents.find(e => e.id === viewingEventId);
       const title = ev ? `"${ev.title}"` : 'กิจกรรมนี้';
@@ -1842,6 +2111,11 @@
 
     // Modal เพิ่มกิจกรรมใหม่
     function openAddEventModal() {
+      if (!isUserLoggedIn()) {
+        showLoginRequiredModal('เพิ่มกิจกรรมใหม่');
+        return;
+      }
+
       document.getElementById('input-ev-date').value = selectedDateStr;
       const modal = document.getElementById('add-event-modal');
       modal.classList.remove('hidden');
@@ -1858,6 +2132,12 @@
 
     function handleSaveNewEvent(e) {
       e.preventDefault();
+      if (!isUserLoggedIn()) {
+        closeAddEventModal();
+        showLoginRequiredModal('เพิ่มกิจกรรมใหม่');
+        return;
+      }
+
       const title = document.getElementById('input-ev-title').value.trim();
       const cat = document.getElementById('input-ev-cat').value;
       const date = document.getElementById('input-ev-date').value;
@@ -1904,6 +2184,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderCalendar();
+      updateAuthUI();
     });
   </script>
 </body>

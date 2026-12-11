@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>วิสัยทัศน์และพันธกิจ | กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <meta name="description" content="วิสัยทัศน์ พันธกิจ และเป้าหมายการดำเนินงาน กลุ่มภารกิจด้านการพยาบาล โรงพยาบาลแม่สอด">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
     <div class="navbar-container">
       <a href="index.html" class="brand-section">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
           <h2>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h2>
@@ -55,7 +55,7 @@
               <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
               <div class="dropdown-item-text">
                 <strong>หน่วยงานภายใน</strong>
-                <span>17 กลุ่มงานการพยาบาลและผังบริหาร</span>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
               </div>
             </a>
             <a href="strategy.html" class="dropdown-item" role="menuitem">
@@ -65,11 +65,11 @@
                 <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
               </div>
             </a>
-            <a href="kpi.html" class="dropdown-item" role="menuitem">
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
               <div class="dropdown-item-text">
                 <strong>ตัวชี้วัด (KPI)</strong>
-                <span>เป้าหมายคุณภาพและความสำเร็จ</span>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
               </div>
             </a>
           </div>
@@ -110,6 +110,30 @@
                 <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
               </div>
             </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -141,14 +165,14 @@
         <a href="calendar.html" class="nav-btn">
           <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
         </a>
-
-        <a href="javascript:void(0)" class="nav-btn"
-          onclick="alert('งานวิจัยและวิชาการ กำลังอยู่ในระหว่างอัปเดตข้อมูล')">
-          <i class="fa-solid fa-book-open"></i> งานวิจัยและวิชาการ
+<!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
+        
+        <!-- เมนูแจ้งปัญหา/ปรับปรุงเว็บไซต์ -->
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
         </a>
 
-        <!-- ปุ่มเข้าสู่ระบบสำหรับเจ้าหน้าที่ -->
-        <a href="login.html" id="nav-login-link" class="nav-btn btn-nav-login">
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
           <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
         </a>
       </nav>
@@ -184,7 +208,7 @@
           <a href="strategy.html" class="subpage-tab-link">
             <i class="fa-solid fa-chart-line"></i> แผนยุทธศาสตร์
           </a>
-          <a href="kpi.html" class="subpage-tab-link">
+          <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="subpage-tab-link">
             <i class="fa-solid fa-arrow-trend-up"></i> ตัวชี้วัด (KPI)
           </a>
           <a href="calendar.html" class="subpage-tab-link">
@@ -193,33 +217,33 @@
         </nav>
       </div>
 
-      <!-- แถวแสดงวิสัยทัศน์และพันธกิจ (2-Column Responsive Grid) -->
-      <div class="subpage-grid-2">
-        <!-- กล่องวิสัยทัศน์ (Vision Spotlight Card) -->
-        <section class="vision-spotlight-card" aria-label="วิสัยทัศน์องค์กร">
-          <div>
-            <div class="vision-head">
-              <div class="vision-icon-wrap">
-                <i class="fa-solid fa-eye"></i>
-              </div>
-              <div>
-                <h3 style="color: var(--primary-900); font-size: 20px; font-weight: 700; margin: 0;">วิสัยทัศน์ (Vision)</h3>
-                <span style="font-size: 13px; color: var(--primary-700); font-weight: 500;">เป้าหมายสูงสุดขององค์กรพยาบาล</span>
-              </div>
+      <!-- ส่วนแสดงวิสัยทัศน์ (Vision Spotlight Card) -->
+      <section class="vision-spotlight-card" style="margin-bottom: 28px;" aria-label="วิสัยทัศน์องค์กร">
+        <div>
+          <div class="vision-head">
+            <div class="vision-icon-wrap">
+              <i class="fa-solid fa-eye"></i>
             </div>
-            <blockquote class="vision-quote-text">
-              "เป็นองค์กรพยาบาลชั้นนำที่ได้มาตรฐานสากล บริการด้วยหัวใจความเป็นมนุษย์ ดำรงไว้ซึ่งจริยธรรมวิชาชีพ เพื่อสุขภาวะที่ดีของประชาชนในพื้นที่ชายแดน"
-            </blockquote>
+            <div>
+              <h3 style="color: var(--primary-900); font-size: 20px; font-weight: 700; margin: 0;">วิสัยทัศน์ (Vision)</h3>
+              <span style="font-size: 13px; color: var(--primary-700); font-weight: 500;">ทิศทางและเป้าหมายสูงสุดของกลุ่มภารกิจด้านการพยาบาล โรงพยาบาลแม่สอด</span>
+            </div>
           </div>
+          <blockquote class="vision-quote-text">
+            “องค์กรพยาบาลชายแดนที่เป็นเลิศด้านบริการและวิชาการด้วยเทคโนโลยีที่ทันสมัย”
+          </blockquote>
+        </div>
 
-          <div class="vision-tags-row">
-            <span class="vision-tag-pill"><i class="fa-solid fa-award"></i> มาตรฐานสากล</span>
-            <span class="vision-tag-pill"><i class="fa-solid fa-heart"></i> หัวใจความเป็นมนุษย์</span>
-            <span class="vision-tag-pill"><i class="fa-solid fa-scale-balanced"></i> จริยธรรมวิชาชีพ</span>
-            <span class="vision-tag-pill"><i class="fa-solid fa-mountain"></i> สุขภาวะชายแดน</span>
-          </div>
-        </section>
+        <div class="vision-tags-row">
+          <span class="vision-tag-pill"><i class="fa-solid fa-mountain-sun"></i> องค์กรพยาบาลชายแดน</span>
+          <span class="vision-tag-pill"><i class="fa-solid fa-award"></i> เป็นเลิศด้านบริการ</span>
+          <span class="vision-tag-pill"><i class="fa-solid fa-graduation-cap"></i> เป็นเลิศด้านวิชาการ</span>
+          <span class="vision-tag-pill"><i class="fa-solid fa-microchip"></i> เทคโนโลยีที่ทันสมัย</span>
+        </div>
+      </section>
 
+      <!-- แถวแสดงพันธกิจ และเป้าประสงค์เชิงกลยุทธ์ (2-Column Responsive Grid) -->
+      <div class="subpage-grid-2">
         <!-- กล่องพันธกิจ (Mission Container Card) -->
         <section class="mission-container-card" aria-label="พันธกิจองค์กร">
           <div class="mission-head">
@@ -227,7 +251,7 @@
               <i class="fa-solid fa-bullseye"></i>
             </div>
             <div>
-              <h3 style="color: var(--peach-600); font-size: 20px; font-weight: 700; margin: 0;">พันธกิจหลัก (Mission)</h3>
+              <h3 style="color: var(--peach-600); font-size: 20px; font-weight: 700; margin: 0;">พันธกิจ (Mission)</h3>
               <span style="font-size: 13px; color: var(--slate-500); font-weight: 500;">ภารกิจสำคัญ 4 ด้านในการขับเคลื่อนองค์กร</span>
             </div>
           </div>
@@ -236,33 +260,171 @@
             <div class="mission-item-box">
               <div class="mission-number">1</div>
               <div class="mission-text">
-                <strong>มาตรฐานความปลอดภัยระดับสากล:</strong> พัฒนาระบบบริการพยาบาลให้ได้มาตรฐานความปลอดภัยตามหลักสากล (Patient Safety Goals 2P Safety)
+                พัฒนาระบบบริการ และพัฒนาเครือข่ายบริการพยาบาลครบทั้ง 4 มิติ ส่งเสริม ป้องกัน รักษา และฟื้นฟู ให้มีประสิทธิภาพ
               </div>
             </div>
             <div class="mission-item-box">
               <div class="mission-number">2</div>
               <div class="mission-text">
-                <strong>พัฒนาสมรรถนะบุคลากร:</strong> ส่งเสริมและพัฒนาความเชี่ยวชาญเฉพาะทางของบุคลากรทางการพยาบาลอย่างต่อเนื่อง
+                พัฒนาด้านวิชาการ งานวิจัย และนวัตกรรมทางการพยาบาล
               </div>
             </div>
             <div class="mission-item-box">
               <div class="mission-number">3</div>
               <div class="mission-text">
-                <strong>วิจัย นวัตกรรม และ R2R:</strong> สร้างสรรค์ผลงานวิชาการและนวัตกรรมพยาบาลเพื่อตอบสนองต่อปัญหาสุขภาพเฉพาะในพื้นที่ชายแดน
+                พัฒนาระบบสารสนเทศทางการพยาบาล ส่งเสริมให้บุคลากรใช้เทคโนโลยีที่ทันสมัย
               </div>
             </div>
             <div class="mission-item-box">
               <div class="mission-number">4</div>
               <div class="mission-text">
-                <strong>ทีมงานและเครือข่ายชุมชน:</strong> ส่งเสริมการทำงานเป็นทีมและสร้างเครือข่ายความร่วมมือด้านสุขภาพชุมชนอย่างยั่งยืน
+                บริหารทรัพยากรให้มีประสิทธิภาพ
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- กล่องเป้าประสงค์เชิงกลยุทธ์ (Goal Container Card) -->
+        <section class="goal-container-card" aria-label="เป้าประสงค์เชิงกลยุทธ์">
+          <div class="goal-head">
+            <div class="goal-icon-wrap">
+              <i class="fa-solid fa-crosshairs"></i>
+            </div>
+            <div>
+              <h3 style="color: #0284c7; font-size: 20px; font-weight: 700; margin: 0;">เป้าประสงค์เชิงกลยุทธ์ (Goal)</h3>
+              <span style="font-size: 13px; color: var(--slate-500); font-weight: 500;">เป้าหมายความสำเร็จและยกระดับมาตรฐานบริการ</span>
+            </div>
+          </div>
+
+          <div class="goal-list">
+            <div class="goal-item-box">
+              <div class="goal-number">1</div>
+              <div class="goal-text">
+                ผ่านการประเมินมาตรฐานคุณภาพบริการพยาบาลระดับ NQA Award ปี 2570
+              </div>
+            </div>
+            <div class="goal-item-box">
+              <div class="goal-number">2</div>
+              <div class="goal-text">
+                ผ่านการประเมินมาตรฐานโรงพยาบาลระดับ Advance HA
+              </div>
+            </div>
+            <div class="goal-item-box">
+              <div class="goal-number">3</div>
+              <div class="goal-text">
+                ร่วมผลิตหลักสูตรกับสถาบันการศึกษาและพัฒนาสมรรถนะพยาบาล Preceptor ในพื้นที่ชายแดน
+              </div>
+            </div>
+            <div class="goal-item-box">
+              <div class="goal-number">4</div>
+              <div class="goal-text">
+                พัฒนาเทคโนโลยีทางการพยาบาล เพื่อลดภาระงานบุคลากร และลดระยะเวลารอคอย
               </div>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- ส่วนปฏิญญาพยาบาลและค่านิยม NKNURSE (Full-Screen Values Grid) -->
-      <section class="values-section-box" aria-label="ค่านิยมและวัฒนธรรมองค์กร NKNURSE">
+      <!-- แถวแสดงกลยุทธ์ SPARS และ จุดเน้นและเข็มมุ่ง (2-Column Responsive Grid) -->
+      <div class="subpage-grid-2">
+        <!-- กลยุทธ์กลุ่มภารกิจด้านการพยาบาล SPARS -->
+        <section class="strategy-spars-card" aria-label="กลยุทธ์กลุ่มภารกิจด้านการพยาบาล">
+          <div class="spars-head">
+            <div class="spars-icon-wrap">
+              <i class="fa-solid fa-cubes-stacked"></i>
+            </div>
+            <div>
+              <h3 style="color: #0284c7; font-size: 20px; font-weight: 700; margin: 0;">กลยุทธ์กลุ่มภารกิจด้านการพยาบาล (SPARS)</h3>
+              <span style="font-size: 13px; color: var(--slate-500); font-weight: 500;">5 มิติยุทธศาสตร์การขับเคลื่อนบริการพยาบาล</span>
+            </div>
+          </div>
+
+          <div class="spars-list">
+            <div class="spars-item-box">
+              <div class="spars-letter-badge">S</div>
+              <div class="spars-item-text">
+                <strong>Service Excellent</strong>
+                <span>การบริการพยาบาลที่เป็นเลิศ</span>
+              </div>
+            </div>
+            <div class="spars-item-box">
+              <div class="spars-letter-badge">P</div>
+              <div class="spars-item-text">
+                <strong>Partnership service</strong>
+                <span>เครือข่ายบริการพยาบาลทั้งภาครัฐและเอกชน</span>
+              </div>
+            </div>
+            <div class="spars-item-box">
+              <div class="spars-letter-badge">A</div>
+              <div class="spars-item-text">
+                <strong>Academic</strong>
+                <span>องค์กรแห่งการเรียนรู้และเป็นแหล่งฝึกของเครือข่าย</span>
+              </div>
+            </div>
+            <div class="spars-item-box">
+              <div class="spars-letter-badge">R</div>
+              <div class="spars-item-text">
+                <strong>Resource management</strong>
+                <span>บริหารทรัพยากรอย่างมีประสิทธิภาพ</span>
+              </div>
+            </div>
+            <div class="spars-item-box">
+              <div class="spars-letter-badge">S</div>
+              <div class="spars-item-text">
+                <strong>Smart NSO</strong>
+                <span>การให้บริการด้วยเทคโนโลยี</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- จุดเน้นและเข็มมุ่ง -->
+        <section class="focus-container-card" aria-label="จุดเน้นและเข็มมุ่ง">
+          <div class="focus-head">
+            <div class="focus-icon-wrap">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+              <h3 style="color: var(--primary-900); font-size: 20px; font-weight: 700; margin: 0;">จุดเน้นและเข็มมุ่ง</h3>
+              <span style="font-size: 13px; color: var(--primary-700); font-weight: 500;">ทิศทางการปฏิบัติงานที่มุ่งเน้นเพื่อยกระดับบริการ</span>
+            </div>
+          </div>
+
+          <div class="focus-grid">
+            <div class="focus-item-box">
+              <div class="focus-item-icon"><i class="fa-solid fa-leaf"></i></div>
+              <div class="focus-item-text">
+                <strong>สิ่งแวดล้อม</strong>
+                <span>สิ่งแวดล้อมปลอดภัย เอื้อต่อการเยียวยาและสร้างเสริมสุขภาวะ</span>
+              </div>
+            </div>
+            <div class="focus-item-box">
+              <div class="focus-item-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+              <div class="focus-item-text">
+                <strong>พฤติกรรมบริการ</strong>
+                <span>บริการด้วยหัวใจ อ่อนโยน สุภาพ และเปี่ยมด้วยจิตบริการ</span>
+              </div>
+            </div>
+            <div class="focus-item-box">
+              <div class="focus-item-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div class="focus-item-text">
+                <strong>ระยะเวลารอคอย</strong>
+                <span>ลดขั้นตอน บริหารจัดการเวลา และลดระยะเวลารอคอยของผู้รับบริการ</span>
+              </div>
+            </div>
+            <div class="focus-item-box">
+              <div class="focus-item-icon"><i class="fa-solid fa-comments"></i></div>
+              <div class="focus-item-text">
+                <strong>สื่อสารเชิงรุก</strong>
+                <span>สื่อสารสร้างความเข้าใจ ให้ข้อมูลที่ถูกต้อง รวดเร็ว และเข้าถึงง่าย</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ส่วนค่านิยมกลุ่มภารกิจด้านการพยาบาล MAESOT NURSE -->
+      <section class="values-section-box" aria-label="ค่านิยมกลุ่มภารกิจด้านการพยาบาล MAESOT NURSE">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1.5px solid var(--primary-200); padding-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--primary-600); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px;">
@@ -270,73 +432,108 @@
             </div>
             <div>
               <h3 style="font-size: 19px; font-weight: 700; color: var(--slate-900); margin: 0;">
-                ปฏิญญาพยาบาลและค่านิยมองค์กร (NKNURSE)
+                ค่านิยมกลุ่มภารกิจด้านการพยาบาล (Core Value) : MAESOT NURSE
               </h3>
               <p style="font-size: 13px; color: var(--slate-600); margin: 2px 0 0;">
-                หลักยึดเหนี่ยวจิตใจและวัฒนธรรมการดูแลผู้ป่วยด้วยหัวใจความเป็นมนุษย์
+                วัฒนธรรมองค์กรและหลักยึดเหนี่ยวในการปฏิบัติงานของบุคลากรทางการพยาบาล โรงพยาบาลแม่สอด
               </p>
             </div>
           </div>
           <span style="background: var(--primary-100); color: var(--primary-800); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: var(--radius-full);">
-            7 แกนหลักสู่ความเป็นเลิศ
+            11 คุณค่าสำคัญสู่ความเป็นเลิศ
           </span>
         </div>
 
-        <div class="values-grid-7">
-          <!-- N -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">N</div>
-            <div class="value-title-en">Network</div>
-            <div class="value-title-th">สร้างเครือข่าย</div>
-            <div class="value-desc">สร้างเครือข่ายความร่วมมือด้านการดูแลสุขภาพชุมชนและสหสาขาวิชาชีพ</div>
+        <!-- หมวด MAESOT -->
+        <div class="values-subgroup-wrap">
+          <div class="values-subgroup-title">
+            <i class="fa-solid fa-hospital"></i> <span>MAESOT (6 คุณค่าหลัก)</span>
           </div>
+          <div class="values-grid-maesot">
+            <!-- M -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">M</div>
+              <div class="value-title-en">Moral</div>
+              <div class="value-desc">ยึดมั่นในคุณธรรม จริยธรรม ความซื่อสัตย์</div>
+            </div>
 
-          <!-- K -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">K</div>
-            <div class="value-title-en">Knowledge</div>
-            <div class="value-title-th">มีองค์ความรู้</div>
-            <div class="value-desc">พัฒนาทักษะวิชาชีพ ศึกษาต่อเนื่อง และสร้างสรรค์งานวิจัยนวัตกรรม R2R</div>
+            <!-- A -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">A</div>
+              <div class="value-title-en">Accountability</div>
+              <div class="value-desc">รับผิดชอบต่อหน้าที่</div>
+            </div>
+
+            <!-- E -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">E</div>
+              <div class="value-title-en">Empowerment</div>
+              <div class="value-desc">ให้การสนับสนุนและเกื้อกูล</div>
+            </div>
+
+            <!-- S -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">S</div>
+              <div class="value-title-en">Service Mind</div>
+              <div class="value-desc">จิตบริการ เต็มใจช่วยเหลือและเสียสละ</div>
+            </div>
+
+            <!-- O -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">O</div>
+              <div class="value-title-en">Organization</div>
+              <div class="value-desc">องค์กรแห่งการเรียนรู้ และพัฒนาอย่างต่อเนื่อง</div>
+            </div>
+
+            <!-- T -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge">T</div>
+              <div class="value-title-en">Team work</div>
+              <div class="value-desc">ทำงานเป็นทีม</div>
+            </div>
           </div>
+        </div>
 
-          <!-- N -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">N</div>
-            <div class="value-title-en">Niceness</div>
-            <div class="value-title-th">อ่อนโยน นุ่มนวล</div>
-            <div class="value-desc">บริการด้วยความสุภาพ อ่อนโยน ให้เกียรติและสร้างความอบอุ่นใจแก่ผู้รับบริการ</div>
+        <!-- หมวด NURSE -->
+        <div class="values-subgroup-wrap">
+          <div class="values-subgroup-title" style="color: #0369a1; border-color: #bae6fd;">
+            <i class="fa-solid fa-user-nurse"></i> <span>NURSE (5 คุณค่าวิชาชีพ)</span>
           </div>
+          <div class="values-grid-nurse">
+            <!-- N -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge badge-blue">N</div>
+              <div class="value-title-en title-blue">Knowledge</div>
+              <div class="value-desc">มีองค์ความรู้</div>
+            </div>
 
-          <!-- U -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">U</div>
-            <div class="value-title-en">Unity</div>
-            <div class="value-title-th">เป็นหนึ่งเดียว</div>
-            <div class="value-desc">ความสามัคคี รวมพลังเป็นหนึ่งเดียวในการขับเคลื่อนภารกิจด้านการพยาบาล</div>
-          </div>
+            <!-- U -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge badge-blue">U</div>
+              <div class="value-title-en title-blue">Unity</div>
+              <div class="value-desc">ความเป็นน้ำหนึ่งอันเดียวกัน ความสามัคคีกัน ความกลมเกลียวกัน เอกภาพ</div>
+            </div>
 
-          <!-- R -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">R</div>
-            <div class="value-title-en">Responsibility</div>
-            <div class="value-title-th">รับผิดชอบหน้าที่</div>
-            <div class="value-desc">รับผิดชอบต่อผู้ป่วยและสังคม ปฏิบัติตามมาตรฐานและจริยธรรมวิชาชีพเคร่งครัด</div>
-          </div>
+            <!-- R -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge badge-blue">R</div>
+              <div class="value-title-en title-blue">Registered nurse</div>
+              <div class="value-desc">พยาบาลวิชาชีพที่ผ่านการรับรองมาตรฐาน</div>
+            </div>
 
-          <!-- S -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">S</div>
-            <div class="value-title-en">Smart</div>
-            <div class="value-title-th">ฉลาด เฉียบคม</div>
-            <div class="value-desc">มีไหวพริบ ทันสมัย ตัดสินใจทางคลินิกอย่างแม่นยำ ปรับตัวพร้อมรับมือทุกสถานการณ์</div>
-          </div>
+            <!-- S -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge badge-blue">S</div>
+              <div class="value-title-en title-blue">Smart</div>
+              <div class="value-desc">ฉลาด หลักแหลม เฉียบคม</div>
+            </div>
 
-          <!-- E -->
-          <div class="value-pill-card">
-            <div class="value-letter-badge">E</div>
-            <div class="value-title-en">Empathy</div>
-            <div class="value-title-th">เอื้ออาทร</div>
-            <div class="value-desc">เปี่ยมด้วยความเมตตา เข้าใจความรู้สึก และยึดผู้รับบริการเป็นศูนย์กลาง</div>
+            <!-- E -->
+            <div class="value-pill-card">
+              <div class="value-letter-badge badge-blue">E</div>
+              <div class="value-title-en title-blue">Empathy</div>
+              <div class="value-desc">มีความเอื้ออาทร</div>
+            </div>
           </div>
         </div>
       </section>
@@ -349,7 +546,7 @@
       <div class="footer-col footer-about">
         <h4>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h4>
         <p>
-          มุ่งมั่นพัฒนาการบริการพยาบาลที่ได้มาตรฐานสากล บริการด้วยหัวใจความเป็นมนุษย์ ดำรงไว้ซึ่งจริยธรรมวิชาชีพ เพื่อสุขภาวะที่ดีของผู้รับบริการในพื้นที่ชายแดน
+          องค์กรพยาบาลชายแดนที่เป็นเลิศด้านบริการและวิชาการด้วยเทคโนโลยีที่ทันสมัย
         </p>
         <div class="footer-emergency-card">
           <div class="footer-emergency-icon">
@@ -371,7 +568,7 @@
           </li>
           <li>
             <i class="fa-solid fa-phone"></i>
-            <span>โทรศัพท์กลาง: 055-531229, 055-531224</span>
+            <span>โทรศัพท์กลาง: 055-531229, 055-531990</span>
           </li>
           <li>
             <i class="fa-solid fa-user-nurse"></i>
@@ -386,7 +583,7 @@
           <li><a href="https://maesothospital.go.th/" target="_blank"><i class="fa-solid fa-angle-right"></i> โรงพยาบาลแม่สอด</a></li>
           <li><a href="https://www.nhso.go.th" target="_blank"><i class="fa-solid fa-angle-right"></i> สปสช.</a></li>
           <li><a href="https://www.tnmc.or.th" target="_blank"><i class="fa-solid fa-angle-right"></i> สภาการพยาบาล</a></li>
-          <li><a href="structure.html"><i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (17 กลุ่มงาน)</a></li>
+          <li><a href="structure.html"><i class="fa-solid fa-angle-right"></i> หน่วยงานภายใน (16 กลุ่มงาน)</a></li>
           <li><a href="calendar.html"><i class="fa-solid fa-angle-right"></i> ปฏิทินกิจกรรม</a></li>
         </ul>
       </div>

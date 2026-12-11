@@ -1,0 +1,26 @@
+# ========================================================
+# Apache Configuration for Nurse Portal (XAMPP)
+# Pure Rewrite Gateway (No mod_proxy required)
+# ========================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Nurse/
+
+    # Redirect old kpi.html to nursing KPI system
+    RewriteRule ^frontend/kpi\.html$ http://172.16.190.17:5178/login [R=301,L]
+    RewriteRule ^kpi\.html$ http://172.16.190.17:5178/login [R=301,L]
+
+    # 1. API Gateway via api.php
+    RewriteRule ^api/(.*)$ api.php?route=$1 [QSA,L]
+    RewriteRule ^api$ api.php?route= [QSA,L]
+
+    # 2. Uploads Gateway via uploads.php
+    RewriteRule ^uploads/(.*)$ uploads.php?file=$1 [QSA,L]
+    RewriteRule ^uploads$ uploads.php?file= [QSA,L]
+
+    # 3. Handle calls from frontend/
+    RewriteRule ^frontend/api/(.*)$ api.php?route=$1 [QSA,L]
+    RewriteRule ^frontend/api$ api.php?route= [QSA,L]
+    RewriteRule ^frontend/uploads/(.*)$ uploads.php?file=$1 [QSA,L]
+</IfModule>

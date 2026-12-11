@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบถูกย้ายไปหน้าจัดการหลัก (Admin Portal)</title>
   <script>window.location.replace('admin.html');</script>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=5.2">
   <style>
     .dev-tabs {
       display: flex;
@@ -113,7 +113,7 @@
     <div class="navbar-container">
       <div class="brand-section">
         <div class="brand-logo-wrap">
-          <img src="images/logo.png" alt="โลโก้" class="brand-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
+          <img src="images/logonurse.jpg" alt="โลโก้" class="brand-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
         </div>
         <div class="brand-text">
           <h2>แผงควบคุมผู้พัฒนา (Developer Portal)</h2>
@@ -209,10 +209,83 @@
   </div>
 
   <script>
-    const backendHost = (window.location.hostname && window.location.hostname !== '') ? window.location.hostname : 'localhost';
-    const API_BASE = `http://${backendHost}:4000/api`;
-    const token = localStorage.getItem('nursing_token');
-    const role = localStorage.getItem('nursing_user_role');
+    const memoryStore = {};
+    const safeStorage = {
+  getItem(key) {
+    try {
+      const val = window.localStorage.getItem(key);
+      if (val !== null && val !== undefined) return val;
+    } catch (e) {}
+    try {
+      const val = window.sessionStorage.getItem(key);
+      if (val !== null && val !== undefined) return val;
+    } catch (e) {}
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(key) + '=([^;]*)'));
+      if (m) return decodeURIComponent(m[1]);
+    } catch (e) {}
+    return memoryStore[key] || null;
+  },
+  setItem(key, value) {
+    memoryStore[key] = String(value);
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+    try { window.sessionStorage.setItem(key, value); } catch (e) {}
+    try {
+      document.cookie = encodeURIComponent(key) + '=' + encodeURIComponent(value) + '; path=/; max-age=86400; SameSite=Lax';
+    } catch (e) {}
+  },
+  removeItem(key) {
+    delete memoryStore[key];
+    try { window.localStorage.removeItem(key); } catch (e) {}
+    try { window.sessionStorage.removeItem(key); } catch (e) {}
+    try {
+      document.cookie = encodeURIComponent(key) + '=; path=/; max-age=0';
+    } catch (e) {}
+  }
+};
+
+    function getApiCandidateBases() {
+      const protocol = window.location.protocol;
+      const host = window.location.hostname;
+      const port = window.location.port;
+      const pathname = window.location.pathname;
+      const candidates = [];
+
+      if (protocol === 'file:' || !host) {
+        return ['http://localhost:4000/api', 'http://127.0.0.1:4000/api'];
+      }
+
+      if (port === '4000') {
+        return ['/api'];
+      }
+
+      const frontendIdx = pathname.toLowerCase().indexOf('/frontend');
+      if (frontendIdx !== -1) {
+        const subPath = pathname.substring(0, frontendIdx);
+        if (subPath) candidates.push(`${subPath}/api`);
+      }
+      candidates.push('/Nurse/api');
+      candidates.push('/api');
+
+      if (host === 'localhost' || host === '127.0.0.1') {
+        candidates.push('http://localhost:4000/api');
+        candidates.push('http://127.0.0.1:4000/api');
+      }
+
+      return [...new Set(candidates)];
+    }
+
+    function getApiBaseUrl() {
+      try {
+        const saved = safeStorage.getItem('nursing_active_api_base');
+        if (saved && !saved.includes(':4000')) return saved;
+      } catch (e) {}
+      const candidates = getApiCandidateBases();
+      return candidates[0] || '/Nurse/api';
+    }
+    const API_BASE = getApiBaseUrl();
+    const token = safeStorage.getItem('nursing_token');
+    const role = safeStorage.getItem('nursing_user_role');
 
     if (!token || role !== 'developer') {
       window.location.href = 'login.html';

@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ดูดวงพลิกชะตา (ไพ่ยิปซี) - กลุ่มการพยาบาล โรงพยาบาลแม่สอด</title>
+  <link rel="icon" type="image/jpeg" href="images/logonurse.jpg">
+  <link rel="apple-touch-icon" href="images/logonurse.jpg">
+  <meta name="description"
+    content="กิจกรรมดูดวงพลิกชะตาด้วยไพ่ยิปซีมาตรฐานครบสำรับ 78 ใบ (Major + Minor Arcana) วิเคราะห์ตามคำถาม ตำแหน่งไพ่ และสมดุลธาตุ โดยกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=5.4">
+  <style>
+    /* ==========================================================================
+       หน้าดูดวงพลิกชะตา (Tarot Reading Page Styles)
+       ========================================================================== */
+    .tarot-page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .tarot-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2a0b36 0%, #5d1d76 48%, #84339c 82%, #be186c 100%);
+      border-radius: 26px;
+      padding: 34px 36px;
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(42, 11, 54, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+
+    .tarot-hero-card::before {
+      content: '✦  ✧  ✦  ✧  ✦';
+      position: absolute;
+      top: 14px;
+      right: 26px;
+      font-size: 14px;
+      letter-spacing: 8px;
+      color: rgba(245, 196, 81, 0.35);
+      pointer-events: none;
+    }
+
+    .tarot-hero-content {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tarot-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(245, 196, 81, 0.55);
+      color: #fde68a;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .tarot-hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .tarot-hero-desc {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 16px;
+      max-width: 660px;
+      line-height: 1.65;
+    }
+
+    .tarot-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tarot-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #faf0fc;
+      font-weight: 500;
+    }
+
+    .tarot-hero-mascot {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tarot-hero-mascot img {
+      width: 118px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+
+    /* แผงควบคุมการตั้งจิตและเลือกรูปแบบ */
+    .tarot-control-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e0eb;
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 26px rgba(35, 5, 52, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .tarot-section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5d1d76;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tarot-spread-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tarot-deckmode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: #faf7fc;
+      border: 1px solid #ead5f2;
+      border-radius: 14px;
+    }
+
+    .tarot-deckmode-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #5d1d76;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tarot-deckmode-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-deckmode-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #d5c2e2;
+      background: #ffffff;
+      color: #5d1d76;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tarot-deckmode-btn.active {
+      background: linear-gradient(135deg, #5d1d76 0%, #84339c 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(93, 29, 118, 0.28);
+    }
+
+    .tarot-spread-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #e7e0eb;
+      background: #faf0fc;
+      color: #3b174f;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tarot-spread-btn:hover {
+      border-color: #84339c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(132, 51, 156, 0.12);
+    }
+
+    .tarot-spread-btn.active {
+      background: linear-gradient(135deg, #84339c 0%, #ff51a3 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(132, 51, 156, 0.3);
+    }
+
+    .tarot-spread-btn strong {
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tarot-spread-btn span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .tarot-ritual-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-question-wrap {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .tarot-question-wrap i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #84339c;
+    }
+
+    .tarot-question-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
+      border: 1.5px solid #e2d8ea;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      color: #230534;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarot-question-input:focus {
+      border-color: #84339c;
+      box-shadow: 0 0 0 3px rgba(132, 51, 156, 0.14);
+    }
+
+    .tarot-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #421455;
+      background: #faf0fc;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e7e0eb;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tarot-toggle-label input {
+      accent-color: #84339c;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .tarot-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #84339c 0%, #ff51a3 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(132, 51, 156, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarot-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(132, 51, 156, 0.4);
+    }
+
+    .tarot-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 1.5px solid #d5c2e2;
+      background: #ffffff;
+      color: #5d1d76;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tarot-secondary-btn:hover {
+      background: #faf0fc;
+      border-color: #84339c;
+    }
+
+    /* พื้นที่วางสำรับไพ่ 22 ใบ */
+    .tarot-stage-card {
+      background: linear-gradient(180deg, #21072c 0%, #37104a 100%);
+      border-radius: 26px;
+      padding: 28px 26px 32px;
+      color: #ffffff;
+      box-shadow: 0 18px 44px rgba(35, 5, 52, 0.22);
+      margin-bottom: 28px;
+    }
+
+    .tarot-stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tarot-stage-head h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .tarot-stage-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .tarot-progress-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      color: #fde68a;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tarot-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 10px;
+    }
+
+    /* โหมดสำรับเต็ม 78 ใบ : คลี่ซ้อนกัน 3 แถว (แถวละ 26 ใบ) */
+    .tarot-deck-grid.is-fan-78 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .tarot-fan-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px 6px;
+      position: relative;
+    }
+
+    .tarot-deck-grid.is-fan-78 .tarot-deck-card {
+      width: 78px;
+      height: 124px;
+      flex: 0 0 78px;
+      aspect-ratio: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tarot-deck-grid.is-fan-78 .tarot-deck-card + .tarot-deck-card {
+      margin-left: -41px;
+    }
+
+    .tarot-deck-grid.is-fan-78 .tarot-deck-card:hover:not(.is-selected) {
+      transform: translateY(-20px) scale(1.12);
+      z-index: 30;
+    }
+
+    .tarot-deck-grid.is-fan-78 .tarot-deck-card.is-selected {
+      transform: translateY(-24px) scale(1.12);
+      z-index: 25;
+    }
+
+    .tarot-deck-grid.is-fan-78 .tarot-card-back-inner {
+      box-shadow: -4px 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 1120px) {
+      .tarot-deck-grid.is-fan-78 .tarot-deck-card {
+        width: 68px;
+        height: 108px;
+        flex: 0 0 68px;
+      }
+      .tarot-deck-grid.is-fan-78 .tarot-deck-card + .tarot-deck-card {
+        margin-left: -38px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .tarot-fan-row {
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: visible;
+        padding: 22px 12px 12px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(245, 196, 81, 0.5) rgba(255, 255, 255, 0.08);
+      }
+      .tarot-deck-grid.is-fan-78 .tarot-deck-card {
+        width: 64px;
+        height: 102px;
+        flex: 0 0 64px;
+      }
+      .tarot-deck-grid.is-fan-78 .tarot-deck-card + .tarot-deck-card {
+        margin-left: -30px;
+      }
+    }
+
+    .tarot-deck-card {
+      position: relative;
+      aspect-ratio: 2 / 3.2;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .tarot-deck-card:hover:not(.is-selected) {
+      transform: translateY(-10px) scale(1.05);
+      z-index: 3;
+    }
+
+    .tarot-deck-card.is-selected {
+      transform: translateY(-14px) scale(1.06);
+      z-index: 4;
+    }
+
+    .tarot-card-back-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #421455 0%, #2a0b36 55%, #5d1d76 100%);
+      border: 1.5px solid rgba(245, 196, 81, 0.72);
+      padding: 5px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tarot-deck-card.is-selected .tarot-card-back-inner {
+      border-color: #ff74b6;
+      box-shadow: 0 0 0 2px #ff51a3, 0 12px 24px rgba(255, 81, 163, 0.5);
+      background: linear-gradient(145deg, #84339c 0%, #be186c 100%);
+    }
+
+    .tarot-back-border {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed rgba(245, 196, 81, 0.45);
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px;
+      box-sizing: border-box;
+      color: #fde68a;
+    }
+
+    .tarot-back-star-top,
+    .tarot-back-star-bottom {
+      font-size: 9px;
+      opacity: 0.85;
+    }
+
+    .tarot-back-emblem {
+      font-size: 16px;
+      color: #fde68a;
+    }
+
+    .tarot-back-label {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      opacity: 0.75;
+    }
+
+    .tarot-pick-order {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(42, 11, 54, 0.78);
+      color: #fde68a;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+
+    .tarot-deck-card.is-selected .tarot-pick-order {
+      display: flex;
+    }
+
+    .tarot-deck-grid.is-shuffling .tarot-deck-card {
+      animation: tarotShuffleWave 0.6s ease-in-out var(--card-delay, 0ms);
+    }
+
+    @keyframes tarotShuffleWave {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      45% { transform: translateY(-16px) rotate(-6deg) scale(0.96); }
+      75% { transform: translateY(4px) rotate(4deg); }
+    }
+
+    /* ส่วนแสดงผลไพ่ที่เปิดและคำทำนาย */
+    .tarot-result-section.hidden {
+      display: none;
+    }
+
+    .tarot-question-banner {
+      background: linear-gradient(135deg, #faf0fc 0%, #fff5f9 100%);
+      border: 1.5px solid #e3abf0;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      color: #421455;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tarot-question-banner.hidden {
+      display: none;
+    }
+
+    .tarot-question-banner i {
+      color: #ff51a3;
+      font-size: 18px;
+    }
+
+    .tarot-revealed-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .tarot-reveal-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tarot-slot-pill {
+      background: #faf0fc;
+      border: 1.5px solid #d5b2e3;
+      color: #5d1d76;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .tarot-flip-scene {
+      width: 214px;
+      height: 392px;
+      perspective: 1100px;
+    }
+
+    .tarot-flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .tarot-flip-back {
+      background: linear-gradient(145deg, #421455 0%, #2a0b36 60%, #5d1d76 100%);
+      border: 2px solid #f5c451;
+      padding: 10px;
+      box-sizing: border-box;
+      box-shadow: 0 14px 32px rgba(42, 11, 54, 0.25);
+    }
+
+    .tarot-flip-back .tarot-back-emblem {
+      font-size: 40px;
+    }
+
+    .tarot-flip-back .tarot-back-label {
+      font-size: 11px;
+    }
+
+    .tarot-flip-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #2a0b36 0%, #421455 100%);
+      border: 2.5px solid #e5b84b;
+      padding: 7px;
+      box-sizing: border-box;
+      box-shadow: 0 16px 38px rgba(42, 11, 54, 0.34);
+    }
+
+    .tarot-front-photo-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #1b0624;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+
+    .tarot-photo-wrap {
+      flex: 1;
+      overflow: hidden;
+      background: #f5efe0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tarot-real-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .tarot-real-img.is-img-reversed,
+    .tarot-detail-thumb.is-img-reversed {
+      transform: rotate(180deg);
+    }
+
+    .tarot-photo-caption {
+      padding: 8px 10px 9px;
+      text-align: center;
+      background: linear-gradient(180deg, #2a0b36 0%, #1c0626 100%);
+      border-top: 1px solid rgba(245, 196, 81, 0.45);
+    }
+
+    .tarot-en-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1.25;
+    }
+
+    .tarot-th-name {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #f3e8ff;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .tarot-detail-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tarot-detail-thumb-wrap {
+      width: 56px;
+      height: 94px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #e5b84b;
+      box-shadow: 0 6px 14px rgba(42, 11, 54, 0.22);
+      flex-shrink: 0;
+      background: #f5efe0;
+    }
+
+    .tarot-detail-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tarot-orientation-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tarot-orientation-badge.is-upright {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .tarot-orientation-badge.is-reversed {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    /* บทสรุปพลังงานรวม 3 ใบ */
+    .tarot-summary-box {
+      background: linear-gradient(135deg, #2a0b36 0%, #5d1d76 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 38px rgba(42, 11, 54, 0.24);
+    }
+
+    .tarot-summary-box.hidden {
+      display: none;
+    }
+
+    .tarot-summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-summary-head h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #fde68a;
+    }
+
+    .tarot-summary-head p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    .tarot-overall-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff51a3, #f59e0b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(255, 81, 163, 0.4);
+    }
+
+    .tarot-overall-circle span {
+      font-size: 11px;
+      opacity: 0.92;
+    }
+
+    .tarot-overall-circle strong {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tarot-summary-bars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 22px;
+    }
+
+    .tarot-summary-box .tarot-score-meta {
+      color: #faf0fc;
+    }
+
+    .tarot-summary-box .tarot-score-track {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* การ์ดคำทำนายแบบเจาะลึก */
+    .tarot-reading-details {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tarot-detail-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e0eb;
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 10px 28px rgba(35, 5, 52, 0.06);
+    }
+
+    .tarot-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f2e8f7;
+      margin-bottom: 16px;
+    }
+
+    .tarot-detail-slot {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #84339c;
+      background: #faf0fc;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .tarot-detail-header h3 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #230534;
+    }
+
+    .tarot-up-tag {
+      font-size: 13px;
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .tarot-rev-tag {
+      font-size: 13px;
+      color: #c2410c;
+      font-weight: 700;
+    }
+
+    .tarot-detail-keywords {
+      margin: 0;
+      font-size: 13.5px;
+      color: #6b3e87;
+      font-weight: 500;
+    }
+
+    .tarot-lucky-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #421455;
+      background: #faf0fc;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid #ead5f2;
+    }
+
+    .tarot-lucky-pills i {
+      color: #ff51a3;
+      width: 16px;
+    }
+
+    .tarot-overview-box {
+      background: linear-gradient(135deg, #faf0fc 0%, #fff5f9 100%);
+      border-left: 4px solid #84339c;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .tarot-overview-box strong {
+      color: #5d1d76;
+      font-size: 14.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tarot-overview-box p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #230534;
+      line-height: 1.65;
+    }
+
+    .tarot-aspects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tarot-aspect-box {
+      background: #fcf9fe;
+      border: 1px solid #eee2f4;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .tarot-aspect-box h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #5d1d76;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tarot-aspect-box h4 i {
+      color: #ff51a3;
+    }
+
+    .tarot-aspect-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #3b174f;
+      line-height: 1.6;
+    }
+
+    .tarot-scores-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: #faf7fc;
+      border-radius: 14px;
+    }
+
+    .tarot-score-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #3b174f;
+      margin-bottom: 5px;
+    }
+
+    .tarot-score-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e9d8f2;
+      overflow: hidden;
+    }
+
+    .tarot-score-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #84339c 0%, #ff51a3 100%);
+      transition: width 0.7s ease;
+    }
+
+    .tarot-advice-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #fff5f9 0%, #faf0fc 100%);
+      border: 1.5px solid #ffc4e1;
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .tarot-advice-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #ff74b6;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .tarot-advice-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .tarot-advice-box strong {
+      display: block;
+      font-size: 14px;
+      color: #be186c;
+      margin-bottom: 3px;
+    }
+
+    .tarot-advice-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #230534;
+      line-height: 1.6;
+    }
+
+    .tarot-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .tarot-disclaimer {
+      text-align: center;
+      font-size: 12.5px;
+      color: #7c5c8f;
+      margin-top: 20px;
+    }
+
+    /* ส่วนเสริมสำรับ 78 ใบ • วิเคราะห์คำถาม • สมดุลธาตุ • ตำแหน่งไพ่ */
+    .tarot-stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-deck-info-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f3e8ff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tarot-cut-btn {
+      background: rgba(245, 196, 81, 0.18);
+      border: 1px solid rgba(245, 196, 81, 0.65);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tarot-cut-btn:hover {
+      background: rgba(245, 196, 81, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .tarot-cut-btn.hidden {
+      display: none;
+    }
+
+    .tarot-svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tarot-minor-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tarot-revealed-cards.is-five-cards {
+      gap: 18px;
+    }
+
+    .tarot-revealed-cards.is-five-cards .tarot-flip-scene {
+      width: 184px;
+      height: 340px;
+    }
+
+    .tarot-card-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-arcana-mini-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f5effa;
+      color: #5d1d76;
+      border: 1px solid #e2cceb;
+    }
+
+    .tarot-question-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tarot-qbanner-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .tarot-focus-pill {
+      margin-left: auto;
+      background: linear-gradient(135deg, #84339c 0%, #be186c 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarot-health-ethics-note {
+      font-size: 12.5px;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 7px 12px;
+      border-radius: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .tarot-yesno-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-yesno-badge {
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tarot-yesno-card.is-yes .tarot-yesno-badge {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .tarot-yesno-card.is-no .tarot-yesno-badge {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .tarot-yesno-card.is-maybe .tarot-yesno-badge {
+      background: #f59e0b;
+      color: #1f0a2b;
+    }
+
+    .tarot-yesno-content {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tarot-yesno-content h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #fde68a;
+    }
+
+    .tarot-yesno-content p {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.6;
+    }
+
+    .tarot-yesno-extra {
+      font-size: 13px !important;
+      color: #fde68a !important;
+    }
+
+    .tarot-elem-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tarot-elem-bar-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .tarot-element-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tarot-elem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--elem-color, #fde68a);
+      color: #ffffff;
+    }
+
+    .tarot-elem-pill i {
+      color: var(--elem-color, #fde68a);
+    }
+
+    .tarot-elem-pill.is-zero {
+      opacity: 0.5;
+      border-style: dashed;
+    }
+
+    .tarot-synthesis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tarot-syn-item {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .tarot-syn-item.tarot-syn-wide {
+      grid-column: 1 / -1;
+    }
+
+    .tarot-syn-item h4 {
+      margin: 0 0 5px;
+      font-size: 13.5px;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tarot-syn-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.6;
+    }
+
+    .tarot-synthesis-patterns {
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .tarot-synthesis-patterns strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .tarot-synthesis-patterns ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .tarot-position-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f4ecfa;
+      border: 1px solid #dcc2ec;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #2e0f42;
+      line-height: 1.6;
+    }
+
+    .tarot-position-box i {
+      color: #84339c;
+      margin-top: 3px;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .tarot-aspect-box.is-focused {
+      background: linear-gradient(135deg, #fff5fa 0%, #faf0fc 100%);
+      border: 2px solid #d946ef;
+      box-shadow: 0 6px 16px rgba(132, 51, 156, 0.12);
+    }
+
+    .tarot-aspect-focus-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      background: #be186c;
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tarot-warning-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #ea580c;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: #7c2d12;
+      line-height: 1.6;
+    }
+
+    .tarot-warning-box i {
+      color: #ea580c;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .tarot-deck-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .tarot-spread-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tarot-hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 20px;
+      }
+      .tarot-hero-title {
+        font-size: 24px;
+      }
+      .tarot-hero-meta {
+        justify-content: center;
+      }
+      .tarot-hero-mascot img {
+        width: 90px;
+      }
+      .tarot-deck-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .tarot-aspects-grid,
+      .tarot-scores-panel,
+      .tarot-summary-bars,
+      .tarot-synthesis-grid {
+        grid-template-columns: 1fr;
+      }
+      .tarot-focus-pill {
+        margin-left: 0;
+      }
+      .tarot-flip-scene {
+        width: 186px;
+        height: 344px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- แถบความคืบหน้าการเลื่อนหน้าจอ -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ================= 1. แถบเมนูด้านบน (Sticky Navbar) ================= -->
+  <header class="navbar-wrapper" id="main-header">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-section" aria-label="หน้าแรกกลุ่มการพยาบาล โรงพยาบาลแม่สอด">
+        <div class="brand-logo-wrap">
+          <img src="images/logonurse.jpg" alt="ตราสัญลักษณ์กลุ่มการพยาบาล โรงพยาบาลแม่สอด" class="brand-logo"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f7/Emblem_of_the_Ministry_of_Public_Health_of_Thailand.svg'">
+        </div>
+        <div class="brand-text">
+          <h2>กลุ่มการพยาบาล โรงพยาบาลแม่สอด</h2>
+          <p>Nursing Division, Mae Sot Hospital</p>
+        </div>
+      </a>
+
+      <button class="mobile-toggle-btn" onclick="toggleMobileMenu()" aria-label="เปิดเมนูนำทาง">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="primary-navigation" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-btn">
+          <i class="fa-solid fa-house"></i> หน้าแรก
+        </a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('about-menu')" aria-expanded="false"
+            aria-controls="about-menu">
+            <i class="fa-solid fa-landmark"></i> เกี่ยวกับกลุ่มการพยาบาล <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="about-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูเกี่ยวกับกลุ่มการพยาบาล">
+            <a href="vision.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-compass"></i></div>
+              <div class="dropdown-item-text">
+                <strong>วิสัยทัศน์ / พันธกิจ</strong>
+                <span>ทิศทางและเป้าหมายองค์กร</span>
+              </div>
+            </a>
+            <a href="structure.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-hospital-user"></i></div>
+              <div class="dropdown-item-text">
+                <strong>หน่วยงานภายใน</strong>
+                <span>16 กลุ่มงานการพยาบาลและผังบริหาร</span>
+              </div>
+            </a>
+            <a href="strategy.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แผนยุทธศาสตร์</strong>
+                <span>แผนยุทธศาสตร์และทิศทางการพัฒนา</span>
+              </div>
+            </a>
+            <a href="http://172.16.190.17:5178/login" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ตัวชี้วัด (KPI)</strong>
+                <span>ระบบตัวชี้วัดคุณภาพการพยาบาล</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('roles-menu')" aria-expanded="false"
+            aria-controls="roles-menu">
+            <i class="fa-solid fa-user-nurse"></i> บทบาทหน้าที่ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="roles-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูบทบาทหน้าที่">
+            <a href="roles.html#admin-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-gear"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านบริหาร</strong>
+                <span>กำกับคุณภาพ กำลังคน และระบบบริการ</span>
+              </div>
+            </a>
+            <a href="roles.html#academic-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านวิชาการ</strong>
+                <span>องค์ความรู้ วิจัย R2R นวัตกรรม</span>
+              </div>
+            </a>
+            <a href="roles.html#service-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ด้านบริการ</strong>
+                <span>การพยาบาลแบบองค์รวม ปลอดภัย</span>
+              </div>
+            </a>
+            <a href="roles.html#special-role" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-star"></i></div>
+              <div class="dropdown-item-text">
+                <strong>กิจกรรมพิเศษ</strong>
+                <span>สร้างเสริมสุขภาพและเครือข่ายชุมชน</span>
+              </div>
+            </a>
+            <a href="/e-Learning/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div class="dropdown-item-text">
+                <strong>แบบประเมินองค์กรพยาบาล</strong>
+                <span>e-Learning & ประเมินสมรรถนะ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์: คลังความรู้ -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('knowledge-menu')" aria-expanded="false"
+            aria-controls="knowledge-menu">
+            <i class="fa-solid fa-book-open"></i> คลังความรู้ <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="knowledge-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูคลังความรู้">
+            <a href="https://script.google.com/macros/s/AKfycbzieMclzseifoJF4CPW8jUw1MLH1Gl8eo_oQeyeX52GfsFzkO3n4oUU0cSBhPc8K8hT/exec" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ระบบคลังความรู้ KM & CQI</strong>
+                <span>คลังความรู้และพัฒนาคุณภาพ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown('news-menu')" aria-expanded="false"
+            aria-controls="news-menu">
+            <i class="fa-solid fa-newspaper"></i> ข่าวสารและกิจกรรม <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <div id="news-menu" class="dropdown-menu hidden" role="menu" aria-label="เมนูข่าวสารและกิจกรรม">
+            <a href="index.html#news-section" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-bullhorn"></i></div>
+              <div class="dropdown-item-text">
+                <strong>ข่าวประชาสัมพันธ์</strong>
+                <span>ข่าวสาร ประกาศ และเอกสารสำคัญ</span>
+              </div>
+            </a>
+            <a href="index.html#activities-section" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-icon"><i class="fa-solid fa-calendar-days"></i></div>
+              <div class="dropdown-item-text">
+                <strong>กิจกรรมและโครงการ</strong>
+                <span>ภาพกิจกรรม โครงการ และงานอบรม</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="calendar.html" class="nav-btn">
+          <i class="fa-solid fa-calendar-alt"></i> ปฏิทินกิจกรรม
+        </a>
+
+        <a href="system-request.html" class="nav-btn">
+          <i class="fa-solid fa-comments"></i> ติดต่อเรา
+        </a>
+
+        <a href="login.html?v=5.1" id="nav-login-link" class="nav-btn btn-nav-login">
+          <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= 2. เนื้อหาหลักหน้าดูดวงไพ่ยิปซี ================= -->
+  <main class="page-body">
+    <div class="tarot-page-wrap">
+
+      <!-- แบนเนอร์หัวข้อ -->
+      <section class="tarot-hero-card">
+        <div class="tarot-hero-content">
+          <div class="tarot-hero-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> กิจกรรมพิเศษจากน้องพยาบาลแม่สอด
+          </div>
+          <h1 class="tarot-hero-title">ดูดวงพลิกชะตา • ไพ่ยิปซีมาตรฐาน 78 ใบ</h1>
+          <p class="tarot-hero-desc">
+            ตั้งจิตอธิษฐานให้สงบ พิมพ์คำถามที่อยากรู้แล้วเปิดไพ่ยิปซีครบสำรับมาตรฐาน 78 ใบ (Major 22 + Minor 56 ใบ)
+            วิเคราะห์เจาะลึกตามหมวดคำถาม ตำแหน่งไพ่ สมดุลธาตุทั้ง 4 และทิศทางพลังงาน ดูได้ฟรีไม่จำกัดครั้ง
+          </p>
+          <div class="tarot-hero-meta">
+            <span class="tarot-meta-pill"><i class="fa-solid fa-layer-group"></i> สำรับมาตรฐานครบ 78 ใบ</span>
+            <span class="tarot-meta-pill"><i class="fa-solid fa-yin-yang"></i> วิเคราะห์ธาตุ &amp; ตำแหน่งไพ่</span>
+            <span class="tarot-meta-pill" id="tarot-reading-count"><i class="fa-solid fa-star"></i> พร้อมเริ่มทำนายแล้วค่ะ</span>
+          </div>
+        </div>
+        <div class="tarot-hero-mascot">
+          <img src="images/nurse-mascot.png" alt="น้องพยาบาลชวนดูดวงพลิกชะตา">
+        </div>
+      </section>
+
+      <!-- แผงเลือกรูปแบบและตั้งจิตอธิษฐาน -->
+      <section class="tarot-control-card" aria-label="ตั้งค่าการดูดวงไพ่ยิปซี">
+        <h2 class="tarot-section-label">
+          <i class="fa-solid fa-compass"></i> ขั้นตอนที่ 1 : เลือกรูปแบบการเปิดไพ่ที่ต้องการ
+        </h2>
+        <div class="tarot-spread-grid">
+          <button type="button" class="tarot-spread-btn active" data-spread="daily">
+            <strong><i class="fa-solid fa-sun"></i> เปิดไพ่ 1 ใบ (ดวงประจำวัน)</strong>
+            <span>เช็กพลังดวงชะตาภาพรวมและคำแนะนำเร่งด่วนสำหรับวันนี้</span>
+          </button>
+          <button type="button" class="tarot-spread-btn" data-spread="yesno">
+            <strong><i class="fa-solid fa-scale-balanced"></i> ถามตรง-ตอบฟันธง (Yes / No)</strong>
+            <span>เปิดไพ่ 1 ใบชี้ชัดแนวโน้ม ใช่ / ไม่ใช่ / รอจังหวะ พร้อมกรอบเวลา</span>
+          </button>
+          <button type="button" class="tarot-spread-btn" data-spread="timeline">
+            <strong><i class="fa-solid fa-hourglass-half"></i> เปิดไพ่ 3 ใบ (อดีต • ปัจจุบัน • อนาคต)</strong>
+            <span>เจาะลึกเส้นทางเหตุการณ์และทิศทางพลังงานขาขึ้น/จุดระวัง</span>
+          </button>
+          <button type="button" class="tarot-spread-btn" data-spread="aspects">
+            <strong><i class="fa-solid fa-heart"></i> เปิดไพ่ 3 ใบ (งาน • เงิน • รัก/สุขภาพ)</strong>
+            <span>วิเคราะห์เจาะจงทีละมิติหลักของชีวิตพร้อมสมดุลธาตุทั้ง 4</span>
+          </button>
+          <button type="button" class="tarot-spread-btn" data-spread="cross5">
+            <strong><i class="fa-solid fa-star-of-life"></i> เปิดไพ่ 5 ใบ (เจาะลึกปัญหา &amp; ทางออก)</strong>
+            <span>สถานการณ์ • อุปสรรค • สิ่งซ่อนอยู่ • คำแนะนำ • ผลลัพธ์ปลายทาง</span>
+          </button>
+        </div>
+
+        <div class="tarot-deckmode-row">
+          <span class="tarot-deckmode-label">
+            <i class="fa-solid fa-layer-group"></i> เลือกสำรับไพ่:
+          </span>
+          <div class="tarot-deckmode-group">
+            <button type="button" class="tarot-deckmode-btn active" data-deckmode="full78">
+              สำรับเต็ม 78 ใบ (Major + Minor แม่นยำมาตรฐาน)
+            </button>
+            <button type="button" class="tarot-deckmode-btn" data-deckmode="major22">
+              เฉพาะชุดใหญ่ 22 ใบ (Major Arcana)
+            </button>
+          </div>
+        </div>
+
+        <h2 class="tarot-section-label">
+          <i class="fa-solid fa-feather"></i> ขั้นตอนที่ 2 : พิมพ์คำถาม (ระบบจะจับหมวดคำถามให้ตรงจุด) แล้วกดสับไพ่
+        </h2>
+        <div class="tarot-ritual-row">
+          <div class="tarot-question-wrap">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <input type="text" id="tarot-question-input" class="tarot-question-input"
+              placeholder="เช่น งานที่สมัครไว้จะผ่านไหม? / การเงินเดือนนี้เป็นอย่างไร? / ความรักจะมีข่าวดีไหม?">
+          </div>
+          <label class="tarot-toggle-label">
+            <input type="checkbox" id="tarot-reversed-toggle" checked>
+            <span>รวมไพ่กลับหัว (Reversed)</span>
+          </label>
+          <button type="button" id="tarot-shuffle-btn" class="tarot-primary-btn">
+            <i class="fa-solid fa-shuffle"></i> ตั้งจิตและสับไพ่ใหม่
+          </button>
+        </div>
+      </section>
+
+      <!-- สำรับไพ่ให้เลือกหยิบเอง (ครบ 78 ใบ คลี่ซ้อนกัน 3 แถว × 26 ใบ) -->
+      <section class="tarot-stage-card" id="tarot-stage" aria-label="สำรับไพ่ยิปซีครบ 78 ใบ">
+        <div class="tarot-stage-head">
+          <div>
+            <h2 id="tarot-status-title">เลือกไพ่ที่ดึงดูดใจคุณจำนวน 1 ใบ</h2>
+            <p id="tarot-status-sub">เชื่อมั่นในสัญชาตญาณแรกของคุณ แล้วคลิกเลือกไพ่จากสำรับด้านล่าง</p>
+          </div>
+          <div class="tarot-stage-actions">
+            <span class="tarot-deck-info-badge" id="tarot-deck-info-badge">
+              <i class="fa-solid fa-layer-group"></i> สำรับเต็มครบ 78 ใบ (คลี่ซ้อน 3 แถว × 26 ใบ)
+            </span>
+            <div class="tarot-progress-badge" id="tarot-progress-badge">เลือกแล้ว 0 / 1 ใบ</div>
+          </div>
+        </div>
+        <div class="tarot-deck-grid" id="tarot-deck-grid"></div>
+      </section>
+
+      <!-- ผลลัพธ์คำทำนาย -->
+      <section class="tarot-result-section hidden" id="tarot-result-section" aria-live="polite">
+        <div class="tarot-question-banner hidden" id="tarot-question-banner"></div>
+
+        <div class="tarot-revealed-cards" id="tarot-revealed-cards"></div>
+
+        <div class="tarot-summary-box hidden" id="tarot-summary-box"></div>
+
+        <div class="tarot-reading-details" id="tarot-reading-details"></div>
+
+        <div class="tarot-actions-bar">
+          <button type="button" id="tarot-copy-btn" class="tarot-secondary-btn">
+            <i class="fa-solid fa-copy"></i> คัดลอกคำทำนาย
+          </button>
+          <button type="button" id="tarot-reset-btn" class="tarot-primary-btn">
+            <i class="fa-solid fa-rotate-right"></i> สับไพ่ดูดวงรอบใหม่ (ไม่จำกัดครั้ง)
+          </button>
+        </div>
+
+        <p class="tarot-disclaimer">
+          <i class="fa-solid fa-circle-info"></i>
+          คำทำนายไพ่ยิปซีจัดทำขึ้นเพื่อเป็นแนวทางสร้างกำลังใจและผ่อนคลายความเครียด โปรดใช้วิจารณญาณในการรับชม
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ปุ่มเลื่อนกลับขึ้นบนสุด -->
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" onclick="scrollToTop()"
+    aria-label="เลื่อนขึ้นบนสุด" title="เลื่อนขึ้นบนสุด">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/app.js?v=5.4"></script>
+  <script src="js/tarot-minor.js?v=1.0"></script>
+  <script src="js/tarot.js?v=2.1"></script>
+</body>
+
+</html>
+

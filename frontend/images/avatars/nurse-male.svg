@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#faf0fc"/>
+    </linearGradient>
+    <linearGradient id="hairM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="uniformM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgM)" stroke="#84339c" stroke-width="3"/>
+  <!-- Hair Behind -->
+  <path d="M40 50 C40 30 80 30 80 50 L80 60 L40 60 Z" fill="url(#hairM)"/>
+  <!-- Shoulders & Uniform -->
+  <path d="M22 116 C22 90 40 82 60 82 C80 82 98 90 98 116 Z" fill="url(#uniformM)" stroke="#84339c" stroke-width="2.5"/>
+  <path d="M50 82 L60 98 L70 82 Z" fill="#84339c"/>
+  <path d="M60 98 L60 116" stroke="#84339c" stroke-width="2" stroke-linecap="round"/>
+  <!-- ID Badge / Stethoscope on Uniform -->
+  <rect x="74" y="92" width="10" height="14" rx="2" fill="#0284c7"/>
+  <rect x="76" y="94" width="6" height="4" rx="1" fill="#ffffff"/>
+  <!-- Neck -->
+  <rect x="52" y="70" width="16" height="16" rx="4" fill="#ffd1b3"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="56" rx="19" ry="22" fill="#ffe0cc"/>
+  <!-- Hair Front -->
+  <path d="M39 46 C42 30 78 30 81 44 C76 40 68 38 60 40 C52 38 44 41 39 46 Z" fill="url(#hairM)"/>
+  <!-- Eyes -->
+  <circle cx="53" cy="56" r="2.5" fill="#0f172a"/>
+  <circle cx="67" cy="56" r="2.5" fill="#0f172a"/>
+  <circle cx="54" cy="55" r="0.8" fill="#ffffff"/>
+  <circle cx="68" cy="55" r="0.8" fill="#ffffff"/>
+  <!-- Smile -->
+  <path d="M55 65 Q60 70 65 65" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Ears -->
+  <circle cx="40" cy="56" r="4.5" fill="#ffd1b3"/>
+  <circle cx="80" cy="56" r="4.5" fill="#ffd1b3"/>
+</svg>
