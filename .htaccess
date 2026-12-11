@@ -5,6 +5,11 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # ข้ามกฎ Rewrite ของ XAMPP เมื่อรันบน Plesk (ให้ Node.js จัดการ /api และ /uploads โดยตรง)
+    RewriteCond %{HTTP_HOST} ^nurse\.maesothospital\.go\.th$ [NC]
+    RewriteRule ^ - [L]
+
     RewriteBase /Nurse/
 
     # Redirect old kpi.html to nursing KPI system
